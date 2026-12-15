@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Révisions du brevet</title>
-<meta name="claude:search" content="Plateforme de révision du diplôme national du brevet (classe de 3e) : fiches de cours et exercices corrigés en mathématiques, français, histoire-géographie, EMC et sciences. On choisit une matière puis un chapitre, on lit la fiche et on répond aux exercices (QCM, calculs, cartes mémoire) avec correction immédiate. Un tableau de bord explique le fonctionnement du brevet, le compte à rebours, une méthode et un planning de révision ; un onglet propose des questions tirées des vrais sujets 2026. Présentation façon cahier d’écolier, avec quiz express, liste d’erreurs à revoir et suivi de progression. Un mode brevet blanc chronométré donne une note sur 20, un historique garde chaque copie corrigée pour la relire et la refaire, et la progression se synchronise avec le compte de l’élève. Le brevet blanc propose aussi les vrais sujets de juin 2026 en français, histoire-géographie-EMC, sciences et maths.">
+<meta name="claude:search" content="Plateforme de révision du diplôme national du brevet (classe de 3e) : fiches de cours et exercices corrigés en mathématiques, français, histoire-géographie, EMC et sciences. On choisit une matière puis un chapitre, on lit la fiche et on répond aux exercices (QCM, calculs, cartes mémoire) avec correction immédiate. Un tableau de bord explique le fonctionnement du brevet, le compte à rebours, une méthode et un planning de révision ; un onglet propose des questions tirées des vrais sujets 2026. Présentation façon cahier d’écolier, avec quiz express, liste d’erreurs à revoir et suivi de progression. Un mode brevet blanc chronométré donne une note sur 20, un historique garde chaque copie corrigée pour la relire et la refaire, et la progression se synchronise avec le compte de l’élève. Le brevet blanc propose aussi les vrais sujets de juin 2026 en français, histoire-géographie-EMC, sciences et maths. Un onglet Dictée lit à voix haute des dictées tirées au hasard (textes complets ou phrases pièges), comme le jour du brevet, puis corrige la copie mot à mot avec une note sur 10 et l’explication des pièges.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -46,6 +46,62 @@ aside h2{font-size:15px;color:var(--doux);font-family:Nunito,sans-serif;font-wei
 .pt.moy{border-color:var(--m);color:var(--m)}
 .quizb{margin-top:8px;border:0;background:var(--m);color:#fff;border-radius:12px;padding:12px 14px;font-weight:800;min-height:44px;text-align:left}
 .quizb small{display:block;font-weight:600;opacity:.85}
+/* Documents des vrais sujets */
+details.docs{border:2px solid var(--m);border-radius:16px;background:var(--page);margin:0 0 18px;scroll-margin-top:110px}
+details.docs summary{cursor:pointer;padding:12px 18px;font-family:"Baloo 2",sans-serif;font-size:20px;font-weight:800;color:var(--m)}
+details.docs summary small{font-family:Nunito,sans-serif;font-size:13px;color:var(--doux);font-weight:600}
+.docs-c{padding:0 18px 16px;line-height:1.6;max-height:70vh;overflow:auto}
+.docs-c h3.docs-partie{font-size:19px;color:var(--titre);margin:16px 0 6px;padding-top:10px;border-top:1px dashed var(--bord)}
+.docs-c h4{font-size:16px;margin:14px 0 4px;color:var(--m)}
+.docs-c p{margin:0 0 8px;max-width:78ch}
+.docs-c .note{font-size:14px;color:var(--doux);font-style:italic}
+.docs-c .passage{border-left:4px solid var(--m);background:light-dark(#f7f8ff,#1b2147);border-radius:0 10px 10px 0;padding:8px 12px;margin:8px 0;max-width:78ch}
+.docs-c .passage>b:first-child{display:block;color:var(--m)}
+.docs-c blockquote{margin:6px 0;border-left:4px solid var(--bord);padding:6px 14px;font-style:italic}
+.tdocs{border-collapse:collapse;margin:6px 0 10px;font-size:14px}
+.tdocs th,.tdocs td{border:1px solid var(--bord);padding:5px 8px;text-align:left;vertical-align:top}
+.fiche details.docs{margin-top:22px;max-width:80ch}
+/* Dictée */
+ol.etapes{margin:6px 0 10px;padding-left:22px;line-height:1.6}
+.pieges-cat{display:flex;flex-wrap:wrap;gap:8px}
+.pieges-cat .btn{padding:8px 12px;min-height:40px;font-size:14px}
+.champ{display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:700;flex-wrap:wrap}
+.champ select{flex:1 1 180px;font:inherit;padding:8px;border-radius:10px;border:2px solid var(--bord);background:var(--page);color:var(--ink)}
+.champ input[type=range]{flex:1 1 140px;accent-color:var(--m)}
+.liste-dictees{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+.liste-dictees .sous-niv{grid-column:1/-1;margin:10px 0 0;font-weight:800;color:var(--m)}
+.liste-dictees button{text-align:left;border:1px solid var(--bord);background:var(--page);border-radius:12px;padding:10px 12px;min-height:44px;line-height:1.35}
+.liste-dictees button:hover{border-color:var(--m)}
+.liste-dictees b{display:block}.liste-dictees small{color:var(--doux)}
+.dictee-zone{max-width:860px}
+.tableau{display:inline-flex;gap:10px;align-items:center;background:#24402f;color:#fff;border-radius:10px;padding:8px 14px;font-family:"Baloo 2",sans-serif;font-size:20px;margin-bottom:14px}
+.tableau span{font-family:Nunito,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+.pilote{border:1px solid var(--bord);border-radius:16px;background:var(--page);padding:6px 16px 12px;margin-bottom:14px}
+.etape{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 0;border-bottom:1px dashed var(--bord)}
+.etape>span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--m);color:#fff;font-weight:800}
+.etape>div{flex:1 1 160px}.etape small{display:block;color:var(--doux)}
+.etape .btn{padding:10px 14px}
+.etape .btn:disabled,.accents button:disabled{opacity:.5;cursor:default}
+.reglages{display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:10px;font-size:14px;font-weight:700}
+.reglages select{font:inherit;border-radius:8px;border:1px solid var(--bord);background:var(--page);color:var(--ink);padding:3px 6px}
+.accents{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.accents button{min-width:38px;min-height:38px;border:1px solid var(--bord);background:var(--page);border-radius:8px;font-size:17px;font-weight:700}
+#dtexte{width:100%;min-height:280px;resize:vertical;font:19px/34px Nunito,"Segoe UI",sans-serif;color:var(--ink);padding:6px 14px 6px 56px;border:1px solid var(--bord);border-radius:14px;
+  background:linear-gradient(90deg,transparent 44px,var(--marge) 44px,var(--marge) 46px,transparent 46px),repeating-linear-gradient(var(--page) 0 33px,var(--ligne) 33px 34px);background-attachment:local}
+#dtexte:focus{outline:3px solid var(--m);outline-offset:1px}
+.corr-dictee h3{margin:22px 0 8px;font-size:22px;color:var(--titre)}
+.legende{font-size:14px;color:var(--doux)}
+.copie-d{background:var(--page);border:1px solid var(--bord);border-radius:14px;padding:14px 18px;font-size:19px;line-height:2.3}
+.copie-d del{color:var(--ko);text-decoration-thickness:2px}
+.copie-d ins,.legende ins{color:var(--ok);font-weight:800;text-decoration:underline 2px}
+.copie-d .f{white-space:nowrap}.copie-d .f del+ins{margin-left:4px}
+ins.oubli{text-decoration-style:dotted!important}
+.pieges-l{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.pieges-l li{border-radius:10px;padding:8px 12px;line-height:1.5}
+.pieges-l li.ok{background:var(--okf)}.pieges-l li.ko{background:var(--kof)}
+.pieges-l li b{margin-right:6px}.pieges-l li.ok b{color:var(--ok)}.pieges-l li.ko b{color:var(--ko)}
+.texte-d{background:var(--page);border-left:4px solid var(--m);padding:10px 16px;border-radius:0 12px 12px 0;line-height:1.8;max-width:75ch}
+.bilan button+button{margin-left:-8px}
 article{background:var(--page);border-radius:18px;border:1px solid var(--bord);overflow:clip}
 .tete.fixe{position:sticky;top:0;z-index:4;background:var(--page);box-shadow:0 6px 12px -10px rgba(0,0,0,.3)}
 .chrono{font-family:"Baloo 2",sans-serif;font-size:36px;font-weight:800;color:var(--m);line-height:1;font-variant-numeric:tabular-nums}
@@ -183,7 +239,7 @@ button.ligne:hover b{text-decoration:underline}
 {
 /* ---------- CONTENU ---------- */
 /* ---------- CONTENU (assemblé par build.ps1 depuis contenu/*.js) ---------- */
-const MATIERES = [];
+const MATIERES = [], DICTEES = [], PHRASES = [];
 /* ===== maths ===== */
 MATIERES.push({id:"maths",nom:"Maths",coul:"#2457ff",chap:[
  {id:"calcul",t:"Nombres et calculs",fiche:`
@@ -2494,7 +2550,17 @@ MATIERES.push({id:"sujets",nom:"Vrais sujets",coul:"#d9480f",chap:[
    h:"Le nombre de sachets doit diviser 112 et 140 : cherche leur plus grand diviseur commun à l’aide des décompositions.",
    e:["On décompose : 112 = 2⁴ × 7 et 140 = 2² × 5 × 7.","Le plus grand diviseur commun prend les facteurs communs avec leur plus petit exposant : 2² × 7 = 28.","On peut faire 28 sachets, avec dans chacun 112 ÷ 28 = 4 bonbons à la fraise et 140 ÷ 28 = 5 au caramel."],
    m:"Le plus grand nombre de parts égales possible est le plus grand diviseur commun (PGCD) des quantités : on le trouve avec les décompositions en facteurs premiers."}]},
- {id:"francais2026",t:"Français 2026 : le vrai sujet",bb:{nom:"Français : le vrai sujet de juin 2026",d:"Compréhension, grammaire, réécriture et dictée du sujet",min:35},fiche:`
+ {id:"francais2026",t:"Français 2026 : le vrai sujet",bb:{nom:"Français : le vrai sujet de juin 2026",d:"Compréhension, grammaire, réécriture et dictée du sujet",min:35},docs:`
+ <h4>Le texte · Blaise Cendrars, <i>L’Homme foudroyé</i> (1945), chapitre « Dans le silence de la nuit »</h4>
+ <p class="note">Le texte est encore protégé par le droit d’auteur : il ne peut pas être recopié ici. Voici son contenu, passage par passage, avec les numéros de lignes du sujet et les expressions sur lesquelles portent les questions. Pour le lire en entier, ouvre le sujet avec le lien de la fiche.</p>
+ <p><b>Contexte.</b> Récit autobiographique de la Première Guerre mondiale, à la première personne. Le narrateur, Blaise, est soldat. Une nuit, il part seul en éclaireur pour repérer les tranchées allemandes. Il est couché dans l’herbe, armé d’un fusil à baïonnette.</p>
+ <div class="passage"><b>Passage A · lignes 1 à 17</b> Il a <b>l’impression</b> (« J’avais l’impression », l. 1) qu’un homme est tout près de lui. Il ne voit et n’entend rien (« je ne voyais rien, je n’entendais rien, je ne percevais rien », l. 5-6) mais il en est <b>sûr</b> (« j’étais sûr », l. 3 et l. 10). Il se demande s’il n’est pas victime d’une illusion des sens. Il raconte qu’il aurait crié de frayeur (l. 5). Sa peur se lit dans son corps : le sang qui bat (l. 8), des sens tendus au point de lui faire mal (l. 9), la sueur qui coule entre ses omoplates (l. 11). Aux lignes 14 à 17, le mot « Rien » revient plusieurs fois, <b>seul sur sa ligne</b>, avec le mot « toujours ».</div>
+ <div class="passage"><b>Passage B · lignes 18 à 32</b> Couché, l’oreille collée au sol, il entend comme un bruit d’herbe : on s’approche en rampant. Ce passage (l. 19-20) est écrit <b>au présent</b>, en phrases courtes avec des points de suspension. Il pense à l’ennemi qu’il ne voit pas (« cet ennemi invisible », l. 22), puis se dit : « Les autres peuvent venir, je les attends… » (l. 24). <b>Lignes 24 à 28</b> (le passage de la réécriture) : prêt à tirer, il concentre toute son attention, l’index sur la détente ; il se rend compte que ce bruit était causé par la pointe de sa propre baïonnette, qui frottait l’herbe parce que sa main tremblait. Le texte oppose ce qu’il a cru, craint ou pris pour l’ennemi (« j’ai cru », « je craignais », « je prenais ») à ce qu’il comprend maintenant (« je me rends compte »). Il se moque alors de lui-même au discours direct : « Pauvre Blaise… », il a eu une belle frousse.</div>
+ <div class="passage"><b>Passage C · lignes 33 à 36</b> Rebondissement : au même moment, un vrai coup de feu part juste devant son visage. Des ennemis s’enfuient en courant. Il tire deux coups de fusil et lance des grenades vers un petit bois.</div>
+ <div class="passage"><b>Passage D · ligne 37</b> Une seule phrase : la nuit redevient sereine.</div>
+ <p class="note">Notes du sujet : « je bandais toutes mes facultés » = j’étais en alerte ; une baïonnette = une lame fixée au bout du fusil ; la frousse = la peur ; une galopade = une course précipitée.</p>
+ <h4>L’image</h4>
+ <p>Photogramme en noir et blanc du film <i>Les Sentiers de la gloire</i> (Stanley Kubrick, 1957). Un soldat français de 1914-1918, casque sur la tête et en uniforme, est allongé contre une pente de terre, dans un paysage dévasté. Il tient un revolver ; son visage est tendu et son regard aux aguets, comme s’il guettait un ennemi.</p>`,fiche:`
  <h3>Le sujet de juin 2026 (session de juin, très probablement la métropole)</h3>
  <p>Épreuve de 3 h : <b>compréhension et grammaire</b> (1 h 10, 50 points), <b>dictée</b> (20 min, 10 points), puis <b>rédaction</b> (1 h 30, 40 points).</p>
  <h3>Le texte</h3>
@@ -2507,7 +2573,7 @@ MATIERES.push({id:"sujets",nom:"Vrais sujets",coul:"#d9480f",chap:[
  <p><a href="https://www.letudiant.fr/college/brevet/sujets-corriges-du-brevet-de-francais-2026.html" target="_blank" rel="noopener">Le sujet complet et un corrigé (L’Étudiant)</a></p>
  <div class="astuce"><b>Pour t’entraîner pour de vrai :</b> lis le texte complet sur le lien, puis fais le brevet blanc ici. La rédaction et la dictée se travaillent sur papier : les deux dernières cartes t’en donnent la méthode.</div>`,
  ex:[
-  {q:"Question 1 du sujet. Le texte se découpe en quatre parties.<br>Choisis le titre qui convient à la <b>dernière ligne</b>, où la nuit redevient calme juste après l’attaque.",c:["Une chute ironique : le retour au calme","Le crescendo de la peur","De l’angoisse au soulagement","Le rebondissement : l’attaque allemande"],p:1,src:"Compréhension",
+  {q:"Question 1 du sujet. Le texte se découpe en quatre parties (les passages A, B, C et D des documents).<br>Choisis le titre qui convient à la <b>dernière ligne</b>, où la nuit redevient calme juste après l’attaque.",c:["Une chute ironique : le retour au calme","Le crescendo de la peur","De l’angoisse au soulagement","Le rebondissement : l’attaque allemande"],p:1,src:"Compréhension",
    h:"Regarde le contraste entre ce qui vient de se passer (coups de feu, grenades) et cette dernière phrase.",
    e:["Les quatre parties du corrigé : le crescendo de la peur (l. 1-17), de l’angoisse au soulagement (l. 18-32), le rebondissement (l. 33-36), la chute (l. 37).","La dernière ligne décrit une nuit sereine juste après un échange de tirs : le décalage est voulu.","C’est une chute ironique : le récit se referme sur un calme qui contraste avec la violence qui précède."],
    m:"Une « chute » est la fin d’un texte qui surprend ; elle est ironique quand elle dit le contraire de ce qu’on attend."},
@@ -2519,7 +2585,7 @@ MATIERES.push({id:"sujets",nom:"Vrais sujets",coul:"#d9480f",chap:[
    h:"Imagine la lecture : on s’arrête à chaque ligne sur ce seul mot.",
    e:["La répétition d’un mot s’appelle une anaphore ou une répétition ; ici le mot est en plus isolé sur sa ligne.","Le lecteur marque une pause à chaque « Rien » : le temps semble s’étirer, comme pour le narrateur qui attend.","L’effet est de faire partager l’angoisse de l’attente. Les phrases courtes et les points de suspension qui suivent renforcent cet effet."],
    m:"Analyser un procédé = le nommer + citer + expliquer son effet sur le lecteur."},
-  {q:"Question 4 du sujet. Lignes 20 à 32, le narrateur finit par se rassurer.<br>Choisis comment il y parvient.",c:["Il se concentre, comprend que le bruit vient de sa baïonnette et se moque de lui-même","Il appelle ses camarades à l’aide","Il tire tout de suite dans le noir","Il s’enfuit vers sa tranchée"],p:2,src:"Compréhension",
+  {q:"Question 4 du sujet. Dans le passage B (lignes 20 à 32), le narrateur finit par se rassurer.<br>Choisis comment il y parvient.",c:["Il se concentre, comprend que le bruit vient de sa baïonnette et se moque de lui-même","Il appelle ses camarades à l’aide","Il tire tout de suite dans le noir","Il s’enfuit vers sa tranchée"],p:2,src:"Compréhension",
    h:"Que découvre-t-il en écoutant attentivement ? Comment se parle-t-il ensuite ?",
    e:["Il se concentre de toute son attention pour écouter.","Il se rend compte que le bruit d’herbe vient de la pointe de sa baïonnette, agitée par sa main qui tremble : il s’était trompé (« j’ai cru », « je prenais »).","Il se parle à lui-même au discours direct, sur un ton familier (« Pauvre Blaise »), pour se moquer de sa peur : c’est l’autodérision."],
    m:"L’autodérision consiste à se moquer de soi-même ; le discours direct rapporte les paroles telles qu’elles sont dites."},
@@ -2543,11 +2609,11 @@ MATIERES.push({id:"sujets",nom:"Vrais sujets",coul:"#d9480f",chap:[
    h:"Le présent ne parle pas ici d’une vérité ou d’une habitude : il rapproche le lecteur de l’action.",
    e:["Une vérité générale serait vraie tout le temps ; une habitude se répéterait : ce n’est pas le cas.","Le présent rend l’action simultanée de la perception : on vit la scène en même temps que le narrateur.","Le corrigé parle de présent d’énonciation ; on peut aussi l’expliquer comme un présent de narration, qui rend un récit passé plus vivant. L’essentiel est d’expliquer l’effet."],
    m:"Valeurs du présent : énonciation (maintenant), narration (récit vivant), vérité générale, habitude."},
-  {q:"Question 8 du sujet. Dans « Les autres peuvent venir, je <b>les</b> attends », indique la classe puis la fonction du mot en gras.",c:["Pronom personnel, complément d’objet direct du verbe « attends »","Déterminant article défini, sujet","Pronom personnel, complément d’objet indirect","Déterminant, complément du nom"],p:2,src:"Grammaire",
+  {q:"Question 8 du sujet. Dans « Les autres peuvent venir, je <b>les</b> attends » (ligne 24), indique la classe puis la fonction du mot en gras.",c:["Pronom personnel, complément d’objet direct du verbe « attends »","Déterminant article défini, sujet","Pronom personnel, complément d’objet indirect","Déterminant, complément du nom"],p:2,src:"Grammaire",
    h:"Ce « les » est devant un verbe et remplace un groupe nominal déjà cité.",
    e:["« Les » est placé devant un verbe et remplace « Les autres » : c’est un pronom personnel, pas un déterminant.","J’attends qui ? Les autres : il répond à la question « qui ? » sans préposition.","Sa fonction est donc complément d’objet direct (COD) du verbe « attends »."],
    m:"le, la, les devant un nom = déterminants ; devant un verbe = pronoms personnels, souvent COD."},
-  {q:"Question 9a du sujet. Choisis la bonne décomposition du mot « invisible » (dans « cet ennemi invisible »).",c:["in- (préfixe) + vis (radical) + -ible (suffixe)","invis (radical) + -ible (suffixe)","in- (préfixe) + visible (radical), sans suffixe","inv- (préfixe) + is (radical) + -ible (suffixe)"],p:1.5,src:"Grammaire",
+  {q:"Question 9a du sujet. Choisis la bonne décomposition du mot « invisible » (dans « cet ennemi invisible », ligne 22).",c:["in- (préfixe) + vis (radical) + -ible (suffixe)","invis (radical) + -ible (suffixe)","in- (préfixe) + visible (radical), sans suffixe","inv- (préfixe) + is (radical) + -ible (suffixe)"],p:1.5,src:"Grammaire",
    h:"Trouve le petit élément qui donne le sens négatif, puis celui qui veut dire « qu’on peut ».",
    e:["« in- » est un préfixe négatif : il veut dire « pas ».","« vis » est le radical, lié au verbe voir (comme dans vision).","« -ible » est un suffixe qui veut dire « qui peut être… ». Invisible = qu’on ne peut pas voir."],
    m:"Préfixe (avant) + radical (le sens de base) + suffixe (après). in-, im-, il-, ir- = préfixes négatifs."},
@@ -2555,7 +2621,7 @@ MATIERES.push({id:"sujets",nom:"Vrais sujets",coul:"#d9480f",chap:[
    h:"Un mot de la même famille garde le même radical, ici celui de « voir ».",
    e:["Une famille de mots partage le même radical : vis-, ici lié à voir.","« Vision » a ce radical : c’est la bonne réponse (visible, visibilité, invisibilité aussi).","« Imperceptible » a un sens proche et la même construction, mais un autre radical : c’est un synonyme, pas un mot de la même famille. « Invincible » et « inviter » n’ont rien à voir avec voir."],
    m:"Même famille = même radical. Même sens = synonyme. Ne pas confondre les deux."},
-  {q:"Question 10 du sujet : la réécriture (10 points), en remplaçant « je » par « nous ».<br>Choisis la bonne réécriture de « je les attends, prêt à tirer ».",c:["nous les attendons, prêts à tirer","nous les attendons, prêt à tirer","nous les attendont, prêts à tirer","nous les attendions, prêts à tirer"],p:4,src:"Réécriture",
+  {q:"Question 10 du sujet : la réécriture des lignes 24 à 28 (10 points), en remplaçant « je » par « nous ».<br>Choisis la bonne réécriture de « je les attends, prêt à tirer ».",c:["nous les attendons, prêts à tirer","nous les attendons, prêt à tirer","nous les attendont, prêts à tirer","nous les attendions, prêts à tirer"],p:4,src:"Réécriture",
    h:"Deux changements : la terminaison du verbe et l’accord de l’adjectif qui se rapporte à « nous ».",
    e:["Le verbe reste au présent : nous attendons (terminaison -ons ; « -ont » est la 3e personne du pluriel).","« Prêt » se rapporte au sujet : avec « nous », il passe au pluriel, « prêts ».","Ne change pas le temps : « attendions » serait l’imparfait."],
    m:"En réécriture, on change tout ce qui dépend du mot remplacé (verbes, adjectifs, possessifs, pronoms), et rien d’autre."},
@@ -2567,7 +2633,7 @@ MATIERES.push({id:"sujets",nom:"Vrais sujets",coul:"#d9480f",chap:[
    h:"Qui tremble ? Le sujet du verbe n’est pas « nous ».",
    e:["« Ma » est un déterminant possessif de la 1re personne : il devient « notre ».","Le sujet de « tremble » est « notre main », un groupe au singulier, 3e personne.","Le verbe reste donc « tremble ». C’était le piège du sujet : de même, « ce bruit était causé » ne change pas."],
    m:"Dans une réécriture, vérifie le vrai sujet de chaque verbe : seul ce qui dépend du mot remplacé change."},
-  {q:"Dictée du sujet. Faval, le camarade décrit, a des jambes « courtes et (trapu) ».<br>Choisis le bon accord.",c:["trapues","trapu","trapus","trapue"],p:2,src:"Dictée",
+  {q:"Dictée du sujet (un autre extrait du même livre : le portrait de Faval, un camarade très peureux). Faval a des jambes « courtes et (trapu) ».<br>Choisis le bon accord.",c:["trapues","trapu","trapus","trapue"],p:2,src:"Dictée",
    h:"L’adjectif s’accorde avec le nom qu’il qualifie : quel est son genre et son nombre ?",
    e:["L’adjectif qualifie « jambes », nom féminin pluriel.","Il prend donc -e (féminin) et -s (pluriel) : trapues.","Les autres pièges de cette dictée : imparfaits au pluriel (-aient), participes présents invariables (souriant), ça / sa, qu’on, quelqu’un."],
    m:"Adjectif = même genre et même nombre que le nom qu’il qualifie. Repère toujours le nom avant d’écrire la terminaison."},
@@ -2579,7 +2645,22 @@ MATIERES.push({id:"sujets",nom:"Vrais sujets",coul:"#d9480f",chap:[
    h:"Pense à des œuvres de cours, des films, des BD, et à ce qu’elles t’ont appris ou fait ressentir.",
    e:["Introduction : amener le sujet, poser la question, annoncer le plan.","Deux ou trois parties, chacune avec un argument et un exemple précis (titre, auteur, ce qui se passe).","Conclusion : répondre clairement à la question, puis ouvrir."],
    m:"Un argument = une idée + une explication + un exemple précis. Les exemples de cours valent mieux qu’une liste de titres."}]},
- {id:"hg2026",t:"Histoire-géo-EMC 2026 : le vrai sujet",bb:{nom:"Histoire-géo-EMC : le vrai sujet de juin 2026",d:"Géographie, repères, Vichy et Résistance, EMC du sujet",min:30},fiche:`
+ {id:"hg2026",t:"Histoire-géo-EMC 2026 : le vrai sujet",bb:{nom:"Histoire-géo-EMC : le vrai sujet de juin 2026",d:"Géographie, repères, Vichy et Résistance, EMC du sujet",min:30},docs:`
+ <p class="note">Les articles de presse sont protégés par le droit d’auteur : ils sont résumés ici, avec toutes les informations utiles pour répondre. L’article de la Constitution est recopié en entier.</p>
+ <h3 class="docs-partie">Exercice 1 · Géographie : les espaces de faible densité et leurs atouts</h3>
+ <h4>Document 1 · Une campagne de publicité pour le Morvan dans le métro parisien (mars 2019)</h4>
+ <p><b>L’article</b> (d’après <i>Le Bien Public</i>, 20 mars 2019) : depuis le 18 mars 2019, la marque touristique « Designed by Bourgogne » fait sa publicité dans le métro de Paris. La campagne est menée par le Collectif Tourisme Bourgogne, qui réunit <b>Bourgogne-Franche-Comté Tourisme</b>, les <b>agences de développement touristique</b> de la Côte-d’Or, de la Nièvre, de la Saône-et-Loire et de l’Yonne, et le <b>Parc naturel régional du Morvan</b>.</p>
+ <p><b>L’affiche</b> : un randonneur, sac au dos, saute d’un rocher à l’autre au sommet d’une colline, au coucher du soleil, devant un grand paysage de forêts. Le texte invite avec humour les Parisiens qui courent dans les couloirs et les escalators du métro à venir plutôt « user leurs baskets » dans le Morvan. Un bandeau jaune affirme qu’on a tous une bonne raison d’aller en Bourgogne. En bas : les logos de Bourgogne-Franche-Comté Tourisme et du Parc du Morvan.</p>
+ <h4>Document 2 · Une IGP pour les sapins de Noël du Morvan (d’après Libération et l’AFP, 3 octobre 2024)</h4>
+ <p>La France va demander à l’Union européenne une <b>Indication géographique protégée (IGP)</b> pour les sapins de Noël Nordmann du Morvan, dont les producteurs sont les premiers du marché français. Pour le plus grand producteur français, ce serait la première certification d’une production française de sapins, face au <b>Danemark</b> et à la <b>Belgique</b> qui inondent le marché européen. Les producteurs espèrent faire du Morvan un fleuron du « made in France ». L’IGP imposerait aussi une culture <b>respectueuse de l’environnement</b> : sapins bio ou labellisés « Plante bleue », avec moins d’engrais et de pesticides (par exemple en utilisant des insectes qui mangent les parasites).</p>
+ <h3 class="docs-partie">Exercice 2 · Histoire : l’Europe, un théâtre majeur des guerres totales (1914-1945)</h3>
+ <p><b>Développement construit</b> : présenter les caractéristiques du régime de Vichy et expliquer comment la Résistance a lutté pour rétablir la République. Mots proposés : anti-démocratique, antisémitisme, collaboration, valeurs de la Résistance, Libération.</p>
+ <p><b>Annexe à rendre</b> : une frise chronologique de 1910 à 1950, et trois vignettes à dater et à placer : une affiche soviétique avec Lénine (« Révolution russe »), une photo d’Hitler avec le président Hindenburg (« Hitler devient chancelier »), une photo de Léon Blum le poing levé (« Victoire du Front populaire »). Il faut aussi colorier la Première Guerre mondiale et ajouter un événement de la Seconde Guerre mondiale.</p>
+ <h3 class="docs-partie">EMC · Faire vivre la démocratie par l’engagement</h3>
+ <h4>Document 1 · Un communiqué du ministère des Sports, de la Jeunesse et de la Vie associative</h4>
+ <p>Une affiche montre une jeune femme souriante qui prépare des colis, avec le slogan <b>« Liberté. Égalité. Je veux aider. »</b> et l’annonce « 100 000 bénévoles recherchés ». Le texte présente la plateforme publique <b>JeVeuxAider.gouv.fr</b>, qui met en relation des bénévoles avec des associations et des organismes publics, pour une société du « chacun pour tous ». Elle a été lancée en mars 2020, à la demande du président de la République, pendant la crise du Covid. Chiffres : plus de 15 000 associations, 660 bénévoles actifs par jour en moyenne, 10 domaines d’action (solidarité et insertion, protection de la nature, santé pour tous, sport pour tous…), et 1 bénévole sur 2 a moins de 30 ans. Exemples de missions : lutter contre l’isolement, collecter des biens de première nécessité, porter des repas aux personnes fragiles.</p>
+ <h4>Document 2 · Article 2 de la Constitution du 4 octobre 1958</h4>
+ <blockquote>La langue de la République est le français.<br>L’emblème national est le drapeau tricolore, bleu, blanc, rouge.<br>L’hymne national est la « Marseillaise ».<br>La devise de la République est « Liberté, Égalité, Fraternité ».<br>Son principe est : gouvernement du peuple, par le peuple et pour le peuple.</blockquote>`,fiche:`
  <h3>Le sujet de juin 2026 (2 h)</h3>
  <ul><li><b>Géographie</b> (15 points) : les espaces de faible densité et leurs atouts</li><li><b>Histoire</b> (25 points) : un développement construit sur Vichy et la Résistance (18 points), puis une frise de repères (7 points)</li><li><b>EMC</b> (20 points) : faire vivre la démocratie par l’engagement</li></ul>
  <h3>Géographie : le Morvan</h3>
@@ -2596,7 +2677,7 @@ MATIERES.push({id:"sujets",nom:"Vrais sujets",coul:"#d9480f",chap:[
    h:"L’affiche dit « On a tous une bonne raison d’aller en Bourgogne ».",
    e:["Les deux documents parlent du Morvan (le Parc naturel régional du Morvan, les sapins du Morvan).","La campagne est menée par l’office de tourisme de Bourgogne-Franche-Comté.","Le Morvan est un massif de moyenne montagne, boisé et peu peuplé, en Bourgogne-Franche-Comté."],
    m:"Une « réponse courte » au brevet = un mot, une expression ou une citation ; inutile de faire une phrase longue."},
-  {q:"Géographie, question 2. L’affiche est placardée dans le métro parisien et parle des « joggeurs du métro ».<br>Choisis à qui elle s’adresse.",c:["Aux Parisiens et Franciliens qui prennent le métro","Aux habitants du Morvan","Aux touristes étrangers","Aux producteurs de sapins"],p:2,src:"Géographie",
+  {q:"Géographie, question 2. L’affiche du document 1 est placardée dans le métro parisien et s’adresse avec humour à ceux qui courent dans ses couloirs.<br>Choisis à qui elle s’adresse.",c:["Aux Parisiens et Franciliens qui prennent le métro","Aux habitants du Morvan","Aux touristes étrangers","Aux producteurs de sapins"],p:2,src:"Géographie",
    h:"Où est l’affiche ? Qui la voit chaque jour ?",
    e:["L’affiche est dans le métro de Paris.","Elle s’adresse avec humour aux citadins qui courent dans les couloirs et les escalators.","Le but : attirer des habitants de la grande métropole vers un espace rural pour le tourisme ou les loisirs."],
    m:"Pour une affiche, demande-toi toujours : qui l’a faite ? pour qui ? dans quel but ?"},
@@ -2604,11 +2685,11 @@ MATIERES.push({id:"sujets",nom:"Vrais sujets",coul:"#d9480f",chap:[
    h:"Les acteurs sont cités dans le texte sur la campagne et par les logos de l’affiche.",
    e:["Un acteur est une personne ou une organisation qui agit sur un territoire.","La campagne vient d’un collectif qui réunit Bourgogne-Franche-Comté Tourisme, les agences touristiques des départements (Côte-d’Or, Nièvre, Saône-et-Loire, Yonne) et le Parc naturel régional du Morvan.","Le Danemark et la Belgique apparaissent dans le document 2, comme concurrents pour les sapins, pas comme promoteurs."],
    m:"Acteurs d’un territoire : État, collectivités (région, département, commune), parcs naturels, entreprises, associations, habitants."},
-  {q:"Géographie, question 4. Choisis pourquoi l’IGP est importante pour les producteurs de sapins du Morvan.",c:["Elle garantit l’origine et la qualité des sapins face à la concurrence danoise et belge","Elle interdit l’importation de sapins étrangers","Elle oblige les producteurs à quitter le Morvan","Elle fixe le prix du sapin dans le monde entier"],p:3,src:"Géographie",
+  {q:"Géographie, question 4. D’après le document 2, choisis pourquoi l’IGP est importante pour les producteurs de sapins du Morvan.",c:["Elle garantit l’origine et la qualité des sapins face à la concurrence danoise et belge","Elle interdit l’importation de sapins étrangers","Elle oblige les producteurs à quitter le Morvan","Elle fixe le prix du sapin dans le monde entier"],p:3,src:"Géographie",
    h:"Une IGP est un label : à quoi sert un label pour un acheteur ?",
    e:["IGP = Indication géographique protégée : un label qui certifie qu’un produit vient d’un lieu précis, avec un savoir-faire.","Il permet de mettre en avant le « made in France » face aux sapins danois et belges qui dominent le marché.","Il impose aussi une culture plus respectueuse de l’environnement (moins d’engrais et de pesticides). À l’écrit, il fallait au moins deux éléments."],
    m:"Les labels (IGP, AOP, AOC, bio) valorisent les productions des espaces de faible densité et les aident face à la concurrence."},
-  {q:"Géographie, question 5. Choisis ce qui rend les espaces de faible densité attractifs d’après les documents.",c:["Les paysages, le calme, le tourisme vert et des productions de qualité","De grandes usines et un port maritime","Une forte densité de population et des métropoles","Des aéroports internationaux et des quartiers d’affaires"],p:4,src:"Géographie",
+  {q:"Géographie, question 5. Choisis ce qui rend les espaces de faible densité attractifs d’après les documents 1 et 2.",c:["Les paysages, le calme, le tourisme vert et des productions de qualité","De grandes usines et un port maritime","Une forte densité de population et des métropoles","Des aéroports internationaux et des quartiers d’affaires"],p:4,src:"Géographie",
    h:"Doc 1 : ce qu’on vient y faire. Doc 2 : ce qu’on y produit.",
    e:["Doc 1 : nature, randonnée, calme, loin de la pollution et de l’agitation de Paris (tourisme vert).","Doc 2 : un savoir-faire agricole reconnu par un label, qui se vend mieux.","Avec tes connaissances : ils attirent aussi des résidents secondaires et des néoruraux, car le logement y est moins cher."],
    m:"Faible densité ≠ espace sans avenir : tourisme, cadre de vie, télétravail et produits labellisés les rendent attractifs."},
@@ -2640,11 +2721,11 @@ MATIERES.push({id:"sujets",nom:"Vrais sujets",coul:"#d9480f",chap:[
    h:"Il est envoyé par de Gaulle depuis Londres.",
    e:["De Gaulle charge Jean Moulin de rassembler les mouvements de résistance en France.","En mai 1943, il crée le Conseil national de la Résistance (CNR).","Arrêté peu après, il meurt sous la torture. Pétain et Laval, eux, dirigent Vichy et la collaboration."],
    m:"Jean Moulin, CNR, 1943 : l’unification de la Résistance intérieure."},
-  {q:"EMC, question 1. Choisis l’action du gouvernement présentée pour encourager l’engagement.",c:["La plateforme JeVeuxAider.gouv.fr","Le service militaire obligatoire","Le droit de vote à 16 ans","La Journée défense et citoyenneté"],p:2,src:"EMC",
+  {q:"EMC, question 1. D’après le document 1, choisis l’action du gouvernement présentée pour encourager l’engagement.",c:["La plateforme JeVeuxAider.gouv.fr","Le service militaire obligatoire","Le droit de vote à 16 ans","La Journée défense et citoyenneté"],p:2,src:"EMC",
    h:"Le document est un communiqué qui cherche 100 000 bénévoles.",
    e:["Le document 1 présente une plateforme publique en ligne.","Elle met en relation des bénévoles avec des associations et des organismes publics.","Elle a été lancée en mars 2020, pendant la crise du Covid."],
    m:"Le bénévolat est un engagement libre et gratuit au service des autres."},
-  {q:"EMC, question 3. Le slogan est « Liberté. Égalité. Je veux aider. ».<br>Choisis la valeur de la devise que remplace « Je veux aider ».",c:["La Fraternité","La Liberté","L’Égalité","La Laïcité"],p:2,src:"EMC",
+  {q:"EMC, question 3. Dans le document 1, le slogan est « Liberté. Égalité. Je veux aider. ».<br>Choisis la valeur de la devise que remplace « Je veux aider ».",c:["La Fraternité","La Liberté","L’Égalité","La Laïcité"],p:2,src:"EMC",
    h:"Quel mot de la devise républicaine manque dans le slogan ?",
    e:["La devise de la République est « Liberté, Égalité, Fraternité » (article 2 de la Constitution).","Le slogan garde Liberté et Égalité, et remplace le troisième mot par « Je veux aider ».","Aider les autres, c’est la fraternité : la solidarité entre citoyens."],
    m:"Fraternité = solidarité, entraide entre les citoyens. La laïcité est un principe, pas un mot de la devise."},
@@ -2660,7 +2741,24 @@ MATIERES.push({id:"sujets",nom:"Vrais sujets",coul:"#d9480f",chap:[
    h:"Imagine ce que tu aimerais vraiment faire, et dis pourquoi c’est utile aux autres.",
    e:["Commence par te présenter (sans nom) et dire ce que tu veux faire.","Donne une action concrète et explique ce qu’elle apporte aux autres.","Relie-la aux valeurs de la République (fraternité, égalité) et termine par une formule de politesse."],
    m:"Au brevet, ne signe jamais ta copie de ton nom : l’anonymat est obligatoire."}]},
- {id:"sciences2026",t:"Sciences 2026 : le vrai sujet",bb:{nom:"Sciences : le vrai sujet de juin 2026",d:"Physique-chimie (flotteurs océaniques) et SVT (épisodes méditerranéens)",min:30},fiche:`
+ {id:"sciences2026",t:"Sciences 2026 : le vrai sujet",bb:{nom:"Sciences : le vrai sujet de juin 2026",d:"Physique-chimie (flotteurs océaniques) et SVT (épisodes méditerranéens)",min:30},docs:`
+ <h3 class="docs-partie">Physique-chimie · Les flotteurs profileurs océanographiques</h3>
+ <p><b>Introduction</b> : des robots flottants plongent dans les océans du monde entier. Leurs capteurs mesurent la <b>température</b>, la <b>pression</b>, la <b>salinité</b>, le <b>pH</b> et la quantité de <b>dioxygène dissous</b>, puis ils transmettent ces données.</p>
+ <p><b>La salinité</b> est la quantité de sels dissous dans l’eau. Dans l’eau de mer, elle est due surtout aux ions chlorure Cl⁻ et sodium Na⁺. L’atome de chlore possède 17 protons et 18 neutrons.</p>
+ <p><b>Expérience</b> : un générateur, une lampe et deux électrodes (tiges conductrices) plongées dans une cuve qui contient la solution à tester.</p>
+ <table class="tdocs"><tr><th>Expérience</th><th>Solution</th><th>Ce qu’elle contient</th><th>Observation</th></tr>
+ <tr><td>A</td><td>eau pure</td><td>molécules d’eau</td><td>la lampe ne brille pas</td></tr>
+ <tr><td>B</td><td>50 g de sel dans 1 L d’eau</td><td>molécules d’eau, ions chlorure, ions sodium</td><td>la lampe brille un peu</td></tr>
+ <tr><td>C</td><td>100 g de sel dans 1 L d’eau</td><td>molécules d’eau, ions chlorure, ions sodium</td><td>la lampe brille beaucoup</td></tr>
+ <tr><td>D</td><td>100 g de sucre dans 1 L d’eau</td><td>molécules d’eau, molécules de sucre</td><td>la lampe ne brille pas</td></tr></table>
+ <p><b>Graphique</b> : l’intensité du courant (en A) en fonction de la masse de sel dissous dans 1 L d’eau (en g). C’est une droite qui passe par l’origine : 0,15 A pour 20 g, 0,3 A pour 40 g, 0,5 A pour 60 g, environ 0,72 A pour 80 g.</p>
+ <p><b>Transfert par satellite</b> : les données partent quand un satellite passe à la verticale du flotteur. Le satellite parcourt environ 45 000 km pour faire un tour complet de la Terre, à la vitesse constante de 7,5 km/s.</p>
+ <h3 class="docs-partie">SVT · Épisodes méditerranéens et réchauffement climatique</h3>
+ <p><b>Introduction</b> : le dimanche 21 septembre 2025, plusieurs villes du sud de la France ont été inondées en quelques heures ; à Cassis, près de Marseille, il y avait plus d’un mètre d’eau dans les rues. Ces pluies d’automne sont de plus en plus fortes et fréquentes.</p>
+ <p><b>Document 1 (Météo-France)</b> : la <b>météo</b>, c’est le temps qu’il fait aujourd’hui et les jours suivants ; le <b>climat</b>, c’est la moyenne des conditions météo sur plusieurs décennies (une décennie = 10 ans).</p>
+ <p><b>Document 2A · Un épisode méditerranéen</b> (surtout de septembre à novembre, quand la mer est encore chaude) : 1) l’eau de mer s’évapore ; 2) l’air chaud se charge de vapeur d’eau et monte ; 3) sur les reliefs, cet air chaud et humide rencontre de l’air froid et se condense en nuages, qui restent bloqués et donnent des pluies violentes ; 4) le niveau des cours d’eau monte brutalement.</p>
+ <p><b>Document 2B · Une modélisation</b> pour tester l’hypothèse « plus la mer est chaude, plus il y a d’évaporation ». Un cristallisoir (un récipient large et peu profond) rempli d’eau salée est couvert d’un film plastique en forme de V, avec des glaçons posés dessus et un bécher gradué placé dessous. L’eau qui s’évapore se condense sur le film refroidi par les glaçons, puis tombe goutte à goutte dans le bécher. <b>Montage 1</b> : eau salée à 15 °C, le bécher recueille un petit volume V1. <b>Montage 2</b> : eau salée chauffée à 45 °C, le bécher recueille un volume V2 nettement plus grand.</p>
+ <p><b>Document 3</b> : le réchauffement climatique augmente la température de l’eau de mer et de l’air. Plus l’air est chaud, plus il peut contenir de vapeur d’eau.</p>`,fiche:`
  <h3>Le sujet de juin 2026 (1 h)</h3>
  <p>En 2026, les deux disciplines tirées étaient la <b>physique-chimie</b> (30 min, 10 points) et les <b>SVT</b> (30 min, 10 points). Calculatrice autorisée.</p>
  <h3>Physique-chimie : les flotteurs océanographiques</h3>
@@ -2795,6 +2893,282 @@ MATIERES.push({id:"epreuve",nom:"Examen et oral",coul:"#1b2a6b",chap:[
    m:"Introduction d’un oral : se présenter, présenter le sujet, annoncer le plan."}]}
 ]});
 
+/* ===== dictees-a ===== */
+DICTEES.push(
+{id:"a01",titre:"La boîte à biscuits",theme:"Souvenir d’enfance",niveau:1,tableau:[],
+ texte:"Quand j’étais petite, / je passais mes vacances / chez ma grand-mère. / Sa maison était entourée / de vieux chênes / et de prés verts. / Chaque après-midi, elle ouvrait / une vieille boîte en fer / où elle cachait / des biscuits dorés. / Je m’asseyais près d’elle / sur le banc de pierre, / et nous regardions / les hirondelles qui volaient / au-dessus des toits. / Ma grand-mère racontait / des histoires anciennes / que j’écoutais longtemps / sans jamais me lasser. / Aujourd’hui, cette maison / a été vendue, / mais je garde toujours / la petite boîte / qu’elle m’a donnée / avant de partir.",
+ pieges:[["entourée","Participe passé employé avec être : il s’accorde avec le sujet « sa maison », féminin singulier."],["prés","Nom commun « le pré » au pluriel. Ne le confonds pas avec la préposition « près », que l’on trouve aussi dans le texte (« près d’elle »)."],["où","Pronom relatif qui indique le lieu : il prend un accent grave. On ne peut pas le remplacer par « ou bien »."],["volaient","Imparfait du verbe voler, troisième personne du pluriel : le sujet « qui » est mis pour « les hirondelles », d’où la terminaison -aient."],["vendue","Participe passé avec être (« a été vendue ») : il s’accorde avec le sujet « cette maison », féminin singulier."],["donnée","Participe passé avec avoir : cherche le COD. C’est « qu’ », mis pour « la petite boîte », placé avant le verbe : accord au féminin singulier."],["lasser","Après la préposition « sans », le verbe est à l’infinitif. Vérifie en remplaçant par « mordre » : « sans jamais me mordre »."]]},
+{id:"a02",titre:"Le chien de la haie",theme:"Animal",niveau:1,tableau:[],
+ texte:"Un soir d’automne, / mon frère et moi découvrîmes / un petit chien / caché sous la haie. / Il tremblait de froid, / et ses grands yeux noirs / nous fixaient avec inquiétude. / Nous l’enveloppâmes dans une couverture / et le portâmes jusqu’à la cuisine. / Notre mère hésita d’abord, / puis elle sourit / en voyant ses pattes boueuses. / Elle lui donna / un bol de lait tiède. / Le chien mangea tout / sans relever la tête. / Les jours suivants, personne / ne vint le réclamer. / Il est resté chez nous / pendant douze ans. / Cette rencontre, nous ne l’avons jamais oubliée.",
+ pieges:[["découvrîmes","Passé simple de découvrir, première personne du pluriel (« mon frère et moi » = nous) : terminaison -îmes avec un accent circonflexe sur le i."],["caché","Participe passé employé comme adjectif : il s’accorde avec « chien », masculin singulier."],["noirs","Adjectif de couleur simple : il s’accorde avec le nom « yeux », masculin pluriel."],["portâmes","Passé simple de porter, verbe du premier groupe, première personne du pluriel : terminaison -âmes avec un accent circonflexe."],["boueuses","Adjectif en -eux (boueux) mis au féminin pluriel : il s’accorde avec « pattes »."],["relever","Après la préposition « sans », le verbe est à l’infinitif. Vérifie avec « prendre » : « sans prendre la tête »."],["oubliée","Participe passé avec avoir : le COD « l’ », mis pour « cette rencontre », est placé avant le verbe, donc accord au féminin singulier."]]},
+{id:"a03",titre:"Le marché du samedi",theme:"Marché",niveau:1,tableau:[],
+ texte:"Chaque samedi matin, / la place du village / se couvrait de tentes / blanches et bleues. / Les marchands arrivaient / avant le lever du jour / et installaient leurs étals. / On y trouvait / des pommes rouges, / des fromages ronds / et des fleurs / que les fermières / avaient cueillies la veille. / Ma tante aimait s’y promener, / et elle m’emmenait toujours avec elle. / Elle comparait les prix, / goûtait les cerises / et bavardait longuement / avec le poissonnier, / qui nous offrait / une crevette grise. / À midi, la place / se vidait peu à peu. / Il ne restait / que des cagettes vides / et des moineaux.",
+ pieges:[["bleues","Adjectif de couleur simple : il s’accorde avec « tentes », féminin pluriel."],["leurs","Déterminant possessif devant un nom pluriel (« étals ») : il prend un s. Au singulier, on dirait « son étal »."],["cueillies","Participe passé avec avoir : le COD « que », mis pour « des fleurs », est placé avant le verbe, donc accord au féminin pluriel."],["promener","Après le verbe conjugué « aimait », le second verbe est à l’infinitif. Vérifie avec « prendre » : « aimait prendre »."],["goûtait","Imparfait de goûter, troisième personne du singulier : terminaison -ait, et accent circonflexe sur le u comme dans « goût »."],["À","Préposition « à » : elle garde son accent grave même en majuscule. On ne peut pas la remplacer par « avait »."],["moineaux","Les noms en -eau font leur pluriel en -x : un moineau, des moineaux."]]},
+{id:"a04",titre:"Le potager",theme:"Jardin",niveau:1,tableau:[],
+ texte:"Derrière la maison / s’étendait un petit potager / que mon père cultivait avec soin. / Au printemps, il retournait la terre, / semait des graines / et plantait de longues rangées de salades. / En été, les tomates mûrissaient / sous un soleil brûlant, / et les haricots grimpaient / le long des piquets. / Le soir, j’aidais mon père / à arroser les plants / que la chaleur avait desséchés. / Il m’apprenait les noms des légumes / et la patience des saisons. / « Un jardin, disait-il, / ne se presse jamais. » / Ces leçons simples, / je ne les ai pas oubliées.",
+ pieges:[["cultivait","Imparfait de cultiver, troisième personne du singulier (le sujet est « mon père ») : terminaison -ait."],["mûrissaient","Imparfait de mûrir, troisième personne du pluriel : terminaison -aient. Le verbe garde l’accent circonflexe de l’adjectif « mûr »."],["brûlant","Le u porte un accent circonflexe, comme dans le verbe « brûler »."],["arroser","Après la préposition « à », le verbe est à l’infinitif. Vérifie avec « prendre » : « à prendre les plants »."],["desséchés","Participe passé avec avoir : le COD « que », mis pour « les plants », est placé avant le verbe, donc accord au masculin pluriel."],["Ces","Déterminant démonstratif : on montre « ces leçons-là ». Ne le confonds pas avec « ses », qui indique la possession."],["oubliées","Participe passé avec avoir : le COD « les », mis pour « ces leçons », est placé avant le verbe, donc accord au féminin pluriel."]]},
+{id:"a05",titre:"Le jour de la rentrée",theme:"École",niveau:1,tableau:["Clara"],
+ texte:"Le jour de la rentrée, / Clara arriva devant le collège / avec une boule au ventre. / La cour était remplie d’élèves bruyants / qui riaient et se bousculaient. / Elle ne connaissait personne / et serrait son cartable contre elle. / Soudain, une fille aux cheveux roux / s’approcha d’elle en souriant. / « Tu es nouvelle ? / Viens, je vais te montrer notre classe. » / Les deux filles montèrent l’escalier ensemble. / Le professeur leur distribua / des cahiers neufs / et des manuels que d’autres élèves / avaient déjà utilisés. / Le soir, Clara raconta sa journée / à ses parents, / et son inquiétude avait disparu.",
+ pieges:[["remplie","Participe passé employé avec être : il s’accorde avec le sujet « la cour », féminin singulier."],["riaient","Imparfait de rire, troisième personne du pluriel : n’oublie pas le i du radical avant la terminaison -aient (ri-aient)."],["roux","Adjectif de couleur terminé par x : il ne change pas au masculin pluriel (« des cheveux roux »)."],["montèrent","Passé simple de monter, verbe du premier groupe, troisième personne du pluriel : terminaison -èrent."],["leur","Pronom personnel placé devant le verbe (il distribua « à elles ») : il est invariable et ne prend jamais de s."],["utilisés","Participe passé avec avoir : le COD « que », mis pour « des manuels », est placé avant le verbe, donc accord au masculin pluriel."],["son","Déterminant possessif : remplace par « mon » (« mon inquiétude ») pour vérifier. Ce n’est pas « sont », le verbe être."]]},
+{id:"a06",titre:"La première neige",theme:"Hiver",niveau:1,tableau:["Paul"],
+ texte:"Ce matin-là, en ouvrant les volets, / Paul découvrit un paysage transformé. / Pendant la nuit, la neige était tombée / sans bruit et avait recouvert / les toits, les jardins et les chemins. / Les branches des sapins / pliaient sous ce lourd manteau. / Paul s’habilla en hâte, / enfila ses bottes / et courut dehors. / Ses pas s’enfonçaient / dans la couche fraîche / qui craquait doucement. / Ses amis l’attendaient déjà / près de la fontaine gelée. / Ils construisirent un bonhomme immense / et se lancèrent des boules de neige. / Quand ils rentrèrent, / leurs joues étaient rouges / et leurs mains glacées.",
+ pieges:[["tombée","Participe passé avec être : il s’accorde avec le sujet « la neige », féminin singulier."],["recouvert","Participe passé avec avoir : le COD (« les toits, les jardins et les chemins ») est placé après le verbe, donc pas d’accord."],["pliaient","Imparfait de plier, troisième personne du pluriel : on entend mal le i du radical, mais il faut l’écrire (pli-aient)."],["construisirent","Passé simple de construire, troisième personne du pluriel : terminaison -irent."],["lancèrent","Passé simple de lancer, verbe du premier groupe, troisième personne du pluriel : terminaison -èrent."],["leurs","Déterminant possessif devant un nom pluriel (« joues », « mains ») : il prend un s."],["glacées","Adjectif qui s’accorde avec « mains », féminin pluriel."]]},
+{id:"a07",titre:"Le boulevard au crépuscule",theme:"Ville",niveau:2,tableau:["Hugo"],
+ texte:"À la tombée du jour, / Hugo aimait marcher / le long des grands boulevards. / Les réverbères s’allumaient un à un, / et leurs lueurs jaunes se reflétaient / sur les pavés mouillés. / Des passants pressés / sortaient des magasins, / les bras chargés de paquets. / Aux terrasses des cafés, / des ouvriers fatigués / bavardaient à voix basse. / Hugo s’arrêtait souvent / devant la vitrine d’un libraire / où étaient exposés / des livres anciens / aux couvertures dorées. / Il ne pouvait pas les acheter, / mais il restait là / de longues minutes / à les contempler. / Quant au libraire, / il le connaissait bien / et le laissait rêver. / Puis il rentrait chez lui / par des ruelles étroites / où résonnaient ses pas. / Cette ville bruyante, / il l’avait toujours aimée.",
+ pieges:[["jaunes","Adjectif de couleur simple : il s’accorde avec « lueurs », féminin pluriel."],["chargés","Participe passé employé comme adjectif : il s’accorde avec « les bras », masculin pluriel."],["exposés","Participe passé avec être : le sujet est placé après le verbe (« des livres anciens »), donc accord au masculin pluriel."],["acheter","Après le verbe « pouvait », le second verbe est à l’infinitif. Vérifie avec « prendre » : « il ne pouvait pas les prendre »."],["Quant","« Quant à » signifie « en ce qui concerne » et s’écrit avec un t. « Quand », avec un d, indique le moment."],["là","Adverbe de lieu avec un accent grave : on peut dire « là-bas ». Sans accent, « la » est un article ou un pronom."],["aimée","Participe passé avec avoir : le COD « l’ », mis pour « cette ville », est placé avant le verbe, donc accord au féminin singulier."]]},
+{id:"a08",titre:"Le retour des pêcheurs",theme:"Mer",niveau:2,tableau:["Marie"],
+ texte:"Au bout du port, / les femmes des pêcheurs / attendaient le retour des bateaux. / Le vent s’était levé dans l’après-midi, / et la mer, d’ordinaire si calme, / se couvrait d’écume. / Les vagues grises / se brisaient contre la jetée / avec un bruit sourd. / Marie serrait la main de sa mère / sans oser parler. / Son père était parti avant l’aube / sur un vieux chalutier bleu et blanc. / Enfin, une lumière / apparut au loin. / Les barques revinrent / l’une après l’autre, / chargées de poissons argentés. / Quand Marie aperçut / la silhouette de son père, / elle courut sur les quais / et se jeta dans ses bras. / Ses vêtements étaient trempés, / mais il riait. / « La mer nous a épargnés / ce soir », murmura-t-il.",
+ pieges:[["levé","Participe passé d’un verbe pronominal (« se lever ») : il s’accorde avec le sujet « le vent », masculin singulier."],["grises","Adjectif de couleur simple : il s’accorde avec « vagues », féminin pluriel."],["parler","Après le verbe « oser », le verbe est à l’infinitif. Vérifie avec « mordre » : « sans oser mordre »."],["parti","Participe passé avec être : il s’accorde avec le sujet « son père », masculin singulier."],["revinrent","Passé simple de revenir, troisième personne du pluriel : terminaison -inrent."],["chargées","Participe passé employé comme adjectif : il se rapporte à « les barques », féminin pluriel."],["épargnés","Participe passé avec avoir : le COD « nous » (le père et ses compagnons) est placé avant le verbe, donc accord au masculin pluriel."]]},
+{id:"a09",titre:"Perdus dans la forêt",theme:"Forêt",niveau:2,tableau:["Léa"],
+ texte:"Léa et son petit frère / s’étaient aventurés dans la forêt / pour cueillir des champignons. / Les grands hêtres / formaient au-dessus d’eux / une voûte épaisse / que le soleil traversait à peine. / Ils marchèrent longtemps, / ramassant des châtaignes / et des feuilles rousses / tombées des arbres. / Soudain, Léa s’arrêta : / le sentier avait disparu. / Autour d’eux, les troncs semblaient identiques. / Son frère se mit à pleurer. / « N’aie pas peur, dit-elle doucement, / nous allons retrouver le chemin. » / Elle se souvint alors / des conseils de son grand-père / et suivit le ruisseau / qui coulait vers la vallée. / Une heure après, / épuisés mais soulagés, / les deux enfants aperçurent enfin / les toits rouges du village.",
+ pieges:[["aventurés","Participe passé d’un verbe pronominal (« s’aventurer ») : il s’accorde avec le sujet « Léa et son petit frère », au masculin pluriel car le groupe contient un garçon."],["cueillir","Infinitif après la préposition « pour ». Attention à l’ordre des lettres : c-u-e-i-l-l-i-r."],["épaisse","Adjectif au féminin (« une voûte épaisse ») : le s se double devant le e final."],["marchèrent","Passé simple de marcher, troisième personne du pluriel : terminaison -èrent avec un accent grave."],["rousses","Adjectif de couleur « roux » au féminin pluriel : il s’accorde avec « feuilles »."],["épuisés","Participe passé employé comme adjectif : il se rapporte à « les deux enfants », masculin pluriel."],["rouges","Adjectif de couleur simple : il s’accorde avec « toits », masculin pluriel."]]},
+{id:"a10",titre:"L’orage d’août",theme:"Orage",niveau:2,tableau:[],
+ texte:"Depuis le matin, / une chaleur lourde pesait sur la campagne. / Les vaches s’étaient réfugiées / sous les arbres, / et les oiseaux s’étaient tus. / Vers cinq heures, de gros nuages noirs / envahirent le ciel. / Le vent se leva brusquement / et fit claquer les volets / de la vieille ferme. / Mon oncle se hâta / de rentrer le foin / que nous avions coupé la veille. / Puis un éclair déchira l’horizon, / suivi d’un grondement terrible. / Aussitôt, une pluie violente / s’abattit sur les champs. / Blottis près de la cheminée, / nous écoutions le tonnerre / rouler au-dessus de nos têtes. / Ma petite cousine, effrayée, / se cachait sous la table. / Quand l’orage s’éloigna enfin, / l’air était frais / et la terre sentait bon.",
+ pieges:[["réfugiées","Participe passé d’un verbe pronominal : il s’accorde avec le sujet « les vaches », féminin pluriel."],["tus","Participe passé du verbe pronominal « se taire » : il s’accorde avec le sujet « les oiseaux », masculin pluriel."],["noirs","Adjectif de couleur simple : il s’accorde avec « nuages », masculin pluriel."],["envahirent","Passé simple d’envahir, verbe du deuxième groupe, troisième personne du pluriel : terminaison -irent."],["coupé","Participe passé avec avoir : le COD « que », mis pour « le foin », est placé avant le verbe. « Foin » est masculin singulier : pas de marque visible."],["Blottis","Participe passé employé comme adjectif : il se rapporte à « nous », masculin pluriel."],["rouler","Après le verbe « écouter », le second verbe est à l’infinitif. Vérifie avec « mordre » : « écouter mordre »."]]},
+{id:"a11",titre:"La fête du village",theme:"Fête de village",niveau:2,tableau:[],
+ texte:"Le premier dimanche d’août, / le village entier / se préparait pour la fête. / Les hommes avaient dressé / une estrade sur la place, / et les femmes avaient suspendu / des guirlandes multicolores / entre les platanes. / Sur les tables, / on avait disposé / des tartes et des gâteaux. / L’après-midi, les enfants couraient / d’un manège à l’autre / en réclamant des sucreries. / Les anciens, assis à l’ombre, / jouaient aux cartes / ou regardaient les passants. / Le soir venu, / l’orchestre commença à jouer, / et les couples envahirent la piste. / Ma sœur, qui portait / des rubans jaune paille / dans les cheveux, / dansa jusqu’à minuit / avec le garçon du boulanger. / Quand les derniers lampions s’éteignirent, / la place retrouva son calme habituel.",
+ pieges:[["dressé","Participe passé avec avoir : le COD « une estrade » est placé après le verbe, donc pas d’accord."],["multicolores","Adjectif qui s’accorde avec « guirlandes » : il prend un s au pluriel."],["gâteaux","Les noms en -eau font leur pluriel en -x : un gâteau, des gâteaux."],["assis","Participe passé employé comme adjectif : il se rapporte à « les anciens », masculin pluriel (il se termine déjà par s au singulier)."],["ou","Conjonction de coordination sans accent : on peut la remplacer par « ou bien »."],["jaune","Adjectif de couleur composé (« jaune paille ») : il reste invariable, même si « rubans » est au pluriel."],["retrouva","Passé simple de retrouver, verbe du premier groupe, troisième personne du singulier : terminaison -a, sans t."]]},
+{id:"a12",titre:"Le voyage vers le sud",theme:"Voyage en train",niveau:2,tableau:["Inès","Marseille"],
+ texte:"Le train quitta la gare / à sept heures précises. / Installée près de la fenêtre, / Inès regardait défiler / les champs de blé / et les clochers lointains. / C’était la première fois / qu’elle voyageait seule. / Sa mère lui avait confié / un panier de provisions / et une lettre / qu’elle devait remettre à sa tante. / En face d’elle, un vieil homme / lisait son journal en fronçant les sourcils, / tandis qu’une jeune femme / berçait son bébé. / Peu à peu, le paysage changea : / les collines verdoyantes firent place / à des plaines brûlées par le soleil. / Quand le train s’arrêta / enfin à la gare de Marseille, / Inès aperçut sa tante / qui agitait les bras / sur le quai.",
+ pieges:[["précises","Adjectif qui s’accorde avec « heures », féminin pluriel."],["Installée","Participe passé employé comme adjectif : il se rapporte à « Inès », féminin singulier."],["défiler","Après le verbe « regardait », le second verbe est à l’infinitif. Vérifie avec « mordre » : « regardait mordre »."],["confié","Participe passé avec avoir : les COD (« un panier », « une lettre ») sont placés après le verbe, donc pas d’accord."],["berçait","Imparfait de bercer : la cédille sous le c garde le son [s] devant la lettre a."],["Peu","« Peu » est un adverbe (« peu à peu »). Ne le confonds pas avec « peut », du verbe pouvoir, que l’on peut remplacer par « pouvait »."],["brûlées","Participe passé employé comme adjectif : il s’accorde avec « plaines », féminin pluriel, et garde l’accent circonflexe de « brûler »."]]},
+{id:"a13",titre:"Une nuit à la belle étoile",theme:"Nuit",niveau:2,tableau:["Julien"],
+ texte:"Cet été-là, mes cousins et moi / avions décidé de dormir / dans le pré, derrière la grange. / Allongés sur nos couvertures, / nous contemplions le ciel / où brillaient des milliers d’étoiles. / Autour de nous, / la nuit était pleine de bruits / que nous ne connaissions pas : / le cri d’une chouette, / le froissement des herbes, / le chant monotone des grillons. / Mon cousin Julien, / qui se vantait d’être courageux, / sursautait au moindre craquement. / Vers minuit, une étoile filante / traversa le ciel. / « Fais un vœu ! » chuchota ma cousine. / Je fermai les yeux / et souhaitai que cet été / ne finisse jamais. / Puis le sommeil nous gagna, / et nous nous endormîmes / sous la voûte immense.",
+ pieges:[["avions","Le sujet « mes cousins et moi » équivaut à « nous » : le verbe se conjugue à la première personne du pluriel."],["Allongés","Participe passé employé comme adjectif : il se rapporte à « nous », un groupe de garçons et de filles, donc masculin pluriel."],["où","Pronom relatif de lieu (« le ciel où… ») avec un accent grave : on ne peut pas le remplacer par « ou bien »."],["brillaient","Imparfait de briller, troisième personne du pluriel : le sujet « des milliers d’étoiles » est placé après le verbe."],["sursautait","Imparfait de sursauter, troisième personne du singulier (le sujet est « mon cousin Julien ») : terminaison -ait."],["traversa","Passé simple de traverser, verbe du premier groupe, troisième personne du singulier : terminaison -a, sans t."],["endormîmes","Passé simple de s’endormir, première personne du pluriel : terminaison -îmes avec un accent circonflexe."]]},
+{id:"a14",titre:"Mon grand-père",theme:"Portrait d’un grand-père",niveau:2,tableau:[],
+ texte:"Mon grand-père était un homme / grand et sec, / aux cheveux blancs / toujours en bataille. / Ses mains, larges et calleuses, / gardaient la trace des années / qu’il avait passées aux champs. / Il parlait peu, / mais ses yeux gris / pétillaient de malice / quand il racontait / ses souvenirs de jeunesse. / Le dimanche, il s’installait / sous le tilleul de la cour / et taillait de petits bateaux / dans des morceaux de bois. / Chaque matin, il se levait avant l’aube, / chaussait ses bottes marron / et partait soigner ses animaux. / Je l’accompagnais souvent. / Il m’avait appris / à reconnaître les oiseaux / à leur chant / et à prévoir la pluie / en observant les nuages. / Aujourd’hui encore, je pense à lui / quand j’entends un merle siffler.",
+ pieges:[["blancs","Adjectif de couleur simple : il s’accorde avec « cheveux », masculin pluriel."],["passées","Participe passé avec avoir : le COD « qu’ », mis pour « les années », est placé avant le verbe, donc accord au féminin pluriel."],["peu","Adverbe invariable (« il parlait peu »). Ne le confonds pas avec « peut », du verbe pouvoir."],["marron","« Marron » est un nom employé comme adjectif de couleur : il reste invariable, même avec « bottes »."],["animaux","Les noms en -al font en général leur pluriel en -aux : un animal, des animaux."],["soigner","Après le verbe « partait », le second verbe est à l’infinitif. Vérifie avec « prendre » : « partait prendre »."],["leur","Déterminant possessif devant un nom singulier (« chant ») : il ne prend pas de s ici."]]},
+{id:"a15",titre:"L’ascension",theme:"Montagne",niveau:3,tableau:["Antoine"],
+ texte:"Le jour se levait à peine / lorsque les trois randonneurs / quittèrent le refuge. / Un brouillard épais / noyait encore la vallée, / mais au-dessus d’eux, / les sommets enneigés / se teintaient déjà de rose. / Ils marchèrent pendant des heures / sur un sentier étroit / qui serpentait entre les rochers. / L’air était vif, / et leurs souffles formaient / de petits nuages blancs. / Antoine, le cadet du groupe, / avançait en tête / sans se plaindre, / même si ses jambes lui faisaient mal. / Vers midi, ils atteignirent enfin le col. / Le spectacle qui s’offrit à eux / les laissa sans voix : / des glaciers bleutés, / des crêtes aiguës / et, tout en bas, des lacs minuscules / qui brillaient comme des miroirs. / Ils s’assirent sur une pierre / et partagèrent le pain et le fromage / qu’ils avaient emportés. / Ce moment, ils ne l’oublieraient jamais.",
+ pieges:[["quittèrent","Passé simple de quitter, troisième personne du pluriel : terminaison -èrent avec un accent grave."],["enneigés","Participe passé employé comme adjectif : il s’accorde avec « les sommets », masculin pluriel. Il s’écrit avec deux n, comme « en » suivi de « neige »."],["leurs","Déterminant possessif devant un nom pluriel (« souffles ») : il prend un s."],["plaindre","Après la préposition « sans », le verbe est à l’infinitif (ici le verbe pronominal « se plaindre »)."],["atteignirent","Passé simple d’atteindre, troisième personne du pluriel : terminaison -irent, et on garde le groupe -gn-."],["aiguës","Adjectif « aigu » au féminin pluriel : le tréma sur le e indique qu’il faut prononcer le u."],["emportés","Participe passé avec avoir : le COD « qu’ », mis pour « le pain et le fromage », est placé avant le verbe, donc accord au masculin pluriel."]]},
+{id:"a16",titre:"La lettre du front",theme:"Grande Guerre",niveau:3,tableau:["Jeanne","Louis","Verdun"],
+ texte:"Ce matin de mars, / le facteur s’arrêta devant la ferme / et tendit une enveloppe froissée à Jeanne. / Elle reconnut aussitôt / l’écriture de son mari, / parti depuis deux ans pour le front. / Ses mains tremblaient / lorsqu’elle ouvrit l’enveloppe. / Dans sa lettre, Louis expliquait / qu’il se trouvait près de Verdun, / dans une tranchée boueuse / où l’eau montait jusqu’aux genoux. / Les obus tombaient jour et nuit, / et plusieurs de ses camarades / avaient été blessés. / Pourtant, il ne se plaignait pas. / Il demandait des nouvelles / des enfants et des récoltes, / et il promettait / de rentrer avant l’hiver. / Jeanne relut la lettre plusieurs fois, / puis elle la rangea / dans le tiroir où elle gardait / toutes celles qu’il lui avait envoyées. / Le soir, elle s’assit près du feu / et commença sa réponse, / en cachant sa peur / pour ne pas l’alarmer.",
+ pieges:[["froissée","Participe passé employé comme adjectif : il s’accorde avec « une enveloppe », féminin singulier."],["parti","Participe passé employé seul : il se rapporte à « son mari », masculin singulier."],["boueuse","Adjectif en -eux mis au féminin (« une tranchée boueuse ») : -eux devient -euse."],["blessés","Participe passé avec être (« avaient été blessés ») : il s’accorde avec le sujet « plusieurs de ses camarades », masculin pluriel."],["plaignait","Imparfait de se plaindre : le d disparaît et l’on écrit -gn- devant la terminaison -ait."],["envoyées","Participe passé avec avoir : le COD « qu’ », mis pour « celles » (les lettres), est placé avant le verbe, donc accord au féminin pluriel."],["rentrer","Après « promettait de », le verbe est à l’infinitif. Vérifie avec « prendre » : « il promettait de prendre »."]]},
+{id:"a17",titre:"La traversée",theme:"Exil",niveau:3,tableau:["Nadia"],
+ texte:"Le bateau s’éloignait lentement / du port où Nadia était née. / Accoudée au bastingage, / elle regardait les maisons blanches / disparaître une à une / dans la brume du soir. / Ses parents avaient vendu / leurs meubles, leurs bijoux / et presque toutes leurs affaires / pour payer la traversée. / Ils n’emportaient que deux valises usées / et quelques photographies jaunies, / soigneusement enveloppées dans un foulard de soie. / Sur le pont, des familles entières / s’étaient blotties les unes contre les autres. / Certains pleuraient en silence, / d’autres chantaient à voix basse / les chansons de leur enfance. / Nadia ne savait pas / ce qui l’attendait / de l’autre côté de la mer. / Sa mère lui avait parlé / d’une grande ville, / d’une école neuve / et d’une vie meilleure. / Pourtant, son cœur se serrait / à l’idée de ne jamais revoir / sa grand-mère, restée au village.",
+ pieges:[["née","Participe passé avec être : il s’accorde avec le sujet « Nadia », féminin singulier."],["disparaître","Après le verbe « regardait », le second verbe est à l’infinitif. Il garde l’accent circonflexe sur le i devant le t."],["bijoux","Bijou fait partie des sept noms en -ou qui prennent un x au pluriel (bijou, caillou, chou, genou, hibou, joujou, pou)."],["jaunies","Participe passé employé comme adjectif : il s’accorde avec « photographies », féminin pluriel."],["blotties","Participe passé d’un verbe pronominal : il s’accorde avec le sujet « des familles entières », féminin pluriel."],["leur","Déterminant possessif devant un nom singulier (« enfance ») : pas de s, car chacun n’a qu’une enfance."],["restée","Participe passé employé seul : il se rapporte à « sa grand-mère », féminin singulier."]]},
+{id:"a18",titre:"La filature",theme:"Usine au dix-neuvième siècle",niveau:3,tableau:["Margot"],
+ texte:"La sirène de l’usine / retentit à cinq heures du matin. / Dans la cour encore obscure, / des centaines d’ouvriers / avançaient en silence, / le visage creusé par la fatigue. / Parmi eux se trouvait Margot, / une fillette de douze ans / que la misère avait obligée à travailler. / Dans l’immense atelier, / les métiers à tisser / faisaient un vacarme assourdissant, / et l’air était chargé / d’une poussière blanche / qui irritait la gorge. / Margot devait surveiller les bobines / et renouer les brins cassés / sans jamais arrêter les machines. / Le contremaître, un homme sévère / aux gestes brusques, / passait entre les rangs / et punissait la moindre distraction. / Les journées duraient quatorze heures, / et les salaires étaient misérables. / Le soir, quand Margot rentrait / dans sa mansarde glacée, / elle s’endormait aussitôt, / trop épuisée pour manger la soupe / que sa mère lui avait préparée.",
+ pieges:[["retentit","Passé simple de retentir, verbe du deuxième groupe, troisième personne du singulier : terminaison -it."],["avançaient","Imparfait d’avancer, troisième personne du pluriel : la cédille garde le son [s] devant la lettre a."],["Parmi","Mot invariable : il ne prend jamais de s."],["obligée","Participe passé avec avoir : le COD « que », mis pour « une fillette » (Margot), est placé avant le verbe, donc accord au féminin singulier."],["cassés","Participe passé employé comme adjectif : il s’accorde avec « brins », masculin pluriel."],["arrêter","Après la préposition « sans », le verbe est à l’infinitif. Vérifie avec « mordre » : « sans jamais mordre »."],["préparée","Participe passé avec avoir : le COD « que », mis pour « la soupe », est placé avant le verbe, donc accord au féminin singulier."]]},
+{id:"a19",titre:"Le déménagement",theme:"Départ et séparation",niveau:3,tableau:["Lucie","Camille"],
+ texte:"Le camion de déménagement / était garé devant la maison / depuis le matin. / Assise sur le muret, / Lucie regardait les déménageurs / emporter un à un / les meubles de son amie Camille. / Les deux filles s’étaient connues / à l’école maternelle / et ne s’étaient jamais quittées. / Elles avaient partagé / leurs secrets, leurs goûters / et leurs fous rires. / Mais le père de Camille / avait trouvé un emploi / dans une ville lointaine, / et toute la famille devait partir. / Quand la dernière caisse fut chargée, / Camille s’approcha de son amie / et lui tendit un carnet / aux pages bleu ciel. / « Tu m’écriras, promis ? » demanda-t-elle / d’une voix tremblante. / Lucie hocha la tête / sans pouvoir répondre. / La voiture démarra, / et une main s’agita longtemps / derrière la vitre. / Lucie resta là, immobile, / jusqu’à ce que la rue redevienne déserte.",
+ pieges:[["garé","Participe passé avec être : il s’accorde avec le sujet « le camion », masculin singulier."],["connues","Participe passé d’un verbe pronominal : « s’ » est COD (elles ont connu qui ? l’une l’autre) et placé avant, donc accord au féminin pluriel."],["quittées","Même règle : « s’ » est COD et placé avant le verbe, donc accord avec « les deux filles », féminin pluriel."],["chargée","Participe passé avec être (« fut chargée ») : il s’accorde avec le sujet « la dernière caisse », féminin singulier."],["bleu","Adjectif de couleur composé (« bleu ciel ») : il reste invariable, même avec « pages »."],["répondre","Après « sans pouvoir », le verbe est à l’infinitif."],["là","Adverbe de lieu avec un accent grave : on peut dire « là-bas ». Sans accent, « la » est un article ou un pronom."]]},
+{id:"a20",titre:"Le rideau rouge",theme:"Première fois au théâtre",niveau:3,tableau:["Émile"],
+ texte:"Ce soir-là, pour la première fois, / Émile franchit les portes / d’un véritable théâtre. / Son oncle lui avait offert / une place au balcon, / et l’enfant n’avait pensé / qu’à ce moment / pendant toute la semaine. / La salle l’éblouit aussitôt : / des fauteuils rouges, / des dorures étincelantes / et un lustre immense / qui scintillait au plafond. / Dans la fosse, les musiciens / accordaient leurs instruments. / Les spectateurs s’installaient en chuchotant. / Soudain, les lumières s’éteignirent, / et un silence profond / envahit la salle. / Le lourd rideau s’ouvrit lentement. / Des comédiens apparurent, / vêtus de costumes anciens, / et leurs voix puissantes emplirent l’espace. / Émile, fasciné, ne quittait pas / la scène des yeux. / Il riait, tremblait, retenait son souffle. / Lorsque la pièce s’acheva / et que les acteurs vinrent saluer, / il applaudit de toutes ses forces. / En sortant, il sut / qu’il voulait devenir comédien.",
+ pieges:[["offert","Participe passé avec avoir : le COD « une place » est placé après le verbe, donc pas d’accord."],["ce","Déterminant démonstratif devant le nom « moment ». « Se » est un pronom que l’on trouve devant un verbe (« il se lève »)."],["rouges","Adjectif de couleur simple : il s’accorde avec « fauteuils », masculin pluriel."],["apparurent","Passé simple d’apparaître, troisième personne du pluriel : terminaison -urent."],["vêtus","Participe passé employé comme adjectif : il s’accorde avec « des comédiens », masculin pluriel."],["fasciné","Participe passé employé comme adjectif : il se rapporte à « Émile », masculin singulier."],["saluer","Après le verbe « vinrent », le second verbe est à l’infinitif. Vérifie avec « prendre » : « vinrent prendre »."]]}
+);
+
+/* ===== dictees-b ===== */
+DICTEES.push(
+{id:"b01",titre:"Le phare",theme:"Mer",niveau:2,tableau:["Yann"],
+ texte:"Chaque soir, le vieux gardien / montait les marches étroites du phare. / Ce soir-là, le vent / s’était levé bien avant la nuit, / et les vagues furieuses / se brisaient contre les rochers noirs. / Yann alluma la grande lampe / qu’il avait nettoyée le matin même, / puis il colla son front / contre la vitre glacée. / Au loin, une barque / luttait contre la houle. / Où allaient donc ces pêcheurs / par un temps pareil ? / Le gardien savait bien / que sa lumière était / leur seul espoir. / Toute la nuit, il resta debout, / sans quitter des yeux / la petite embarcation. / À l’aube, les hommes épuisés / rentrèrent enfin au port, / et ils levèrent les bras / vers le phare / pour remercier leur ami.",
+ pieges:[["montait","Imparfait d’habitude (« chaque soir »), 3e personne du singulier : le sujet est « le vieux gardien », donc terminaison -ait."],["nettoyée","Participe passé avec avoir : cherche le COD. « qu’ » remplace « la grande lampe » et il est placé avant le verbe, donc accord au féminin singulier."],["Où","« Où » avec un accent indique le lieu (à quel endroit ?). Sans accent, « ou » signifie « ou bien »."],["ces","Déterminant démonstratif : on montre ces pêcheurs-là. Tu ne peux pas dire « les siens », donc ce n’est pas « ses »."],["Toute","Ici « tout » est un déterminant devant « la nuit » : il s’accorde avec ce nom féminin singulier."],["leur","Devant un nom, « leur » est un déterminant possessif. Il reste au singulier car il n’y a qu’un seul espoir (et un seul ami)."],["rentrèrent","Passé simple d’un verbe en -er, 3e personne du pluriel : terminaison -èrent, avec un accent grave."]]},
+{id:"b02",titre:"La rentrée",theme:"Collège",niveau:1,tableau:["Inès"],
+ texte:"Le premier matin de septembre, / Inès poussa la lourde grille du collège. / La cour était déjà pleine / d’élèves bruyants qui se racontaient / leurs vacances au soleil. / Elle ne connaissait personne, / et son cœur battait très fort. / Soudain, une fille aux cheveux bouclés / s’approcha d’elle en souriant : / « Tu es nouvelle ? / Viens avec nous, / on va te montrer la classe ! » / Toute la matinée, / les deux filles restèrent assises / côte à côte au premier rang. / Le soir, Inès rentra chez elle tout heureuse : / elle s’était fait une amie / dès la rentrée.",
+ pieges:[["pleine","Adjectif attribut du sujet « la cour » (relié par le verbe « être ») : il s’accorde au féminin singulier."],["bruyants","Adjectif qui qualifie « élèves » : masculin pluriel, donc -s. Il s’écrit avec un y."],["racontaient","Imparfait, 3e personne du pluriel : le sujet « qui » remplace « élèves ». Terminaison -aient."],["leurs","Déterminant possessif devant un nom pluriel (« vacances » est toujours au pluriel) : on écrit « leurs » avec un s."],["montrer","Après le verbe « aller » conjugué, le verbe est à l’infinitif. Remplace par « vendre » : « on va te vendre », donc -er."],["assises","Participe passé employé comme adjectif après « restèrent » : il s’accorde avec « les deux filles », féminin pluriel."],["tout","Devant un adjectif féminin qui commence par un h muet, « tout » est un adverbe (« complètement ») et reste invariable : « tout heureuse »."]]},
+{id:"b03",titre:"La cuisine de grand-mère",theme:"Famille",niveau:1,tableau:[],
+ texte:"Chaque dimanche, nous allions déjeuner / chez notre grand-mère. / Dans sa petite cuisine, / une odeur de beurre / et de cannelle flottait toujours. / Elle portait un tablier fleuri, / et ses mains, couvertes de farine, / pétrissaient la pâte sans s’arrêter. / Sur la table en bois / s’alignaient des pots de confiture / qu’elle avait préparés en été. / « Goûtez-moi ça, mes enfants, / mais ne vous brûlez pas ! » / disait-elle en riant. / Nous nous installions autour de la table, / et nous attendions, / impatients et gourmands, / la sortie du gâteau doré.",
+ pieges:[["déjeuner","Après le verbe « aller » conjugué, le verbe est à l’infinitif. Remplace par « prendre » : « nous allions prendre », donc -er."],["ses","Déterminant possessif : ce sont les mains de la grand-mère, « les siennes ». « ces » servirait à montrer."],["couvertes","Participe passé employé comme adjectif, qui se rapporte à « ses mains » : féminin pluriel."],["pétrissaient","Imparfait, 3e personne du pluriel (le sujet est « ses mains ») : terminaison -aient. Le verbe « pétrir » prend deux s à l’imparfait."],["préparés","Participe passé avec avoir : le COD « qu’ », mis pour « des pots de confiture », est placé avant le verbe, donc accord au masculin pluriel."],["brûlez","Impératif, 2e personne du pluriel : terminaison -ez. N’oublie pas l’accent circonflexe sur le u."],["gourmands","Adjectif qui se rapporte à « nous » (les petits-enfants) : masculin pluriel, donc -s."]]},
+{id:"b04",titre:"Le retour au village",theme:"Souvenirs",niveau:2,tableau:["Antoine"],
+ texte:"Après vingt ans d’absence, Antoine / revint dans le village où il était né. / Au premier regard, rien ne semblait / avoir changé : l’église dressait toujours / son clocher gris au-dessus des toits, / et la vieille fontaine chantait / sur la place déserte. / Pourtant, les volets de l’école / étaient fermés depuis longtemps, / et les herbes folles / avaient envahi la cour / où il avait tant joué. / Il s’arrêta devant la maison / de ses parents. / Quelqu’un l’avait repeinte en bleu, / et des rosiers grimpaient / le long du mur. / Une voisine âgée / le reconnut aussitôt et s’écria : / « Mon petit Antoine, / te voilà enfin revenu ! » / Ému, il sentit / ses yeux se remplir de larmes.",
+ pieges:[["où","« Où » avec un accent indique le lieu : le village dans lequel il était né. Sans accent, « ou » signifie « ou bien »."],["fermés","Participe passé employé avec être : il s’accorde avec le sujet « les volets », masculin pluriel."],["envahi","Participe passé avec avoir : le COD « la cour » est placé après le verbe, donc pas d’accord."],["ses","Déterminant possessif : les parents d’Antoine, « les siens ». « ces » servirait à montrer."],["repeinte","Participe passé avec avoir : le COD « l’ », mis pour « la maison », est placé avant le verbe, donc accord au féminin singulier."],["revenu","Participe passé qui se rapporte à « te », c’est-à-dire Antoine : masculin singulier."],["Ému","Adjectif qui se rapporte à « il » (Antoine) : masculin singulier. La majuscule garde son accent : É."]]},
+{id:"b05",titre:"La bibliothèque",theme:"Lecture",niveau:2,tableau:["Mathilde"],
+ texte:"La bibliothèque du quartier occupait / une ancienne demeure aux murs épais. / Le mercredi, Mathilde aimait / s’y réfugier dès la sortie des cours. / Elle traversait la grande salle / sur la pointe des pieds, / car le silence y était presque sacré. / Les étagères, chargées de livres anciens, / montaient jusqu’au plafond, / et une échelle permettait / d’atteindre les rayons supérieurs. / Ce jour-là, la jeune fille / découvrit un recueil de contes / qu’elle n’avait jamais remarqué. / Elle s’assit près de la fenêtre / et l’ouvrit avec précaution. / Les pages jaunies sentaient / la poussière et le temps. / Elle lut jusqu’au soir, / sans voir les heures passer, / et la bibliothécaire dut / lui toucher l’épaule / pour la prévenir que l’on fermait.",
+ pieges:[["réfugier","Après le verbe « aimait », le verbe est à l’infinitif. Remplace par « s’y rendre » : on entend un infinitif, donc -er."],["chargées","Participe passé employé comme adjectif, qui se rapporte à « les étagères » : féminin pluriel."],["remarqué","Participe passé avec avoir : le COD « qu’ », mis pour « un recueil », est placé avant. Il est masculin singulier, donc ni e ni s."],["jaunies","Participe passé employé comme adjectif, qui se rapporte à « les pages » : féminin pluriel."],["passer","Après « voir », le verbe est à l’infinitif. Remplace par « venir » : « sans voir les heures venir », donc -er."],["sans","« Sans » est une préposition, le contraire de « avec ». Ne la confonds pas avec « s’en » (du verbe « s’en aller »)."],["dut","Passé simple de « devoir », 3e personne du singulier : « dut », sans accent circonflexe (contrairement au participe passé « dû »)."]]},
+{id:"b06",titre:"Une nuit de novembre",theme:"Résistance",niveau:3,tableau:["Lucien"],
+ texte:"En novembre mille neuf cent quarante-trois, / le village vivait sous l’occupation allemande. / Chaque nuit, Lucien quittait / la ferme de ses parents / sans faire le moindre bruit. / Il traversait les champs gelés / jusqu’à la lisière de la forêt, / où se cachaient les francs-tireurs / de son groupe. / Ce soir-là, ils devaient récupérer / des armes qu’un avion anglais / avait parachutées dans une clairière. / Tous retenaient leur souffle / en guettant le ronronnement du moteur. / Enfin, un point lumineux / apparut dans le ciel sombre, / et des caisses descendirent lentement / au bout de leurs parachutes blancs. / Les résistants les cachèrent aussitôt / sous des branches et des feuilles mortes. / Lucien rentra à l’aube, / les mains écorchées et les pieds trempés, / mais le cœur léger. / Sa mère, qui ne s’était pas couchée, / ne lui posa aucune question : elle savait.",
+ pieges:[["cachaient","Le sujet est placé après le verbe : ce sont « les francs-tireurs » qui se cachaient. Le verbe est donc au pluriel : -aient."],["francs-tireurs","Nom composé d’un adjectif et d’un nom : les deux mots prennent la marque du pluriel."],["parachutées","Participe passé avec avoir : le COD « qu’ », mis pour « des armes », est placé avant le verbe, donc accord au féminin pluriel."],["Tous","Ici « tous » est un pronom qui signifie « tous les hommes » : il s’écrit au masculin pluriel et on prononce le s."],["leurs","Déterminant possessif devant un nom pluriel (« parachutes ») : il prend un s."],["écorchées","Participe passé employé comme adjectif, qui se rapporte à « les mains » : féminin pluriel."],["couchée","Verbe pronominal « se coucher » : « s’ » est COD (elle se couche elle-même). Le participe s’accorde avec le sujet « sa mère » : féminin singulier."]]},
+{id:"b07",titre:"Le cirque",theme:"Spectacle",niveau:1,tableau:["Zoé"],
+ texte:"Quand le cirque arriva au village, / tous les enfants coururent / vers la place du marché. / Des hommes robustes montaient / un immense chapiteau rouge et jaune, / tandis que les chevaux / se reposaient à l’ombre des platanes. / Le soir venu, la piste s’illumina, / et la fanfare se mit à jouer. / Assise au premier rang, / la petite Zoé retenait son souffle. / Les acrobates s’élancèrent / d’un trapèze à l’autre / sous les applaudissements du public, / puis un clown maladroit / fit rire toute la salle. / Les spectateurs, émerveillés, / ne voulaient pas repartir. / Ce fut une soirée inoubliable.",
+ pieges:[["tous","Déterminant devant « les enfants » : « tout » s’accorde avec le nom, masculin pluriel."],["coururent","Passé simple de « courir », 3e personne du pluriel : terminaison -urent, avec un seul r au milieu."],["robustes","Adjectif qui qualifie « des hommes » : masculin pluriel, donc -s."],["reposaient","Imparfait, 3e personne du pluriel (le sujet est « les chevaux ») : terminaison -aient."],["Assise","Participe passé employé comme adjectif, qui se rapporte à « la petite Zoé » : féminin singulier."],["toute","Déterminant devant « la salle », nom féminin singulier : on écrit « toute »."],["émerveillés","Participe passé employé comme adjectif, qui se rapporte à « les spectateurs » : masculin pluriel."]]},
+{id:"b08",titre:"Les vendanges",theme:"Campagne",niveau:2,tableau:["Julien"],
+ texte:"À la fin du mois de septembre, / toute la famille se réunissait / pour les vendanges. / Dès le lever du jour, / les cueilleurs s’étaient déjà dispersés / entre les rangs de vignes, / un panier à la main. / Les grappes, lourdes et sucrées, / brillaient sous la rosée. / Julien coupait les tiges / avec un sécateur / que son grand-père lui avait prêté, / et il remplissait son seau / sans jamais s’arrêter. / Vers midi, on s’installait / à l’ombre d’un noyer / pour partager le repas : / du pain, du fromage / et quelques tomates du jardin. / Le soir, les vendangeurs fatigués / chantaient en rentrant au domaine, / les doigts tout poisseux de jus.",
+ pieges:[["toute","Déterminant devant « la famille », nom féminin singulier : on écrit « toute »."],["dispersés","Verbe pronominal « se disperser » : « s’ » est COD, le participe s’accorde avec le sujet « les cueilleurs », masculin pluriel."],["sucrées","Adjectif qui se rapporte à « les grappes » : féminin pluriel."],["prêté","Participe passé avec avoir : le COD « que », mis pour « un sécateur », est placé avant. Il est masculin singulier, donc pas de marque d’accord."],["partager","Après la préposition « pour », le verbe est à l’infinitif. Remplace par « prendre » : « pour prendre le repas », donc -er."],["fatigués","Adjectif qui se rapporte à « les vendangeurs » : masculin pluriel."],["tout","Devant l’adjectif masculin « poisseux », « tout » est un adverbe (« complètement ») : il reste invariable."]]},
+{id:"b09",titre:"La ville la nuit",theme:"Ville",niveau:3,tableau:["Hugo"],
+ texte:"Lorsque la nuit tomba sur la ville, / des milliers de fenêtres s’allumèrent / les unes après les autres. / Du haut de la terrasse, / Hugo contemplait ce spectacle / qu’il n’avait encore jamais vu. / Les grandes avenues, bordées de lampadaires, / ressemblaient à des fleuves de lumière / où glissaient sans bruit / les voitures et les autobus. / Sur les trottoirs mouillés, / des passants pressés se hâtaient / vers les cinémas ou les cafés. / Quelque part, une sirène hurla, / puis se tut aussitôt. / Le jeune homme pensait / à son village silencieux, / où l’on n’entendait la nuit / que le cri des chouettes. / Ici, tout semblait vivant, et pourtant / il ne s’était jamais senti aussi seul. / Il resta longtemps accoudé / à la balustrade glacée, / et il ne rentra qu’au moment / où le ciel commença à pâlir.",
+ pieges:[["bordées","Participe passé employé comme adjectif, qui se rapporte à « les grandes avenues » : féminin pluriel."],["où","Pronom relatif de lieu (dans ces fleuves de lumière, dans ce village) : il prend un accent."],["ou","Conjonction de coordination : on peut la remplacer par « ou bien » (« les cinémas ou bien les cafés »), donc pas d’accent."],["pressés","Adjectif qui se rapporte à « des passants » : masculin pluriel."],["hâtaient","Imparfait du verbe « se hâter », 3e personne du pluriel : terminaison -aient. N’oublie pas l’accent circonflexe sur le a."],["tout","Ici « tout » est un pronom qui signifie « toute chose » : il reste au masculin singulier."],["senti","Verbe pronominal « se sentir » : le participe s’accorde avec le sujet « il », masculin singulier, donc ni e ni s."]]},
+{id:"b10",titre:"La rivière en été",theme:"Nature",niveau:1,tableau:[],
+ texte:"En juillet, la rivière coulait / lentement au fond de la vallée. / Chaque jour, après le déjeuner, / les enfants du hameau descendaient le sentier / qui menait à la plage de galets. / Ils retiraient leurs sandales / et s’avançaient dans l’eau fraîche / en poussant des cris de joie. / Les libellules bleues / volaient au ras des roseaux, / et de petits poissons argentés / filaient entre leurs jambes. / Les aînés plongeaient du haut d’un rocher. / Quand le soleil déclinait, / ils remontaient vers les maisons, / les cheveux mouillés / et les joues rougies par la chaleur.",
+ pieges:[["coulait","Imparfait, 3e personne du singulier (le sujet est « la rivière ») : terminaison -ait."],["leurs","Déterminant possessif devant un nom pluriel (les sandales, les jambes) : il prend un s."],["bleues","Adjectif qui qualifie « les libellules » : féminin pluriel, donc -es."],["argentés","Adjectif qui qualifie « de petits poissons » : masculin pluriel."],["déclinait","Imparfait, 3e personne du singulier (le sujet est « le soleil ») : terminaison -ait."],["mouillés","Adjectif qui se rapporte à « les cheveux » : masculin pluriel."],["rougies","Participe passé employé comme adjectif, qui se rapporte à « les joues » : féminin pluriel."]]},
+{id:"b11",titre:"La traversée du désert",theme:"Désert",niveau:3,tableau:[],
+ texte:"Depuis trois jours, la caravane avançait / lentement à travers les dunes. / Le sable brûlant reflétait / une lumière si vive / que les voyageurs devaient plisser les yeux. / Les chameaux, chargés de lourds ballots, / marchaient d’un pas régulier, / sans jamais sembler fatigués. / Au loin, on n’apercevait encore / aucune trace de l’oasis promise. / Personne ne parlait : / la chaleur avait épuisé / les forces de chacun. / Vers le soir, le vent se leva / et souleva des nuages de poussière / qui obscurcirent le ciel. / Les hommes s’étaient enveloppés / dans leurs manteaux / et avaient fait coucher les bêtes / derrière une dune. / Quand la tempête se fut calmée, / une fraîcheur inattendue / descendit sur le campement. / Le guide alluma un feu de branches sèches, / et tous se rassemblèrent autour des flammes. / Au-dessus de leurs têtes, / des milliers d’étoiles scintillaient / dans un silence immense.",
+ pieges:[["chargés","Participe passé employé comme adjectif, qui se rapporte à « les chameaux » : masculin pluriel."],["fatigués","Adjectif qui se rapporte à « les chameaux » : masculin pluriel."],["épuisé","Participe passé avec avoir : le COD « les forces de chacun » est placé après le verbe, donc pas d’accord."],["enveloppés","Verbe pronominal « s’envelopper » : « s’ » est COD, le participe s’accorde avec le sujet « les hommes », masculin pluriel. Attention aux deux p."],["fait","Le participe passé « fait » suivi d’un infinitif (« fait coucher ») reste toujours invariable."],["calmée","Passé antérieur du verbe pronominal « se calmer » : le participe s’accorde avec le sujet « la tempête », féminin singulier."],["obscurcirent","Passé simple de « obscurcir », 3e personne du pluriel (le sujet « qui » remplace « des nuages ») : terminaison -irent."]]},
+{id:"b12",titre:"Le port de pêche",theme:"Mer",niveau:2,tableau:[],
+ texte:"Au petit matin, le port s’éveillait / dans une odeur de sel et de goudron. / Les chalutiers, partis la veille, / rentraient les uns après les autres, / suivis par des nuées de mouettes criardes. / Sur les quais, les marins déchargeaient / des caisses pleines de poissons encore frétillants. / Les marchandes, les bras rougis par le froid, / criaient leurs prix / à qui voulait les entendre. / Un vieux pêcheur, / assis sur un tas de filets, / réparait les mailles / que la tempête avait déchirées. / Ses doigts agiles allaient et venaient / sans la moindre hésitation. / Vers dix heures, le calme revint / sur le port désert, / et seules les mouettes / se disputaient encore / les restes de la pêche.",
+ pieges:[["partis","Participe passé du verbe « partir », qui se conjugue avec être : il s’accorde avec « les chalutiers », masculin pluriel."],["criardes","Adjectif qui qualifie « des mouettes » : féminin pluriel."],["frétillants","Adjectif qui qualifie « poissons » : masculin pluriel. Attention aux deux l."],["rougis","Participe passé employé comme adjectif, qui se rapporte à « les bras » : masculin pluriel."],["déchirées","Participe passé avec avoir : le COD « que », mis pour « les mailles », est placé avant le verbe, donc accord au féminin pluriel."],["leurs","Déterminant possessif devant un nom pluriel (« prix », ici au pluriel) : il prend un s."],["seules","Adjectif qui se rapporte à « les mouettes » : féminin pluriel."]]},
+{id:"b13",titre:"Le naufrage",theme:"Aventure",niveau:3,tableau:["Paul"],
+ texte:"La tempête s’était levée / au milieu de la nuit, / et le navire, secoué par des vagues énormes, / craquait de toutes parts. / Les matelots avaient beau / pomper l’eau qui envahissait la cale, / elle montait sans cesse. / Le capitaine, debout sur le pont, / donnait ses ordres d’une voix ferme. / Vers trois heures du matin, / un choc terrible ébranla la coque : / le bateau avait heurté un récif. / « Tous aux canots ! » hurla le capitaine. / Paul se jeta dans une chaloupe / avec quatre de ses compagnons. / Pendant des heures, / ils ramèrent dans l’obscurité, / trempés et transis de froid, / sans savoir où les menait le courant. / Peu à peu, la mer s’apaisa. / À l’aube, ils aperçurent enfin / une bande de sable blanc / bordée de palmiers. / Épuisés, ils se laissèrent tomber sur la plage / et remercièrent le ciel / de les avoir épargnés.",
+ pieges:[["levée","Verbe pronominal « se lever » : le participe s’accorde avec le sujet « la tempête », féminin singulier."],["secoué","Participe passé employé comme adjectif, qui se rapporte à « le navire » : masculin singulier."],["toutes","Dans l’expression « de toutes parts », « tout » s’accorde avec le nom « parts », féminin pluriel."],["pomper","Après « avaient beau », le verbe est à l’infinitif. Remplace par « boire » : « avaient beau boire l’eau », donc -er."],["heurté","Participe passé avec avoir : le COD « un récif » est placé après le verbe, donc pas d’accord."],["bordée","Participe passé qui se rapporte à « une bande de sable » : c’est la bande qui est bordée, donc féminin singulier."],["épargnés","Participe passé avec avoir : le COD « les », mis pour les naufragés, est placé avant le verbe, donc accord au masculin pluriel."]]},
+{id:"b14",titre:"La neige en montagne",theme:"Montagne",niveau:1,tableau:["Camille"],
+ texte:"Pendant la nuit, la neige était tombée / en silence sur la montagne. / Au réveil, Camille découvrit / un paysage tout blanc. / Les sapins ployaient / sous un épais manteau glacé, / et les toits des chalets / brillaient au soleil. / Dans le silence, on entendait seulement / le cri lointain d’un corbeau. / Elle enfila vite ses bottes / et ses gants de laine, / puis elle courut dehors / avec son petit frère. / Ensemble, ils construisirent / un bonhomme de neige / et lui mirent une écharpe rouge. / Le soir, ils rentrèrent / les joues roses et les mains gelées.",
+ pieges:[["tombée","Participe passé employé avec être : il s’accorde avec le sujet « la neige », féminin singulier."],["tout","Devant l’adjectif masculin « blanc », « tout » est un adverbe (« complètement ») : il reste invariable."],["ployaient","Imparfait du verbe « ployer », 3e personne du pluriel (le sujet est « les sapins ») : le y reste devant la terminaison -aient."],["enfila","Passé simple d’un verbe en -er, 3e personne du singulier : terminaison -a, sans s ni t."],["ses","Déterminant possessif : ce sont les bottes de Camille, « les siennes »."],["construisirent","Passé simple de « construire », 3e personne du pluriel : terminaison -irent."],["gelées","Adjectif qui se rapporte à « les mains » : féminin pluriel."]]},
+{id:"b15",titre:"Le bal du quatorze juillet",theme:"Fête",niveau:2,tableau:["Margot"],
+ texte:"Le soir du quatorze juillet, / tout le village s’était rassemblé / sur la place de la mairie. / Des lampions multicolores pendaient / entre les platanes, / et un petit orchestre jouait / des airs joyeux sur une estrade. / Après le feu d’artifice, / les couples s’élancèrent / sur la piste de danse. / Margot, qui portait sa robe neuve, / n’osait pas s’approcher des danseurs. / Assise sur un banc, / elle regardait danser / ses cousines et leurs amies. / Soudain, un garçon timide / s’inclina devant elle : / « Voulez-vous danser avec moi ? » / Elle rougit, hésita un instant, / puis elle accepta en souriant. / Ils dansèrent jusqu’à minuit, / sans se soucier / des regards amusés / de toute l’assistance.",
+ pieges:[["tout","Déterminant devant « le village », nom masculin singulier : on écrit « tout »."],["rassemblé","Verbe pronominal « se rassembler » : le participe s’accorde avec le sujet « tout le village », masculin singulier."],["multicolores","Adjectif qui qualifie « des lampions » : masculin pluriel, donc -s."],["danser","Après « regardait », le verbe est à l’infinitif. Remplace par « courir » : « elle regardait courir », donc -er."],["ses","Déterminant possessif : ce sont les cousines de Margot, « les siennes »."],["leurs","Déterminant possessif devant un nom pluriel (« amies ») : il prend un s."],["amusés","Adjectif qui se rapporte à « des regards » : masculin pluriel."]]},
+{id:"b16",titre:"Lettre du front",theme:"Grande Guerre",niveau:3,tableau:["Albert"],
+ texte:"Ma chère maman, / je t’écris ces quelques lignes / à la lueur d’une bougie, / au fond de notre tranchée. / Depuis une semaine, / la pluie n’a pas cessé de tomber, / et la boue nous monte jusqu’aux genoux. / Les obus que l’ennemi a lancés cette nuit / ont fait trembler la terre / pendant des heures. / Mes camarades et moi, / nous nous sommes serrés / les uns contre les autres / pour nous protéger du froid. / Ne t’inquiète pas trop pour moi : / je mange à ma faim / et je n’ai pas été blessé. / J’ai bien reçu le colis / que tu m’as envoyé, / et les chaussettes que tu as tricotées / m’ont fait chaud au cœur. / Embrasse ma petite sœur / et dis-lui que je pense à elle. / J’espère vous revoir bientôt, / quand toute cette folie sera finie. / Je t’embrasse bien fort, ton Albert.",
+ pieges:[["ces","Déterminant démonstratif : tu peux ajouter « -ci » après le nom (« ces lignes-ci »). Ne le confonds pas avec « ses » (les siennes)."],["lancés","Participe passé avec avoir : le COD « que », mis pour « les obus », est placé avant le verbe, donc accord au masculin pluriel."],["trembler","Après « ont fait », le verbe est à l’infinitif. Remplace par « vendre » : on dirait « ont fait vendre », jamais « ont fait vendu ». C’est donc l’infinitif en -er."],["serrés","Verbe pronominal « se serrer » : « nous » est COD, le participe s’accorde avec le sujet « mes camarades et moi », masculin pluriel."],["envoyé","Participe passé avec avoir : le COD « que », mis pour « le colis », est placé avant. Il est masculin singulier, donc pas de marque d’accord."],["tricotées","Participe passé avec avoir : le COD « que », mis pour « les chaussettes », est placé avant le verbe, donc accord au féminin pluriel."],["toute","Déterminant devant « cette folie », nom féminin singulier : on écrit « toute »."]]},
+{id:"b17",titre:"Le déménagement",theme:"Maison",niveau:1,tableau:["Noé"],
+ texte:"Le jour du déménagement, / la maison paraissait immense et triste. / Les déménageurs avaient emporté / les meubles, les cartons / et les tapis roulés. / Dans le salon, il ne restait / que quelques journaux froissés. / Noé erra une dernière fois / dans les pièces vides, / où ses pas résonnaient étrangement. / Dans sa chambre, / il retrouva sur le mur / les petits traits de crayon / que sa mère avait tracés chaque année / pour mesurer sa taille. / Il les caressa du bout des doigts, / puis il ferma doucement la porte / et descendit l’escalier sans se retourner.",
+ pieges:[["emporté","Participe passé avec avoir : le COD « les meubles, les cartons et les tapis » est placé après le verbe, donc pas d’accord."],["vides","Adjectif qui qualifie « les pièces » : féminin pluriel, donc -s."],["où","Pronom relatif de lieu (dans ces pièces) : il prend un accent. Sans accent, « ou » signifie « ou bien »."],["résonnaient","Imparfait, 3e personne du pluriel (le sujet est « ses pas ») : terminaison -aient. « Résonner » prend deux n."],["tracés","Participe passé avec avoir : le COD « que », mis pour « les petits traits », est placé avant le verbe, donc accord au masculin pluriel."],["mesurer","Après la préposition « pour », le verbe est à l’infinitif. Remplace par « prendre » : « pour prendre sa taille », donc -er."],["retourner","Après la préposition « sans », le verbe est à l’infinitif. Remplace par « se battre » : « sans se battre », donc -er."]]},
+{id:"b18",titre:"La finale",theme:"Sport",niveau:2,tableau:["Nadia"],
+ texte:"Le jour de la finale régionale, / les gradins du stade étaient remplis / de spectateurs enthousiastes. / Nadia s’était échauffée / pendant une demi-heure, / et elle sentait son cœur / battre à tout rompre. / Au coup de pistolet, / les huit coureuses s’élancèrent / sur la piste rouge. / Dans le dernier virage, / la jeune fille, qui était restée / en quatrième position, accéléra brusquement. / Elle dépassa une adversaire, / puis une deuxième. / Ses jambes devenaient lourdes, / mais elle ne voulait pas abandonner. / Elle franchit la ligne d’arrivée la première, / les bras levés vers le ciel. / Ses parents, qui l’avaient encouragée / tout au long de la course, / se précipitèrent pour l’embrasser.",
+ pieges:[["remplis","Participe passé employé avec être : il s’accorde avec le sujet « les gradins », masculin pluriel."],["échauffée","Verbe pronominal « s’échauffer » : « s’ » est COD, le participe s’accorde avec le sujet « Nadia », féminin singulier."],["demi-heure","Placé devant le nom et relié par un trait d’union, « demi » reste invariable : « une demi-heure »."],["restée","Participe passé du verbe « rester », conjugué avec être : il s’accorde avec le sujet « qui », mis pour « la jeune fille », féminin singulier."],["abandonner","Après « voulait », le verbe est à l’infinitif. Remplace par « vendre » : « elle ne voulait pas vendre », donc -er."],["levés","Participe passé employé comme adjectif, qui se rapporte à « les bras » : masculin pluriel."],["encouragée","Participe passé avec avoir : le COD « l’ », mis pour Nadia, est placé avant le verbe, donc accord au féminin singulier."]]},
+{id:"b19",titre:"Seul dans la maison",theme:"Peur",niveau:2,tableau:["Thomas"],
+ texte:"Ce soir-là, Thomas était seul / dans la vieille maison familiale. / Ses parents étaient partis dîner / chez des amis / et ne rentreraient qu’après minuit. / Dehors, le vent sifflait / entre les branches nues, / et la pluie frappait les carreaux. / Soudain, un craquement retentit à l’étage. / Le garçon leva la tête, / le souffle coupé. / Ce n’était peut-être / qu’une porte mal fermée… / Il se répétait / qu’il n’y avait rien à craindre, / mais ses mains tremblaient. / Il monta l’escalier / marche après marche, / une lampe de poche à la main. / Au bout du couloir, / la porte du grenier, / qu’il avait pourtant fermée le matin, / était grande ouverte. / Une ombre bondit vers lui : / ce n’était que le chat / des voisins, tout trempé.",
+ pieges:[["partis","Participe passé du verbe « partir », conjugué avec être : il s’accorde avec le sujet « ses parents », masculin pluriel."],["dîner","Après « étaient partis », le verbe est à l’infinitif (ils sont partis pour dîner). Remplace par « boire » : on dirait « étaient partis boire », donc c’est l’infinitif en -er. Garde l’accent circonflexe sur le i."],["nues","Adjectif qui qualifie « les branches » : féminin pluriel."],["peut-être","Adverbe qui signifie « sans doute » : il s’écrit avec un trait d’union. On écrit « peut être » en deux mots seulement quand on peut dire « pouvait être »."],["fermée","Deux cas : dans « mal fermée », c’est un adjectif qui s’accorde avec « porte ». Dans « qu’il avait fermée », le COD « qu’ » (la porte) est placé avant le verbe avoir : féminin singulier."],["grande","Dans « grande ouverte », « grand » s’accorde avec le nom même s’il a le sens de « complètement » : la porte est grande ouverte."],["tout","Devant l’adjectif masculin « trempé », « tout » est un adverbe (« complètement ») : il reste invariable."]]},
+{id:"b20",titre:"L’amitié brisée",theme:"Amitié",niveau:3,tableau:["Élise","Jeanne"],
+ texte:"Depuis l’école primaire, / Élise et Jeanne ne se quittaient jamais. / Elles s’étaient juré / de rester amies toute leur vie, / et rien ne semblait / pouvoir les séparer. / Pourtant, au cours du printemps, tout changea. / Jeanne avait confié à son amie / un secret qu’elle n’avait révélé à personne. / Quelques jours après, / toute la classe le connaissait. / Blessée, Jeanne refusa d’écouter / les explications d’Élise, / qui jurait n’avoir rien dit. / Les deux jeunes filles s’évitèrent / pendant de longues semaines. / Dans la cour, / elles passaient l’une à côté de l’autre / sans même échanger un regard. / Ce ne fut qu’en juin / qu’Élise apprit la vérité : / une camarade jalouse / avait répété partout / les confidences qu’elle avait surprises. / Mais il était trop tard : / Jeanne avait quitté la ville, / et les lettres qu’elles s’étaient écrites / dormaient au fond d’un tiroir.",
+ pieges:[["juré","Verbe pronominal « se jurer » : elles ont juré l’une à l’autre, « s’ » est COI. Le COD (« de rester amies ») est placé après : le participe ne s’accorde pas."],["toute","Déterminant devant « leur vie », nom féminin singulier : on écrit « toute »."],["révélé","Participe passé avec avoir : le COD « qu’ » remplace « un secret », masculin singulier, donc aucune marque d’accord."],["Blessée","Participe passé employé comme adjectif, qui se rapporte à « Jeanne » : féminin singulier."],["surprises","Participe passé avec avoir : le COD « qu’ », mis pour « les confidences », est placé avant le verbe, donc accord au féminin pluriel."],["écrites","Verbe pronominal « s’écrire » : elles ont écrit l’une à l’autre, « s’ » est COI. On accorde avec le COD « qu’ », mis pour « les lettres », placé avant : féminin pluriel."],["quitté","Participe passé avec avoir : le COD « la ville » est placé après le verbe, donc pas d’accord."]]}
+);
+
+/* ===== phrases ===== */
+PHRASES.push(
+{c:"pp-etre",t:"Les hirondelles sont revenues / avant la fin de l’hiver, / au grand étonnement du village.",m:"revenues",r:"Participe passé avec être : il s’accorde avec le sujet. Demande-toi « qui est revenu ? » : « les hirondelles », féminin pluriel, donc -ées."},
+{c:"pp-etre",t:"Ma grand-mère était née / dans une petite maison / au bord de la rivière.",m:"née",r:"Participe passé avec être : il s’accorde avec le sujet « ma grand-mère », féminin singulier. Demande-toi « qui était né ? »."},
+{c:"pp-etre",t:"Les feuilles mortes sont tombées / sans bruit / sur le chemin du jardin.",m:"tombées",r:"Participe passé avec être : il s’accorde avec le sujet « les feuilles mortes », féminin pluriel. Demande-toi « qui est tombé ? »."},
+{c:"pp-etre",t:"Quand les voyageurs sont arrivés à la gare, / le dernier train / était déjà parti.",m:"arrivés",r:"Participe passé avec être : il s’accorde avec le sujet « les voyageurs », masculin pluriel. Demande-toi « qui est arrivé ? »."},
+{c:"pp-etre",t:"Ses deux sœurs sont restées / sur le quai / jusqu’à la disparition du navire.",m:"restées",r:"Participe passé avec être : il s’accorde avec le sujet « ses deux sœurs », féminin pluriel. Demande-toi « qui est resté ? »."},
+{c:"pp-etre",t:"Quand la nuit fut venue, / les loups sortirent / de la forêt profonde.",m:"venue",r:"Participe passé avec être : il s’accorde avec le sujet « la nuit », féminin singulier. Demande-toi « qu’est-ce qui était venu ? »."},
+{c:"pp-etre",t:"Les danseuses sont entrées / sur la scène / dans un silence absolu.",m:"entrées",r:"Participe passé avec être : il s’accorde avec le sujet « les danseuses », féminin pluriel. Demande-toi « qui est entré ? »."},
+{c:"pp-etre",t:"Toutes ces histoires / sont devenues célèbres / grâce à la voix de ma grand-mère.",m:"devenues",r:"Participe passé avec être : il s’accorde avec le sujet « toutes ces histoires », féminin pluriel. Demande-toi « qu’est-ce qui est devenu célèbre ? »."},
+{c:"pp-etre",t:"Les vieilles photographies / ont été retrouvées / au fond d’un grenier poussiéreux.",m:"retrouvées",r:"Voix passive (être conjugué) : le participe passé s’accorde avec le sujet « les vieilles photographies », féminin pluriel. Demande-toi « qu’est-ce qui a été retrouvé ? »."},
+{c:"pp-etre",t:"La lettre a été déchirée / et jetée au feu / sans avoir été lue.",m:"déchirée",r:"Voix passive : après « a été », le participe passé s’accorde avec le sujet « la lettre », féminin singulier. Demande-toi « qu’est-ce qui a été déchiré ? »."},
+{c:"pp-etre",t:"Les routes de montagne / ont été fermées / à cause de la tempête de neige.",m:"fermées",r:"Voix passive : après « ont été », le participe passé s’accorde avec le sujet « les routes », féminin pluriel. Demande-toi « qu’est-ce qui a été fermé ? »."},
+{c:"pp-etre",t:"Elles sont parties à l’aube / sans un mot, / laissant derrière elles une maison silencieuse.",m:"parties",r:"Participe passé avec être : il s’accorde avec le sujet « elles », féminin pluriel. Demande-toi « qui est parti ? »."},
+{c:"pp-avoir",t:"Les lettres que tu m’as envoyées / sont arrivées ce matin.",m:"envoyées",r:"Participe passé avec avoir : il s’accorde avec le COD « que », mis pour « les lettres », placé avant le verbe (féminin pluriel)."},
+{c:"pp-avoir",t:"Les roses qu’il avait cueillies / dans le jardin / embaumaient toute la maison.",m:"cueillies",r:"Participe passé avec avoir : il s’accorde avec le COD placé avant. Pose la question « il avait cueilli quoi ? » : « qu’ », mis pour « les roses », féminin pluriel."},
+{c:"pp-avoir",t:"Ces chansons, / je les ai écoutées / tant de fois que je les connais par cœur.",m:"écoutées",r:"Participe passé avec avoir : le COD « les », mis pour « ces chansons », est placé avant le verbe, donc accord au féminin pluriel."},
+{c:"pp-avoir",t:"Les enfants ont mangé / toutes les cerises / que leur grand-père avait ramassées.",m:"mangé",r:"Participe passé avec avoir : il ne s’accorde jamais avec le sujet. Le COD « toutes les cerises » est placé après le verbe, donc pas d’accord."},
+{c:"pp-avoir",t:"Les montagnes que nous avons aperçues / au loin / semblaient toucher le ciel.",m:"aperçues",r:"Participe passé avec avoir : le COD « que », mis pour « les montagnes », est placé avant le verbe, donc accord au féminin pluriel. N’oublie pas la cédille."},
+{c:"pp-avoir",t:"La lune a éclairé / les toits de la ville endormie / pendant toute la nuit.",m:"éclairé",r:"Participe passé avec avoir : on n’accorde pas avec le sujet « la lune ». Le COD « les toits » est placé après le verbe, donc pas d’accord."},
+{c:"pp-avoir",t:"Quelle belle aventure / vous avez vécue / pendant ces vacances au bord de la mer !",m:"vécue",r:"Participe passé avec avoir : le COD « quelle belle aventure » est placé avant le verbe, donc accord au féminin singulier. Vérifie : « vous avez vécu quoi ? »."},
+{c:"pp-avoir",t:"Les poèmes que mon grand-père a recopiés / dormaient au fond / d’un coffre de bois.",m:"recopiés",r:"Participe passé avec avoir : le COD « que », mis pour « les poèmes », est placé avant le verbe, donc accord au masculin pluriel."},
+{c:"pp-avoir",t:"Elles ont couru / sous la pluie battante / jusqu’à la porte de l’église.",m:"couru",r:"Participe passé avec avoir : il ne s’accorde pas avec le sujet « elles ». Il n’y a pas de COD (« couru quoi ? » : pas de réponse), donc pas d’accord."},
+{c:"pp-avoir",t:"Cette maison, / mes parents l’ont achetée / il y a bien longtemps.",m:"achetée",r:"Participe passé avec avoir : le COD « l’ », mis pour « cette maison », est placé avant le verbe, donc accord au féminin singulier."},
+{c:"pp-avoir",t:"Les heures qu’il a passées / à lire au coin du feu / restent ses plus beaux souvenirs.",m:"passées",r:"Participe passé avec avoir : « il a passé quoi ? » : « qu’ », mis pour « les heures ». Ce COD est placé avant le verbe, donc accord au féminin pluriel."},
+{c:"pp-avoir",t:"Les gros nuages noirs ont caché / le soleil / pendant tout l’après-midi.",m:"caché",r:"Participe passé avec avoir : pas d’accord avec le sujet « les gros nuages noirs ». Le COD « le soleil » est placé après le verbe, donc pas d’accord."},
+{c:"pp-pronominal",t:"Les deux amies se sont retrouvées / devant le café / après des années de silence.",m:"retrouvées",r:"Verbe pronominal : « elles ont retrouvé qui ? » : « se », mis pour « les deux amies ». Ce COD est placé avant, donc accord au féminin pluriel."},
+{c:"pp-pronominal",t:"Elles se sont lavé les mains / avant de passer à table / pour le dîner.",m:"lavé",r:"Verbe pronominal : « elles ont lavé quoi ? » : « les mains ». Ce COD est placé après le verbe, donc pas d’accord (« se » est ici un COI : à elles)."},
+{c:"pp-pronominal",t:"Les deux frères se sont parlé / pendant des heures / sans jamais se disputer.",m:"parlé",r:"Verbe pronominal : on parle « à » quelqu’un, donc « se » est un COI. Il n’y a pas de COD, donc pas d’accord."},
+{c:"pp-pronominal",t:"Ma sœur s’est blessée / en tombant / de la vieille échelle du grenier.",m:"blessée",r:"Verbe pronominal : « elle a blessé qui ? » : « s’ », mis pour « ma sœur ». Ce COD est placé avant, donc accord au féminin singulier."},
+{c:"pp-pronominal",t:"Les nuits se sont succédé / sans que le sommeil / vienne apaiser son inquiétude.",m:"succédé",r:"Verbe pronominal : on succède « à » quelque chose, donc « se » est un COI. Il n’y a pas de COD, donc le participe reste invariable."},
+{c:"pp-pronominal",t:"Les feuilles se sont envolées / dans un tourbillon / de vent glacé.",m:"envolées",r:"« S’envoler » n’existe qu’à la forme pronominale : le participe passé s’accorde avec le sujet « les feuilles », féminin pluriel."},
+{c:"pp-pronominal",t:"Elles se sont souri / timidement / avant de se serrer la main.",m:"souri",r:"Verbe pronominal : on sourit « à » quelqu’un, donc « se » est un COI. Pas de COD, donc pas d’accord : « souri » reste invariable."},
+{c:"pp-pronominal",t:"Ma mère s’est aperçue / trop tard / que la porte était restée ouverte.",m:"aperçue",r:"« S’apercevoir que » est un verbe essentiellement pronominal : le participe passé s’accorde avec le sujet « ma mère », féminin singulier."},
+{c:"pp-pronominal",t:"Les lettres qu’elles se sont envoyées / pendant la guerre / ont été retrouvées dans un tiroir.",m:"envoyées",r:"Verbe pronominal : « elles ont envoyé quoi ? » : « qu’ », mis pour « les lettres ». Ce COD est placé avant, donc accord au féminin pluriel (« se » est un COI)."},
+{c:"pp-pronominal",t:"Les deux sœurs se sont téléphoné / chaque soir / pendant tout l’hiver.",m:"téléphoné",r:"Verbe pronominal : on téléphone « à » quelqu’un, donc « se » est un COI. Pas de COD, donc pas d’accord."},
+{c:"pp-pronominal",t:"Après la course, / les coureuses se sont reposées / à l’ombre d’un grand chêne.",m:"reposées",r:"Verbe pronominal : « elles ont reposé qui ? » : « se », mis pour « les coureuses ». Ce COD est placé avant, donc accord au féminin pluriel."},
+{c:"pp-pronominal",t:"La vieille dame s’est rendu compte / de son erreur / bien trop tard.",m:"rendu",r:"Dans « se rendre compte », le COD est « compte », placé après le verbe : le participe « rendu » reste toujours invariable."},
+{c:"er-e",t:"Il faut arroser les fleurs / avant que le soleil / ne brûle leurs pétales.",m:"arroser",r:"Après « il faut », on met l’infinitif. Remplace par un verbe du troisième groupe : « il faut prendre », et non « il faut pris »."},
+{c:"er-e",t:"Nous avons longtemps marché / le long de la rivière / sans croiser personne.",m:"marché",r:"Après l’auxiliaire « avons », c’est un participe passé en -é. Remplace par un verbe du troisième groupe : « nous avons couru »."},
+{c:"er-e",t:"Si vous voulez réussir, / travaillez chaque jour / avec patience et régularité.",m:"travaillez",r:"Impératif à la deuxième personne du pluriel : terminaison -ez. Vérifie en remplaçant par un verbe du troisième groupe : « faites », « prenez »."},
+{c:"er-e",t:"Autrefois, / mon grand-père racontait / des histoires de loups au coin du feu.",m:"racontait",r:"Verbe conjugué à l’imparfait, troisième personne du singulier : terminaison -ait. Vérifie avec « nous » : « nous racontions »."},
+{c:"er-e",t:"Elle avait oublié / de fermer la fenêtre / avant de partir en voyage.",m:"fermer",r:"Après la préposition « de », on met l’infinitif. Remplace par un verbe du troisième groupe : « de prendre », et non « de pris »."},
+{c:"er-e",t:"Ce matin, le jardinier a coupé / les branches mortes / du vieux pommier.",m:"coupé",r:"Après l’auxiliaire « a », c’est un participe passé en -é. Remplace par un verbe du troisième groupe : « il a pris »."},
+{c:"er-e",t:"Vous allez adorer / ce roman / que ma tante m’a prêté.",m:"adorer",r:"Après le verbe « aller » conjugué, on met l’infinitif. Remplace par un verbe du troisième groupe : « vous allez lire »."},
+{c:"er-e",t:"Le chat guettait / les oiseaux / posés sur la branche du cerisier.",m:"guettait",r:"Verbe conjugué à l’imparfait, troisième personne du singulier : terminaison -ait. Vérifie avec « nous » : « nous guettions »."},
+{c:"er-e",t:"J’ai vu le facteur traverser / la place du marché / sous une pluie battante.",m:"traverser",r:"Après le verbe « voir », on met l’infinitif. Remplace par un verbe du troisième groupe : « j’ai vu le facteur courir »."},
+{c:"er-e",t:"Pourquoi avez-vous refusé / l’invitation si aimable / de vos nouveaux voisins ?",m:"refusé",r:"Après l’auxiliaire « avez », c’est un participe passé en -é, même si le sujet est inversé. Remplace par un verbe du troisième groupe : « avez-vous pris »."},
+{c:"er-e",t:"Chaque soir, / elle aimait regarder / le soleil disparaître derrière les collines.",m:"regarder",r:"Quand deux verbes se suivent, le second est à l’infinitif. Remplace par un verbe du troisième groupe : « elle aimait voir »."},
+{c:"er-e",t:"Quand vous aurez terminé vos devoirs, / rangez votre chambre / et venez dîner.",m:"rangez",r:"Impératif à la deuxième personne du pluriel : terminaison -ez. Vérifie avec un verbe du troisième groupe : « faites votre chambre », « venez »."},
+{c:"homo-1",t:"Mon frère a laissé / son vélo / contre le mur de la grange.",m:"a",r:"« a » sans accent est le verbe avoir. Vérifie : tu peux le remplacer par « avait » : « mon frère avait laissé »."},
+{c:"homo-1",t:"Nous irons à la mer / dès que les beaux jours / seront revenus.",m:"à",r:"« à » avec accent est une préposition. Vérifie : on ne peut pas dire « nous irons avait la mer »."},
+{c:"homo-1",t:"Le ciel est gris / et la mer / semble agitée ce soir.",m:"est",r:"« est » est le verbe être. Vérifie : tu peux le remplacer par « était » : « le ciel était gris »."},
+{c:"homo-1",t:"La forêt était sombre / et silencieuse, / comme si elle retenait son souffle.",m:"et",r:"« et » est une conjonction de coordination qui relie deux adjectifs. Vérifie : tu peux dire « et puis », mais pas « était »."},
+{c:"homo-1",t:"On entendait au loin / le chant des grillons / dans les champs de blé.",m:"On",r:"« On » est un pronom sujet. Vérifie : tu peux le remplacer par « il » : « il entendait au loin »."},
+{c:"homo-1",t:"Les voisins ont planté / un cerisier / au fond de leur jardin.",m:"ont",r:"« ont » est le verbe avoir au présent. Vérifie : tu peux le remplacer par « avaient » : « les voisins avaient planté »."},
+{c:"homo-1",t:"Ses parents sont partis / très tôt ce matin / pour éviter les embouteillages.",m:"sont",r:"« sont » est le verbe être. Vérifie : tu peux le remplacer par « étaient » : « ses parents étaient partis »."},
+{c:"homo-1",t:"Le vieux marin regardait / son bateau / s’éloigner lentement vers le large.",m:"son",r:"« son » est un déterminant possessif devant un nom. Vérifie : tu peux le remplacer par « mon » ou « ton » : « mon bateau »."},
+{c:"homo-1",t:"Ce soir-là, / on a entendu frapper / trois coups à la porte du manoir.",m:"on",r:"« on » est un pronom sujet, suivi ici du verbe « a ». Vérifie : remplace par « il » : « il a entendu ». « ont » serait impossible."},
+{c:"homo-1",t:"Le vent a soufflé toute la nuit / et a arraché / les tuiles du toit.",m:"a",r:"« a » sans accent est le verbe avoir, auxiliaire du passé composé. Vérifie : « le vent avait soufflé, avait arraché »."},
+{c:"homo-1",t:"Il pensait à son enfance / passée à la campagne / chez ses grands-parents.",m:"à",r:"« à » avec accent est une préposition. Vérifie : on ne peut pas dire « il pensait avait son enfance »."},
+{c:"homo-1",t:"La porte du jardin est restée ouverte / toute la nuit / malgré l’orage.",m:"est",r:"« est » est le verbe être, auxiliaire de « restée ». Vérifie : remplace par « était » : « la porte était restée ouverte »."},
+{c:"homo-2",t:"Ce matin-là, / un épais brouillard recouvrait / toute la vallée encore endormie.",m:"Ce",r:"« Ce » est un déterminant démonstratif placé devant un nom. Vérifie : tu peux dire « ce matin-là » ou « cette matinée-là »."},
+{c:"homo-2",t:"Le chat se cache / sous le lit / dès que l’orage éclate.",m:"se",r:"« se » est un pronom réfléchi devant un verbe. Vérifie : conjugue avec « je » : « je me cache »."},
+{c:"homo-2",t:"Ces vieilles maisons / tombent en ruine / depuis le départ des habitants.",m:"Ces",r:"« Ces » est un déterminant démonstratif : on montre les maisons. Vérifie : au singulier, cela donne « cette vieille maison »."},
+{c:"homo-2",t:"Le peintre rangeait / ses pinceaux / avec un soin presque maniaque.",m:"ses",r:"« ses » est un déterminant possessif : les pinceaux sont à lui. Vérifie : au singulier, cela donne « son pinceau »."},
+{c:"homo-2",t:"C’est en lisant beaucoup / qu’on apprend peu à peu / à écrire sans fautes.",m:"C’est",r:"« C’est » signifie « cela est ». Vérifie : tu peux le remplacer par « c’était » ou « cela est »."},
+{c:"homo-2",t:"Le vieux chien s’est couché / devant la cheminée / pour se réchauffer.",m:"s’est",r:"« s’est » appartient à un verbe pronominal, « se coucher », au passé composé. Vérifie : conjugue avec « je » : « je me suis couché »."},
+{c:"homo-2",t:"Veux-tu du thé / ou du chocolat chaud / pour accompagner ton goûter ?",m:"ou",r:"« ou » sans accent marque un choix. Vérifie : tu peux le remplacer par « ou bien »."},
+{c:"homo-2",t:"La maison où j’ai grandi / se trouvait / au bout d’un chemin de terre.",m:"où",r:"« où » avec accent indique le lieu. Vérifie : on ne peut pas dire « la maison ou bien j’ai grandi »."},
+{c:"homo-2",t:"Je ne sais pas / ce qu’il pense / de notre projet de voyage.",m:"ce",r:"« ce » est ici un pronom démonstratif suivi de « qu’ ». Vérifie : tu peux dire « la chose qu’il pense ». « se » n’est possible que devant un verbe (il se lève)."},
+{c:"homo-2",t:"Les vagues se brisaient / contre les rochers / dans un fracas assourdissant.",m:"se",r:"« se » est un pronom réfléchi devant un verbe pronominal, « se briser ». Vérifie : avec « je », cela donne « je me brisais »."},
+{c:"homo-2",t:"Regarde ces gros nuages menaçants / qui s’amoncellent lentement / au-dessus des collines.",m:"ces",r:"« ces » est un déterminant démonstratif : on montre les nuages. Vérifie : au singulier, cela donne « ce gros nuage »."},
+{c:"homo-2",t:"Le chevalier rassembla ses forces / et reprit / la route de son château.",m:"ses",r:"« ses » est un déterminant possessif : les forces sont les siennes. Vérifie : au singulier, cela donne « sa force »."},
+{c:"homo-3",t:"Le professeur leur a rendu / les copies / avant la fin du cours.",m:"leur",r:"« leur » placé devant un verbe est un pronom personnel : il est invariable. Vérifie : remplace par « lui » : « il lui a rendu »."},
+{c:"homo-3",t:"Les marins réparaient / leurs filets / sur le quai battu par le vent.",m:"leurs",r:"« leurs » placé devant un nom est un déterminant possessif : il s’accorde avec « filets », au pluriel. Vérifie : au singulier, « leur filet »."},
+{c:"homo-3",t:"Les deux frères ont vendu / leur maison commune / pour partir vivre à la campagne.",m:"leur",r:"Déterminant possessif : les deux frères possèdent une seule maison ensemble, donc « leur » reste au singulier. Vérifie : « la maison d’eux »."},
+{c:"homo-3",t:"Quelle joie de retrouver / la maison de mon enfance / après tant d’années !",m:"Quelle",r:"« Quelle » est un déterminant exclamatif qui s’accorde avec le nom « joie », féminin singulier. Vérifie : avec un nom masculin, on écrirait « quel bonheur »."},
+{c:"homo-3",t:"Ma sœur m’a promis / qu’elle viendrait / me chercher à la gare.",m:"qu’elle",r:"« qu’elle » est formé de « que » et du pronom « elle ». Vérifie : remplace par « qu’il » : « qu’il viendrait »."},
+{c:"homo-3",t:"Quels livres / as-tu emportés / pour lire pendant les longues vacances d’été ?",m:"Quels",r:"« Quels » est un déterminant interrogatif qui s’accorde avec « livres », masculin pluriel. Vérifie : au singulier, « quel livre »."},
+{c:"homo-3",t:"Le vieux chat était là, / immobile, / au milieu du chemin.",m:"là",r:"« là » avec accent indique le lieu. Vérifie : tu peux le remplacer par « ici »."},
+{c:"homo-3",t:"Ce lourd secret, / mon grand-père l’a gardé / pendant toute sa longue vie.",m:"l’a",r:"« l’a » est formé du pronom « l’ » et du verbe avoir. Vérifie : remplace par « l’avait » : « il l’avait gardé »."},
+{c:"homo-3",t:"Je me demande / quelle route / il a prise pour venir jusqu’ici.",m:"quelle",r:"« quelle » est un déterminant interrogatif placé devant le nom « route », féminin singulier. Vérifie : on ne peut pas dire « qu’il route »."},
+{c:"homo-3",t:"Il a peu dormi / cette nuit / à cause du violent orage.",m:"peu",r:"« peu » est un adverbe qui signifie « pas beaucoup ». Vérifie : on ne peut pas le remplacer par « pouvait »."},
+{c:"homo-3",t:"Personne ne peut deviner / ce que cache / ce vieux coffre de bois.",m:"peut",r:"« peut » est le verbe pouvoir à la troisième personne du singulier. Vérifie : remplace par « pouvait » : « personne ne pouvait deviner »."},
+{c:"homo-3",t:"Tu peux venir avec nous / si tu promets / de rester sage.",m:"peux",r:"« peux » est le verbe pouvoir à la deuxième personne du singulier, avec le sujet « tu ». Vérifie : remplace par « pouvais »."},
+{c:"adjectifs",t:"Elle portait des chaussures marron / et un manteau / d’un bleu profond.",m:"marron",r:"Un adjectif de couleur qui vient d’un nom (le marron, le fruit) reste invariable. Vérifie : on peut dire « couleur de marron »."},
+{c:"adjectifs",t:"Les volets bleu clair / donnaient à la maison / un air de vacances.",m:"bleu",r:"Un adjectif de couleur composé de deux mots reste invariable : « bleu clair ». Seul, il s’accorderait : « des volets bleus »."},
+{c:"adjectifs",t:"Les rideaux orange / laissaient passer / une lumière douce et chaude.",m:"orange",r:"« orange » vient du nom du fruit : comme adjectif de couleur, il reste invariable. Vérifie : on peut dire « couleur d’orange »."},
+{c:"adjectifs",t:"Les hautes falaises, / battues par les vagues depuis des siècles, / semblaient éternelles.",m:"éternelles",r:"L’adjectif attribut s’accorde avec le sujet « les hautes falaises », féminin pluriel. Demande-toi « qu’est-ce qui semblait éternel ? »."},
+{c:"adjectifs",t:"Dans ce village de montagne, / les nuits d’hiver sont longues / et glacées.",m:"glacées",r:"L’adjectif attribut s’accorde avec le sujet « les nuits », féminin pluriel, et non avec « hiver ». Demande-toi « qu’est-ce qui est glacé ? »."},
+{c:"adjectifs",t:"Ses cheveux châtain clair / tombaient en boucles / sur ses épaules.",m:"châtain",r:"Un adjectif de couleur composé de deux mots reste invariable : « châtain clair ». Seul, il s’accorderait : « des cheveux châtains »."},
+{c:"adjectifs",t:"Nous avons attendu le bus / une heure et demie / sous une pluie glacée.",m:"demie",r:"Placé après le nom, « demi » s’accorde en genre seulement avec ce nom : « une heure et demie » (féminin). Devant le nom, il serait invariable : « une demi-heure »."},
+{c:"adjectifs",t:"Des pommes bien mûres / pendaient / aux branches du vieux verger.",m:"mûres",r:"L’adjectif s’accorde avec le nom « pommes », féminin pluriel. Garde l’accent circonflexe, qui distingue « mûr » de « mur »."},
+{c:"adjectifs",t:"La mer et le ciel / semblaient confondus / dans une même brume grise.",m:"confondus",r:"Quand un adjectif se rapporte à un nom féminin et à un nom masculin, il se met au masculin pluriel. Vérifie : « la mer et le ciel » = « ils »."},
+{c:"adjectifs",t:"Les sourcils froncés, / le vieil homme / observait les nuages noirs.",m:"froncés",r:"L’adjectif s’accorde avec le nom qu’il qualifie, « les sourcils », masculin pluriel, et non avec « le vieil homme »."},
+{c:"adjectifs",t:"Elle portait une jupe et un chemisier blancs / pour la cérémonie / du mariage.",m:"blancs",r:"L’adjectif qualifie à la fois « une jupe » et « un chemisier » : féminin et masculin ensemble donnent le masculin pluriel."},
+{c:"adjectifs",t:"Des tuiles rouge vif / couvraient / les toits des maisons du village.",m:"rouge",r:"Un adjectif de couleur composé de deux mots reste invariable : « rouge vif ». Seul, il s’accorderait : « des tuiles rouges »."},
+{c:"pluriels",t:"Les cailloux du sentier / roulaient sous nos pas / à chaque virage de la montée.",m:"cailloux",r:"Les noms en -ou prennent un « s » au pluriel, sauf sept exceptions en « x » : bijou, caillou, chou, genou, hibou, joujou, pou."},
+{c:"pluriels",t:"Elle rangeait ses bijoux / dans un coffret / tapissé de velours rouge.",m:"bijoux",r:"« bijou » fait partie des sept noms en -ou qui prennent un « x » au pluriel : bijou, caillou, chou, genou, hibou, joujou, pou."},
+{c:"pluriels",t:"L’enfant tomba / et s’écorcha les genoux / sur le gravier de la cour.",m:"genoux",r:"« genou » fait partie des sept noms en -ou qui prennent un « x » au pluriel : bijou, caillou, chou, genou, hibou, joujou, pou."},
+{c:"pluriels",t:"Les hiboux hululaient / dans la forêt / pendant que le village dormait.",m:"hiboux",r:"« hibou » fait partie des sept noms en -ou qui prennent un « x » au pluriel : bijou, caillou, chou, genou, hibou, joujou, pou."},
+{c:"pluriels",t:"Les feux de camp / brillaient sur la plage / jusqu’au milieu de la nuit.",m:"feux",r:"Les noms en -eu prennent un « x » au pluriel : un feu, des feux. Exceptions à retenir : des pneus, des bleus."},
+{c:"pluriels",t:"Les pneus de la vieille voiture / crissèrent / sur la route mouillée par l’orage.",m:"pneus",r:"Les noms en -eu prennent en général un « x » au pluriel, mais « pneu » est une exception : il prend un « s », comme « bleu »."},
+{c:"pluriels",t:"Les festivals de musique / attirent chaque été / des milliers de spectateurs.",m:"festivals",r:"La plupart des noms en -al font leur pluriel en -aux, mais « festival » est une exception : il prend un « s », comme bal, carnaval, chacal, récital."},
+{c:"pluriels",t:"Les bateaux de pêche / rentraient au port / sous un ciel menaçant.",m:"bateaux",r:"Les noms en -eau prennent un « x » au pluriel : un bateau, des bateaux."},
+{c:"pluriels",t:"Mes deux grands-mères / préparaient chaque été / les meilleures confitures du monde.",m:"grands-mères",r:"Dans un nom composé formé d’un adjectif et d’un nom, les deux mots prennent la marque du pluriel : des grands-mères."},
+{c:"pluriels",t:"Les arcs-en-ciel / apparaissent / quand le soleil perce à travers la pluie.",m:"arcs-en-ciel",r:"Dans un nom composé avec une préposition, seul le premier nom prend la marque du pluriel : des arcs-en-ciel (des arcs dans le ciel)."},
+{c:"pluriels",t:"Le musée expose / de nombreux chefs-d’œuvre / de la peinture ancienne.",m:"chefs-d’œuvre",r:"Dans un nom composé avec une préposition, seul le premier nom prend la marque du pluriel : des chefs-d’œuvre (des chefs de l’œuvre)."},
+{c:"pluriels",t:"Les choux-fleurs du potager / ont gelé / pendant la terrible nuit d’hiver.",m:"choux-fleurs",r:"Dans un nom composé de deux noms, les deux prennent la marque du pluriel. « chou » fait partie des sept noms en -ou qui prennent un « x »."},
+{c:"conj-passe",t:"Les oiseaux chantaient / dans les arbres / pendant que nous traversions la forêt.",m:"chantaient",r:"Imparfait, troisième personne du pluriel : terminaison -aient. Le sujet est « les oiseaux » : remplace par « ils »."},
+{c:"conj-passe",t:"Ce jour-là, / je compris enfin / pourquoi ma mère pleurait en silence.",m:"compris",r:"Passé simple de « comprendre », première personne du singulier : terminaison -is avec « je », -it avec « il »."},
+{c:"conj-passe",t:"Arrivé au sommet, / je contemplai longuement / la vallée qui s’étendait à mes pieds.",m:"contemplai",r:"Passé simple d’un verbe en -er, première personne : « je contemplai », sans « s ». C’est une action ponctuelle du récit ; vérifie avec « il » : « il contempla »."},
+{c:"conj-passe",t:"Nous criions de joie / chaque fois / que le train passait sous le pont.",m:"criions",r:"Imparfait de « crier » avec « nous » : radical « cri- » et terminaison « -ions », d’où deux « i ». Vérifie avec un autre verbe : « nous chantions »."},
+{c:"conj-passe",t:"Il courut jusqu’à la porte / et l’ouvrit / d’un geste brusque.",m:"courut",r:"Passé simple de « courir », troisième personne du singulier : terminaison -ut, avec un seul « r »."},
+{c:"conj-passe",t:"Le vieil homme prit son chapeau / et sortit / sans dire un mot.",m:"prit",r:"Passé simple de « prendre », troisième personne du singulier : terminaison -it. Avec « je », on écrirait « je pris »."},
+{c:"conj-passe",t:"Autrefois, / nous oubliions souvent nos cahiers / sur la table de la cuisine.",m:"oubliions",r:"Imparfait de « oublier » avec « nous » : radical « oubli- » et terminaison « -ions », d’où deux « i »."},
+{c:"conj-passe",t:"Les moutons effrayés s’enfuirent / dès qu’ils aperçurent / le loup au bord du bois.",m:"aperçurent",r:"Passé simple de « apercevoir », troisième personne du pluriel : terminaison -urent. Mets une cédille sous le « c » devant le « u »."},
+{c:"conj-passe",t:"Elle regardait la pluie tomber / tandis que le feu / crépitait dans la cheminée.",m:"crépitait",r:"Imparfait, troisième personne du singulier : terminaison -ait. Le sujet est « le feu » : remplace par « il »."},
+{c:"conj-passe",t:"Les soldats marchèrent / toute la nuit / sans prendre le moindre repos.",m:"marchèrent",r:"Passé simple d’un verbe en -er, troisième personne du pluriel : terminaison -èrent, avec un accent grave."},
+{c:"conj-passe",t:"Enfant, / je passais tous mes étés / chez mes grands-parents à la campagne.",m:"passais",r:"Imparfait d’habitude, première personne du singulier : terminaison -ais. Ne confonds pas avec le passé simple « je passai » ; vérifie avec « nous » : « nous passions »."},
+{c:"conj-passe",t:"Ils vinrent nous rendre visite / par un soir glacé / de décembre.",m:"vinrent",r:"Passé simple de « venir », troisième personne du pluriel : « ils vinrent », terminaison -inrent."},
+{c:"conj-present",t:"Demain, / je partirai très tôt / pour assister au lever du soleil.",m:"partirai",r:"Futur, première personne du singulier : terminaison -rai sans « s ». Vérifie avec « nous » : « nous partirons » (futur) et non « nous partirions »."},
+{c:"conj-present",t:"Si j’avais le temps, / je lirais / tous les romans de la bibliothèque.",m:"lirais",r:"Après « si » suivi de l’imparfait, on emploie le conditionnel : terminaison -rais. Vérifie avec « nous » : « nous lirions »."},
+{c:"conj-present",t:"Il faut que tu voies / ce paysage / au moins une fois dans ta vie.",m:"voies",r:"Après « il faut que », on emploie le subjonctif : « que tu voies ». Vérifie avec « nous » : « que nous voyions »."},
+{c:"conj-present",t:"Il faut que nous croyions / en nos rêves / pour avoir le courage de les réaliser.",m:"croyions",r:"Après « il faut que », on emploie le subjonctif : « que nous croyions », avec « y » puis « i ». Vérifie avec un autre verbe : « que nous chantions »."},
+{c:"conj-present",t:"Le jardinier cueille / les dernières pommes / avant les premières gelées.",m:"cueille",r:"Au présent, « cueillir » se conjugue comme un verbe en -er : « il cueille », terminaison -e. Vérifie : « il ouvre », « il offre »."},
+{c:"conj-present",t:"Tu conclus toujours / tes longues lettres / par une jolie formule affectueuse.",m:"conclus",r:"Présent de « conclure », deuxième personne du singulier : terminaison -s avec « tu ». Avec « il », on écrirait « il conclut »."},
+{c:"conj-present",t:"Elle résout chaque énigme / avec une rapidité / qui étonne tous ses professeurs.",m:"résout",r:"Les verbes en -soudre perdent le « d » au présent : « il résout », « tu résous »."},
+{c:"conj-present",t:"Il faut qu’elle soit / prête avant midi / pour ne pas manquer le train.",m:"soit",r:"Après « il faut que », on emploie le subjonctif de « être » : « qu’elle soit », avec un « t » à la troisième personne."},
+{c:"conj-present",t:"Je te promets / que je viendrai / te voir dès mon retour.",m:"viendrai",r:"Futur, première personne du singulier : terminaison -rai sans « s ». Vérifie avec « nous » : « nous viendrons » (futur) et non « nous viendrions »."},
+{c:"conj-present",t:"Elle peint / des paysages de campagne / baignés d’une lumière dorée.",m:"peint",r:"Les verbes en -indre perdent le « d » au présent : « il peint », « tu peins »."},
+{c:"conj-present",t:"Si tu m’écoutais, / tu saurais enfin / la vérité sur cette affaire.",m:"saurais",r:"Après « si » suivi de l’imparfait, on emploie le conditionnel : terminaison -rais. Vérifie avec « nous » : « nous saurions »."},
+{c:"conj-present",t:"Il faut que vous essayiez / ce gâteau / avant qu’il ne soit trop tard.",m:"essayiez",r:"Après « il faut que », on emploie le subjonctif : « que vous essayiez », avec « y » puis « i ». Vérifie avec un autre verbe : « que vous chantiez »."},
+{c:"tout-meme",t:"Tous les matins, / le boulanger se levait / bien avant l’aube.",m:"Tous",r:"Devant un nom, « tout » est un déterminant qui s’accorde : « matins » est masculin pluriel, donc « tous »."},
+{c:"tout-meme",t:"Elle resta tout émue / devant la lettre / de son vieil ami.",m:"tout",r:"Devant un adjectif, « tout » est un adverbe qui signifie « tout à fait » : il reste invariable devant un adjectif féminin qui commence par une voyelle."},
+{c:"tout-meme",t:"Les fillettes étaient tout heureuses / de retrouver / leur ancienne institutrice.",m:"tout",r:"« tout » signifie ici « tout à fait » : c’est un adverbe, invariable devant un adjectif féminin qui commence par une voyelle ou un « h » muet."},
+{c:"tout-meme",t:"Ce sont les mêmes oiseaux / qui reviennent / chaque printemps sous notre toit.",m:"mêmes",r:"Placé devant le nom, « même » est un adjectif qui signifie « identique » : il s’accorde avec « oiseaux », au pluriel."},
+{c:"tout-meme",t:"Même les plus courageux / tremblaient / devant la colère du roi.",m:"Même",r:"Ici, « même » est un adverbe qui signifie « aussi » ou « y compris » : il est invariable."},
+{c:"tout-meme",t:"Les élèves eux-mêmes / ont fini par reconnaître / leur terrible erreur.",m:"eux-mêmes",r:"Après un pronom personnel, « même » s’accorde avec ce pronom et s’y rattache par un trait d’union : « eux-mêmes »."},
+{c:"tout-meme",t:"Il attendit quelques minutes / devant la porte / avant de frapper.",m:"quelques",r:"Devant un nom pluriel, « quelque » est un déterminant qui signifie « plusieurs » : il s’accorde avec « minutes »."},
+{c:"tout-meme",t:"Elle avait quelque raison / de se méfier / de cet étrange visiteur.",m:"quelque",r:"« quelque » signifie ici « une certaine » : il reste au singulier, comme le nom « raison »."},
+{c:"tout-meme",t:"Le phare se dressait / à trois cents mètres / du rivage.",m:"cents",r:"« cent » prend un « s » quand il est multiplié et qu’il n’est suivi d’aucun autre nombre : « trois cents »."},
+{c:"tout-meme",t:"La forteresse a résisté à l’ennemi / pendant deux cent trente jours / sans jamais se rendre.",m:"cent",r:"« cent » est multiplié par « deux », mais il est suivi d’un autre nombre, « trente » : il reste donc invariable."},
+{c:"tout-meme",t:"Le village le plus proche / se trouvait à quatre-vingts kilomètres / de la ferme.",m:"quatre-vingts",r:"« vingt » prend un « s » quand il est multiplié et qu’il n’est suivi d’aucun autre nombre : « quatre-vingts »."},
+{c:"tout-meme",t:"Elle a écrit / quatre-vingt-dix poèmes / au cours de sa longue vie.",m:"quatre-vingt-dix",r:"« vingt » est multiplié par « quatre », mais il est suivi d’un autre nombre, « dix » : il reste donc invariable."}
+);
+
 const M = ["maths","francais","histoire","geo","sciences","sujets","epreuve"].map(id => MATIERES.find(m => m.id === id)).filter(Boolean);
 
 /* ---------- ÉTAT ---------- */
@@ -2828,6 +3202,8 @@ function fusion(r) {
   if (plusRecent) { S.err = r.err && typeof r.err === "object" ? {...r.err} : {}; if (typeof r.last === "string") S.last = r.last; S.t = r.t; }
   const vus = new Set((S.bb || []).map(b => b.d));
   S.bb = (S.bb || []).concat((Array.isArray(r.bb) ? r.bb : []).filter(b => b && !vus.has(b.d))).sort((a, b) => a.d - b.d).slice(-60);
+  const vusD = new Set((S.dict || []).map(b => b.d));
+  S.dict = (S.dict || []).concat((Array.isArray(r.dict) ? r.dict : []).filter(b => b && !vusD.has(b.d))).sort((a, b) => a.d - b.d).slice(-60);
   return JSON.stringify(S) !== avant;
 }
 async function brancher() {
@@ -2869,9 +3245,11 @@ function progres() {
 
 /* ---------- ROUTE ---------- */
 function route() {
-  stopChrono();
+  stopChrono(); taire();
   const h = location.hash.slice(1);
   if (!h || h === "accueil") return accueil();
+  if (h === "dictee") return dictee();
+  if (h.startsWith("dictee-voir-")) return dicteeVoir(h.slice(12));
   if (h === "revoir") return revoir();
   if (h === "blanc") return blanc();
   if (h === "historique") return historique();
@@ -2888,7 +3266,7 @@ function route() {
 }
 
 function nav(cur) {
-  $("nav").innerHTML = `<button style="--c:#1b2a6b" data-h="accueil" aria-current="${cur === "accueil"}">Accueil</button><button style="--c:#e0322b" data-h="blanc" aria-current="${cur === "blanc"}">Brevet blanc</button><button style="--c:#ffe85c" data-h="historique" aria-current="${cur === "historique"}">Historique</button>` +
+  $("nav").innerHTML = `<button style="--c:#1b2a6b" data-h="accueil" aria-current="${cur === "accueil"}">Accueil</button><button style="--c:#e0322b" data-h="blanc" aria-current="${cur === "blanc"}">Brevet blanc</button><button style="--c:#ffe85c" data-h="historique" aria-current="${cur === "historique"}">Historique</button><button style="--c:#c2185b" data-h="dictee" aria-current="${cur === "dictee"}">Dictée</button>` +
     M.map(x => `<button style="--c:${x.coul}" data-h="${x.id}-${x.chap[0].id}" aria-current="${x.id === cur}">${x.nom}</button>`).join("");
 }
 const nbErr = () => Object.keys(S.err || {}).length;
@@ -2927,6 +3305,7 @@ function accueil() {
         ${last ? `<button class="btn" data-h="${S.last}">Reprendre : ${last.c.t}</button>` : `<button class="btn" data-h="maths-calcul">Commencer par les maths</button>`}
         <button class="btn alt" data-h="revoir">À revoir : ${ne} question${ne > 1 ? "s" : ""}</button>
         <button class="btn vide" data-h="blanc">Faire un brevet blanc</button>
+<button class="btn vide" data-h="dictee">S’entraîner à la dictée</button>
         <button class="btn vide" data-h="historique">Mon historique d’examens</button>
         <button class="btn vide" data-h="blanc">Les vrais sujets 2026</button>
       </div>
@@ -3015,7 +3394,9 @@ function blanc() {
   window.scrollTo(0, 0);
 }
 
+const blocDocs = (docs, ouvert) => docs ? `<details class="docs" id="docs" ${ouvert ? "open" : ""}><summary>Les documents du sujet <small>(clique pour ${ouvert ? "replier" : "déplier"})</small></summary><div class="docs-c">${docs}</div></details>` : "";
 function lancer(id, refaire) {
+  let docs = "";
   const s = SUJETS.find(x => x.id === id) || (id.startsWith("quiz-") && {id, nom: nomSujet(id), min: 10}); if (!s) return;
   let qs;
   if (refaire) {
@@ -3029,14 +3410,15 @@ function lancer(id, refaire) {
     qs = qs.map(e => e.src.startsWith("Exercice") ? {...e, q: e.q.replace(/^Exercice \d\. /, "")} : e);
   } else if (s.reel) {
     const c = M.find(m => m.id === "sujets").chap.find(x => x.id === id);
+    docs = c.docs || "";
     qs = c.ex.map((e, i) => ({...e, k: "sujets-" + c.id + "#" + i, pts: e.p || 1, src: e.src || c.t})).filter(e => e.c || e.n != null);
   } else {
     const m = M.find(x => x.id === id);
     qs = hasard(m.chap.flatMap(c => c.ex.map((e, i) => ({...e, k: m.id + "-" + c.id + "#" + i, pts: 1, src: c.t})))).filter(e => e.c || e.n != null).slice(0, 20);
   }
   $("vue").innerHTML = `<div class="tete fixe"><div><div class="mat">Brevet blanc</div><h2 style="font-size:clamp(22px,3vw,30px)">${s.nom}</h2></div>
-    <div style="display:flex;gap:14px;align-items:center"><div class="chrono" id="chrono" aria-live="off">${s.min}:00</div><button class="btn" id="rendre">Rendre ma copie</button></div></div>
-    <section class="exos"><div class="bilan" id="bilan"></div><div id="liste">${qs.map((e, i) => {
+    <div style="display:flex;gap:14px;align-items:center">${docs ? `<button class="btn vide" id="vdocs">Documents</button>` : ""}<div class="chrono" id="chrono" aria-live="off">${s.min}:00</div><button class="btn" id="rendre">Rendre ma copie</button></div></div>
+    <section class="exos">${blocDocs(docs, true)}<div class="bilan" id="bilan"></div><div id="liste">${qs.map((e, i) => {
       const pts = `<span class="pts">${fmt(Math.round(e.pts * 100) / 100)} pt</span>`;
       const corps = e.c
         ? `<div class="ch2">${melange(e.c.map((t, j) => ({t, j})), i * 7919 + e.q.length).map(o => `<button type="button" data-q="${i}" data-j="${o.j}">${o.t}</button>`).join("")}</div>`
@@ -3087,6 +3469,7 @@ function lancer(id, refaire) {
     window.scrollTo(0, 0);
   };
   $("rendre").onclick = rendre;
+  if ($("vdocs")) $("vdocs").onclick = () => { const d = $("docs"); d.open = true; d.scrollIntoView({behavior: "smooth", block: "start"}); };
   chrono = setInterval(tic, 1000); tic();
   window.scrollTo(0, 0);
 }
@@ -3191,7 +3574,7 @@ function dessiner(m, c, quiz) {
   } else {
     const suiv = m.chap[m.chap.indexOf(c) + 1];
     v.innerHTML = `<div class="tete"><div><div class="mat">${m.nom}</div><h2>${c.t}</h2></div><button class="saut" id="saut">Aller aux exercices ↓</button></div>
-      <div class="fiche">${c.fiche}</div>
+      <div class="fiche">${c.fiche}${c.docs ? blocDocs(c.docs, false) : ""}</div>
       <section class="exos" id="exos"><h3>Exercices</h3><p><span class="compte" id="compte">0 / ${c.ex.length}</span> réponses. Lis la fiche d’abord, puis teste-toi.</p><div id="liste"></div><div class="bilan" id="bilan"></div>${suiv ? `<div class="suite"><button class="btn" data-h="${m.id}-${suiv.id}">Chapitre suivant : ${suiv.t} →</button></div>` : ""}</section>`;
     $("saut").onclick = () => $("exos").scrollIntoView({behavior: "smooth"});
     const cle = m.id + "-" + c.id;
@@ -3294,9 +3677,284 @@ function exercices(liste, cle, m, quizDe) {
   }
 }
 
+/* ---------- DICTÉE ---------- */
+const CATS = {"pp-etre": "Participe passé avec être", "pp-avoir": "Participe passé avec avoir", "pp-pronominal": "Verbes pronominaux", "er-e": "-er, -é, -ez ou -ait ?", "homo-1": "a/à, et/est, on/ont, son/sont", "homo-2": "ce/se, ces/ses, c’est/s’est, ou/où", "homo-3": "leur(s), quel(le)/qu’elle, la/là/l’a, peu/peut", "adjectifs": "Accord des adjectifs", "pluriels": "Pluriels difficiles", "conj-passe": "Imparfait et passé simple", "conj-present": "Présent, futur, conditionnel, subjonctif", "tout-meme": "tout, même, vingt, cent"};
+const TTS = "speechSynthesis" in window;
+let VOIX = [], DS = null, PARLE = [];
+const pref = (k, v) => { try { if (v === undefined) return localStorage.getItem("brevet.dictee." + k); localStorage.setItem("brevet.dictee." + k, v); } catch (e) { return null; } };
+function chargerVoix() { VOIX = TTS ? speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang)) : []; }
+if (TTS) { chargerVoix(); speechSynthesis.onvoiceschanged = () => { const avant = VOIX.length; chargerVoix(); if (!avant && VOIX.length && location.hash === "#dictee" && !DS) dictee(); }; }
+const voix = () => VOIX.find(v => v.name === pref("voix")) || VOIX.find(v => /fr-FR/i.test(v.lang) && /google|denise|henri|hortense|julie|thomas|amélie|amelie/i.test(v.name)) || VOIX.find(v => /fr-FR/i.test(v.lang)) || VOIX[0];
+const vitesse = () => Number(pref("vitesse")) || 0.85;
+function taire() { if (DS && DS.minuteur) { clearTimeout(DS.minuteur); DS.minuteur = null; } if (DS) DS.auto = false; if (TTS) speechSynthesis.cancel(); PARLE = []; majEtat(); }
+function dire(morceaux, fin) {
+  if (!TTS) return fin && fin();
+  speechSynthesis.cancel(); PARLE = [];
+  morceaux = morceaux.filter(Boolean);
+  morceaux.forEach((t, i) => {
+    const u = new SpeechSynthesisUtterance(t); const v = voix();
+    if (v) u.voice = v; u.lang = v ? v.lang : "fr-FR"; u.rate = vitesse();
+    if (i === morceaux.length - 1) u.onend = () => { if (PARLE.includes(u)) fin && fin(); };
+    PARLE.push(u); speechSynthesis.speak(u);
+  });
+}
+const MOT = /[\p{L}]+(?:[’\-][\p{L}]+)*’?|[.,;:!?…«»"]/gu;
+const jetons = s => String(s).replace(/'/g, "’").replace(/\.\.\./g, "…").replace(/[“”]/g, '"').match(MOT) || [];
+const cle = t => t.replace(/œ/g, "oe").replace(/Œ/g, "Oe").replace(/æ/g, "ae").replace(/[«»"]/g, '"');
+const estPonct = t => /^[.,;:!?…«»"]$/.test(t);
+const PONCT = {",": "virgule", ".": "point", ";": "point-virgule", ":": "deux-points", "!": "point d’exclamation", "?": "point d’interrogation", "…": "points de suspension", "«": "ouvrez les guillemets", "»": "fermez les guillemets"};
+const aDire = g => jetons(g).map(t => PONCT[t] ? ", " + PONCT[t] + "," : t).join(" ").replace(/\s+,/g, ",").replace(/,+/g, ",").replace(/^,\s*/, "");
+const coller = toks => toks.reduce((s, t, i) => s + (i && !/^[,.…]$/.test(t.t || t) ? " " : "") + (t.h || t), "");
+
+function texteDictee(id) {
+  if (id.startsWith("p:")) {
+    const ix = id.slice(2).split(".").map(Number).filter(i => PHRASES[i]);
+    if (!ix.length) return null;
+    const ps = ix.map(i => PHRASES[i]), cats = [...new Set(ps.map(p => p.c))];
+    return {id, titre: cats.length === 1 ? "Phrases pièges · " + (CATS[cats[0]] || cats[0]) : "Phrases pièges · tous les pièges", tableau: [], phrases: true,
+      groupes: ps.flatMap(p => p.t.split(" / ")), pieges: ps.map(p => [p.m, p.r])};
+  }
+  const d = DICTEES.find(x => x.id === id); if (!d) return null;
+  return {id, titre: d.titre, theme: d.theme, niveau: d.niveau, tableau: d.tableau || [], groupes: d.texte.split(" / "), pieges: d.pieges || []};
+}
+const texteRef = D => D.groupes.join(" ").replace(/\s+/g, " ").trim();
+const nbMots = s => jetons(s).filter(t => !estPonct(t)).length;
+
+function tirerDictee(niv) {
+  const faits = (S.dict || []).slice(-15).map(x => x.id);
+  let l = DICTEES.filter(d => !niv || String(d.niveau) === niv);
+  const neufs = l.filter(d => !faits.includes(d.id)); if (neufs.length) l = neufs;
+  return l.length ? hasard(l)[0].id : null;
+}
+function tirerPhrases(cat) {
+  let ix = PHRASES.map((p, i) => i).filter(i => !cat || PHRASES[i].c === cat);
+  ix = hasard(ix).slice(0, 6);
+  return ix.length ? "p:" + ix.join(".") : null;
+}
+
+function dictee() {
+  taire(); DS = null;
+  document.documentElement.style.setProperty("--m", "#c2185b");
+  nav("dictee"); $("main").classList.add("solo"); $("aside").innerHTML = "";
+  const hist = (S.dict || []).slice().reverse();
+  const meilleur = {}; (S.dict || []).forEach(x => { if (meilleur[x.id] == null || x.n > meilleur[x.id]) meilleur[x.id] = x.n; });
+  const niv = n => ["", "Facile", "Moyen", "Comme au brevet"][n] || "";
+  const optVoix = VOIX.map(v => `<option value="${esc(v.name)}" ${voix() === v ? "selected" : ""}>${esc(v.name)}</option>`).join("");
+  $("vue").innerHTML = `<div class="tete"><div><div class="mat">Français · 10 points sur 100</div><h2>Dictée</h2></div></div>
+  <div class="dash">
+    <div class="bloc large">
+      <h3>Comment ça se passe au brevet</h3>
+      <p>La dictée dure <b>20 minutes</b>, à la fin de la première partie de l’épreuve de français, et vaut <b>10 points</b>. Le texte fait environ 120 à 150 mots, souvent tiré d’une œuvre littéraire. Les noms propres et les mots rares sont <mark>écrits au tableau</mark>.</p>
+      <ol class="etapes"><li><b>Première lecture</b> : on écoute le texte en entier, sans écrire.</li><li><b>La dictée</b> : le texte est lu par petits groupes de mots, avec la ponctuation (« virgule », « point »).</li><li><b>Relecture finale</b> : le texte est relu en entier, puis tu as quelques minutes pour te relire seule.</li></ol>
+      <div class="astuce"><b>Ta relecture en 3 passages :</b> 1) les accords sujet-verbe, 2) les accords dans le groupe nominal et les participes passés, 3) les accents, les homophones et la ponctuation.</div>
+    </div>
+    <div class="bloc large">
+      <h3>Lancer une dictée</h3>
+      <div class="choix">
+        <button data-dictee="hasard:"><b>Dictée au hasard</b>Un texte complet, tiré au sort parmi ${DICTEES.length}<br><small>8 à 15 minutes</small></button>
+        <button data-dictee="hasard:3"><b>Comme au brevet</b>Un texte long de niveau brevet<br><small>15 à 20 minutes</small></button>
+        <button data-dictee="hasard:1"><b>Pour s’échauffer</b>Un texte plus court<br><small>8 minutes environ</small></button>
+        <button data-dictee="phrases:"><b>6 phrases pièges</b>Tirées au sort parmi ${PHRASES.length}, avec un piège chacune<br><small>5 minutes</small></button>
+      </div>
+      <h3 style="margin-top:18px;font-size:18px">Travailler un piège précis</h3>
+      <div class="pieges-cat">${Object.entries(CATS).filter(([k]) => PHRASES.some(p => p.c === k)).map(([k, v]) => `<button class="btn vide" data-dictee="phrases:${k}">${v}</button>`).join("")}</div>
+    </div>
+    <div class="bloc">
+      <h3>La voix</h3>
+      ${!TTS ? `<p>Ton navigateur ne sait pas lire à voix haute. Ouvre la plateforme dans Chrome ou Edge, ou demande à quelqu’un de te lire le texte : il s’affiche avec le bouton « Montrer le texte à un lecteur ».</p>`
+        : !VOIX.length ? `<p>Aucune voix française trouvée pour l’instant. Attends quelques secondes ou recharge la page. Sur Windows, tu peux en ajouter une : Paramètres → Heure et langue → Voix.</p>`
+        : `<label class="champ">Voix <select id="dvoix">${optVoix}</select></label>
+           <label class="champ">Vitesse <input type="range" id="dvit" min="0.6" max="1.1" step="0.05" value="${vitesse()}"> <span id="dvitv">${Math.round(vitesse() * 100)} %</span></label>
+           <div class="boutons"><button class="btn vide" id="dtest">Tester la voix</button></div>`}
+    </div>
+    <div class="bloc">
+      <h3>Mes dictées</h3>
+      ${hist.length ? hist.slice(0, 8).map(x => `<button class="ligne copie" data-h="dictee-voir-${x.d}" style="--c:${x.n >= 5 ? "var(--ok)" : "var(--rouge)"}"><b>${esc(x.ti || "Dictée")}<small>${quand(x.d)} · ${fmt(x.f)} faute${x.f > 1 ? "s" : ""}</small></b><div class="jauge"><i style="width:${x.n * 10}%"></i></div><span>${fmt(x.n)}/10</span></button>`).join("")
+        : `<p>Pas encore de dictée. Commence par « Pour s’échauffer ».</p>`}
+    </div>
+    <div class="bloc large">
+      <h3>Tous les textes</h3>
+      <div class="liste-dictees">${[1, 2, 3].map(n => DICTEES.filter(d => d.niveau === n).length ? `<p class="sous-niv">${niv(n)}</p>` + DICTEES.filter(d => d.niveau === n).map(d => `<button data-dictee="${d.id}"><b>${esc(d.titre)}</b><small>${esc(d.theme || "")} · ${nbMots(d.texte.replace(/ \/ /g, " "))} mots${meilleur[d.id] != null ? " · meilleure note " + fmt(meilleur[d.id]) + "/10" : ""}</small></button>`).join("") : "").join("")}</div>
+    </div>
+  </div>`;
+  const sv = $("dvoix"); if (sv) sv.onchange = () => pref("voix", sv.value);
+  const vt = $("dvit"); if (vt) vt.oninput = () => { pref("vitesse", vt.value); $("dvitv").textContent = Math.round(vt.value * 100) + " %"; };
+  const ts = $("dtest"); if (ts) ts.onclick = () => dire(["Bonjour. Voici la voix qui lira ta dictée, virgule, à cette vitesse, point."]);
+  window.scrollTo(0, 0);
+}
+
+function lancerDictee(choix) {
+  let id = choix;
+  if (choix.startsWith("hasard:")) id = tirerDictee(choix.slice(7));
+  else if (choix.startsWith("phrases:")) id = tirerPhrases(choix.slice(8));
+  const D = id && texteDictee(id); if (!D) return;
+  taire();
+  DS = {D, i: -1, auto: false, minuteur: null, debut: Date.now(), x2: pref("x2") !== "0", rythme: Number(pref("rythme")) || 1};
+  nav("dictee"); $("main").classList.add("solo"); $("aside").innerHTML = "";
+  const accents = ["à", "â", "ç", "é", "è", "ê", "ë", "î", "ï", "ô", "ù", "û", "œ", "À", "É", "È", "Ç", "«", "»", "…"];
+  $("vue").innerHTML = `<div class="tete fixe"><div><div class="mat">${D.phrases ? "Phrases pièges" : "Dictée · " + esc(D.theme || "") + " · " + nbMots(texteRef(D)) + " mots"}</div><h2 style="font-size:clamp(22px,3vw,30px)">${esc(D.titre)}</h2></div>
+    <div style="display:flex;gap:14px;align-items:center"><div class="chrono" id="dchrono">0:00</div><button class="btn" id="dcorr">Je corrige</button></div></div>
+    <section class="exos dictee-zone">
+      ${D.tableau.length ? `<div class="tableau"><span>Au tableau</span>${D.tableau.map(esc).join(" · ")}</div>` : ""}
+      ${!TTS || !VOIX.length ? `<div class="astuce"><b>Pas de voix française disponible.</b> Demande à quelqu’un de te dicter le texte : <button class="lien" id="dmontrer">Montrer le texte à un lecteur</button><div id="dlecteur" hidden></div></div>` : ""}
+      <div class="pilote">
+        <div class="etape"><span>1</span><div><b>Première lecture</b><small>Écoute sans écrire.</small></div><button class="btn alt" id="dlire">▶ Écouter le texte</button></div>
+        <div class="etape"><span>2</span><div><b>La dictée</b><small id="dpos">${D.groupes.length} groupes de mots</small></div>
+          <div class="boutons" style="margin:0"><button class="btn" id="dauto">▶ Dictée automatique</button><button class="btn vide" id="dprec" aria-label="Groupe précédent">◀</button><button class="btn vide" id="drep">⟲ Répéter</button><button class="btn vide" id="dsuiv">Suivant ▶</button></div></div>
+        <div class="etape"><span>3</span><div><b>Relecture finale</b><small>Puis relis-toi seule.</small></div><button class="btn alt" id="drelire">▶ Relecture</button></div>
+        <div class="reglages"><label><input type="checkbox" id="dx2" ${DS.x2 ? "checked" : ""}> Lire chaque groupe deux fois</label>
+          <label>Temps pour écrire <select id="drythme"><option value="1.5">long</option><option value="1">normal</option><option value="0.7">court</option></select></label></div>
+      </div>
+      <div class="accents" aria-label="Caractères spéciaux">${accents.map(c => `<button type="button" data-car="${c}">${c}</button>`).join("")}</div>
+      <textarea id="dtexte" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="Écris ta dictée ici…" aria-label="Ta dictée"></textarea>
+      <p class="src">Raccourcis dans la zone de texte : <b>Ctrl + Espace</b> pour répéter le groupe, <b>Ctrl + Entrée</b> pour le groupe suivant. Le correcteur orthographique est désactivé, comme sur une copie.</p>
+      <div id="dres"></div>
+    </section>`;
+  $("drythme").value = String(DS.rythme);
+  const ta = $("dtexte");
+  $("dlire").onclick = () => { taire(); dire(phrasesDe(texteRef(D))); };
+  $("drelire").onclick = () => { taire(); dire(phrasesDe(texteRef(D))); };
+  $("dauto").onclick = () => { if (DS.auto) { taire(); return; } DS.auto = true; if (DS.i >= D.groupes.length - 1) DS.i = -1; suivant(true); ta.focus(); };
+  $("dsuiv").onclick = () => { taire(); suivant(false); ta.focus(); };
+  $("dprec").onclick = () => { taire(); DS.i = Math.max(0, DS.i - 1); lireGroupe(); ta.focus(); };
+  $("drep").onclick = () => { taire(); if (DS.i < 0) DS.i = 0; lireGroupe(); ta.focus(); };
+  $("dx2").onchange = e => { DS.x2 = e.target.checked; pref("x2", DS.x2 ? "1" : "0"); };
+  $("drythme").onchange = e => { DS.rythme = Number(e.target.value); pref("rythme", e.target.value); };
+  $("dcorr").onclick = () => corrigerDictee();
+  const mt = $("dmontrer"); if (mt) mt.onclick = () => { const l = $("dlecteur"); l.hidden = !l.hidden; l.innerHTML = D.groupes.map(esc).join(" <b>/</b> "); };
+  document.querySelector(".accents").onclick = e => { const b = e.target.closest("[data-car]"); if (!b) return; const s = ta.selectionStart, f = ta.selectionEnd; ta.value = ta.value.slice(0, s) + b.dataset.car + ta.value.slice(f); ta.selectionStart = ta.selectionEnd = s + b.dataset.car.length; ta.focus(); };
+  ta.onkeydown = e => { if (e.ctrlKey && e.key === " ") { e.preventDefault(); $("drep").click(); } else if (e.ctrlKey && e.key === "Enter") { e.preventDefault(); $("dsuiv").click(); } };
+  const t0 = DS.debut, tic = () => { const el = $("dchrono"); if (!el || !DS || DS.debut !== t0 || DS.fini) return; const s = Math.floor((Date.now() - t0) / 1000); el.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); setTimeout(tic, 1000); };
+  tic(); majEtat(); window.scrollTo(0, 0);
+}
+const phrasesDe = t => t.match(/[^.!?…]+[.!?…]+(\s*»)?|[^.!?…]+$/g) || [t];
+function lireGroupe(fin) {
+  if (!DS) return; majEtat();
+  const g = DS.D.groupes[DS.i]; if (!g) return;
+  dire([aDire(g)], fin);
+}
+function suivant(auto) {
+  if (!DS) return;
+  if (DS.i >= DS.D.groupes.length - 1) { DS.auto = false; majEtat(); if (auto) dire(["Fin de la dictée. Tu peux lancer la relecture finale."]); return; }
+  DS.i++;
+  if (!auto) return lireGroupe();
+  const pause = () => (1200 + nbMots(DS.D.groupes[DS.i]) * 1000) * DS.rythme;
+  lireGroupe(() => {
+    if (!DS || !DS.auto) return;
+    const ensuite = () => { DS.minuteur = setTimeout(() => { if (DS && DS.auto) suivant(true); }, pause()); };
+    if (DS.x2) DS.minuteur = setTimeout(() => { if (DS && DS.auto) lireGroupe(() => { if (DS && DS.auto) ensuite(); }); }, pause() * 0.6);
+    else ensuite();
+  });
+}
+function majEtat() {
+  if (!DS) return;
+  const p = $("dpos"), a = $("dauto"); if (!p || !a) return;
+  p.textContent = DS.i < 0 ? DS.D.groupes.length + " groupes de mots" : "Groupe " + (DS.i + 1) + " sur " + DS.D.groupes.length;
+  a.textContent = DS.auto ? "⏸ Pause" : DS.i < 0 ? "▶ Dictée automatique" : "▶ Reprendre";
+}
+
+/* Correction : alignement mot à mot (plus longue sous-suite commune), puis classement des fautes. */
+function comparer(ref, eleve) {
+  const R = jetons(ref), E = jetons(eleve), kr = R.map(cle), ke = E.map(cle), n = R.length, m = E.length;
+  const L = Array.from({length: n + 1}, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = kr[i] === ke[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const ops = []; let i = 0, j = 0, mr = [], me = [];
+  const vider = () => {
+    const rw = mr.filter(x => !estPonct(R[x])), rp = mr.filter(x => estPonct(R[x])), ew = me.filter(x => !estPonct(E[x])), ep = me.filter(x => estPonct(E[x]));
+    const paire = (a, b) => { for (let k = 0; k < Math.max(a.length, b.length); k++) ops.push(a[k] != null && b[k] != null ? {t: "sub", r: a[k], e: b[k]} : a[k] != null ? {t: "manque", r: a[k]} : {t: "trop", e: b[k]}); };
+    paire(rw, ew); paire(rp, ep); mr = []; me = [];
+  };
+  while (i < n || j < m) {
+    if (i < n && j < m && kr[i] === ke[j]) { vider(); ops.push({t: "eq", r: i, e: j}); i++; j++; }
+    else if (j < m && (i >= n || L[i][j + 1] >= L[i + 1][j])) me.push(j++);
+    else mr.push(i++);
+  }
+  vider();
+  ops.sort((a, b) => (a.r ?? 1e9) - (b.r ?? 1e9) || (a.e ?? 1e9) - (b.e ?? 1e9));
+  let fautes = 0;
+  for (const o of ops) {
+    if (o.t === "eq") { o.p = 0; continue; }
+    const tok = o.t === "trop" ? E[o.e] : R[o.r];
+    if (estPonct(tok) || (o.t === "sub" && estPonct(E[o.e]))) { o.p = 0.5; o.k = "ponctuation"; }
+    else if (o.t === "sub" && R[o.r].toLowerCase() === E[o.e].toLowerCase()) { o.p = 0.5; o.k = "majuscule"; }
+    else if (o.t === "sub" && R[o.r].normalize("NFD").replace(/[̀-ͯ]/g, "") === E[o.e].normalize("NFD").replace(/[̀-ͯ]/g, "")) { o.p = 1; o.k = "accent"; }
+    else { o.p = 1; o.k = o.t === "manque" ? "mot oublié" : o.t === "trop" ? "mot en trop" : "orthographe"; }
+    fautes += o.p;
+  }
+  return {R, E, ops, fautes};
+}
+const noteDictee = f => Math.max(0, Math.round((10 - f * 0.5) * 2) / 2);
+
+function rendreCorrection(D, ecrit, res) {
+  const {R, E, ops} = res;
+  // ordre d’affichage : on suit le texte de référence, les mots en trop se placent après le mot précédent
+  const morceaux = []; let dernierR = -1;
+  const ord = ops.slice().sort((a, b) => {
+    const pa = a.r != null ? a.r : (ops.filter(o => o.e != null && o.e < a.e && o.r != null).map(o => o.r).pop() ?? -1) + 0.5;
+    const pb = b.r != null ? b.r : (ops.filter(o => o.e != null && o.e < b.e && o.r != null).map(o => o.r).pop() ?? -1) + 0.5;
+    return pa - pb;
+  });
+  for (const o of ord) {
+    const t = o.r != null ? R[o.r] : E[o.e];
+    if (o.t === "eq") morceaux.push({t, h: esc(E[o.e])});
+    else if (o.t === "sub") morceaux.push({t, h: `<span class="f" title="${o.k}"><del>${esc(E[o.e])}</del><ins>${esc(R[o.r])}</ins></span>`});
+    else if (o.t === "manque") morceaux.push({t, h: `<span class="f" title="oubli"><ins class="oubli">${esc(R[o.r])}</ins></span>`});
+    else morceaux.push({t, h: `<span class="f" title="en trop"><del>${esc(E[o.e])}</del></span>`});
+  }
+  // les pièges du texte : réussis ou non
+  const pieges = D.pieges.map(([mot, regle]) => {
+    const k = cle(mot); const idx = R.findIndex(t => cle(t) === k);
+    const o = ops.find(x => x.r === idx);
+    return {mot, regle, ok: idx >= 0 && o && o.t === "eq"};
+  });
+  const erreurs = ops.filter(o => o.t !== "eq");
+  const parType = {}; erreurs.forEach(o => parType[o.k] = (parType[o.k] || 0) + 1);
+  return `<div class="corr-dictee">
+    <h3>Ta copie corrigée</h3>
+    <p class="legende"><del>barré</del> = ce que tu as écrit, <ins>souligné</ins> = la bonne orthographe, <ins class="oubli">pointillé</ins> = mot oublié.</p>
+    <div class="copie-d">${coller(morceaux)}</div>
+    ${erreurs.length ? `<p class="src">Détail : ${Object.entries(parType).map(([k, v]) => v + " " + k).join(", ")}. Une faute de ponctuation ou de majuscule compte pour une demi-faute.</p>` : ""}
+    <h3>Les pièges du texte</h3>
+    <ul class="pieges-l">${pieges.map(p => `<li class="${p.ok ? "ok" : "ko"}"><b>${p.ok ? "✓" : "✗"} ${esc(p.mot)}</b> ${esc(p.regle)}</li>`).join("")}</ul>
+    <h3>Le texte</h3>
+    <p class="texte-d">${esc(texteRef(D))}</p>
+  </div>`;
+}
+
+function corrigerDictee() {
+  if (!DS) return;
+  const ecrit = $("dtexte").value.trim();
+  if (!ecrit) { $("dres").innerHTML = `<div class="astuce">Écris d’abord ta dictée dans la zone de texte, puis clique sur « Je corrige ».</div>`; return; }
+  taire(); DS.fini = true;
+  const D = DS.D, res = comparer(texteRef(D), ecrit), n = noteDictee(res.fautes), d = Date.now();
+  const ligne = {d, id: D.id, ti: D.titre, n, f: res.fautes, dur: Math.round((d - DS.debut) / 1000), x: ecrit.slice(0, 2000)};
+  S.dict = (S.dict || []).concat(ligne).slice(-60);
+  S.dict.slice(0, -15).forEach(x => delete x.x);
+  sauver();
+  $("dtexte").readOnly = true;
+  document.querySelectorAll(".pilote button, .accents button").forEach(b => b.disabled = true);
+  $("dcorr").outerHTML = `<button class="btn vide" data-h="dictee">Autre dictée</button>`;
+  $("dres").innerHTML = `<div class="bilan on"><div class="n">${fmt(n)} / 10</div><p><b>${fmt(res.fautes)} faute${res.fautes > 1 ? "s" : ""}.</b> ${n >= 9 ? "Excellent, presque parfait." : n >= 7 ? "Bien : relis les pièges ratés ci-dessous." : n >= 5 ? "C’est la moyenne : apprends les règles des pièges ratés." : "Courage : refais ce texte après avoir lu les explications."} Note indicative : on retire un demi-point par faute.</p>
+    <button data-dictee="${D.id}">Refaire ce texte</button><button data-dictee="${D.phrases ? "phrases:" : "hasard:"}">${D.phrases ? "6 autres phrases" : "Une autre au hasard"}</button></div>` + rendreCorrection(D, ecrit, res);
+  $("dres").scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+function dicteeVoir(d) {
+  taire(); DS = null;
+  const x = (S.dict || []).find(y => String(y.d) === d); const D = x && texteDictee(x.id);
+  nav("dictee"); $("main").classList.add("solo"); $("aside").innerHTML = "";
+  document.documentElement.style.setProperty("--m", "#c2185b");
+  if (!x || !D) { $("vue").innerHTML = `<div class="tete"><h2>Dictée introuvable</h2></div><div class="dash"><button class="btn" data-h="dictee">Retour aux dictées</button></div>`; return; }
+  $("vue").innerHTML = `<div class="tete"><div><div class="mat">${quand(x.d)}${x.dur ? " · " + duree(x.dur) : ""}</div><h2>${esc(D.titre)} · ${fmt(x.n)} / 10</h2></div><button class="saut" data-h="dictee">← Dictées</button></div>
+    <section class="exos">${x.x ? rendreCorrection(D, x.x, comparer(texteRef(D), x.x)) : `<p>Le texte que tu avais écrit n’est plus gardé (seules tes 15 dernières dictées le sont). Ta note était ${fmt(x.n)}/10 avec ${fmt(x.f)} fautes.</p>`}
+    <div class="boutons"><button class="btn" data-dictee="${D.id}">Refaire ce texte</button><button class="btn vide" data-h="dictee">Retour aux dictées</button></div></section>`;
+  window.scrollTo(0, 0);
+}
+
 /* ---------- NAVIGATION ---------- */
 document.addEventListener("click", ev => {
   const bl = ev.target.closest("[data-blanc]"); if (bl) { lancer(bl.dataset.blanc); return; }
+  const dc = ev.target.closest("[data-dictee]"); if (dc) { lancerDictee(dc.dataset.dictee); return; }
   const b = ev.target.closest("[data-h]"); if (!b) return;
   if (location.hash.slice(1) === b.dataset.h) route(); else location.hash = b.dataset.h;
   if (b.classList.contains("ch") || b.classList.contains("quizb")) $("vue").scrollIntoView({behavior: "smooth", block: "start"});

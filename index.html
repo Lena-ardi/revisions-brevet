@@ -62,7 +62,10 @@ details.docs summary small{font-family:Nunito,sans-serif;font-size:13px;color:va
 .tdocs th,.tdocs td{border:1px solid var(--bord);padding:5px 8px;text-align:left;vertical-align:top}
 .fiche details.docs{margin-top:22px;max-width:80ch}
 /* Dictée */
-ol.etapes{margin:6px 0 10px;padding-left:22px;line-height:1.6}
+ol.etapes-d{margin:12px 0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+ol.etapes-d li{background:var(--page);border:1px solid var(--bord);border-radius:14px;padding:12px 14px;align-items:center}
+ol.etapes-d li b{display:block;font-size:17px;color:var(--titre);line-height:1.3}
+ol.etapes-d li span{display:block;color:var(--doux);font-size:15px;line-height:1.45;margin-top:2px}
 .pieges-cat{display:flex;flex-wrap:wrap;gap:8px}
 .pieges-cat .btn{padding:8px 12px;min-height:40px;font-size:14px}
 .champ{display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:700;flex-wrap:wrap}
@@ -3745,7 +3748,7 @@ function dictee() {
     <div class="bloc large">
       <h3>Comment ça se passe au brevet</h3>
       <p>La dictée dure <b>20 minutes</b>, à la fin de la première partie de l’épreuve de français, et vaut <b>10 points</b>. Le texte fait environ 120 à 150 mots, souvent tiré d’une œuvre littéraire. Les noms propres et les mots rares sont <mark>écrits au tableau</mark>.</p>
-      <ol class="etapes"><li><b>Première lecture</b> : on écoute le texte en entier, sans écrire.</li><li><b>La dictée</b> : le texte est lu par petits groupes de mots, avec la ponctuation (« virgule », « point »).</li><li><b>Relecture finale</b> : le texte est relu en entier, puis tu as quelques minutes pour te relire seule.</li></ol>
+      <ol class="etapes etapes-d"><li><div><b>Première lecture</b><span>On écoute le texte en entier, sans écrire.</span></div></li><li><div><b>La dictée</b><span>Le texte est lu par petits groupes de mots, avec la ponctuation (« virgule », « point »).</span></div></li><li><div><b>Relecture finale</b><span>Le texte est relu en entier, puis tu as quelques minutes pour te relire seule.</span></div></li></ol>
       <div class="astuce"><b>Ta relecture en 3 passages :</b> 1) les accords sujet-verbe, 2) les accords dans le groupe nominal et les participes passés, 3) les accents, les homophones et la ponctuation.</div>
     </div>
     <div class="bloc large">

@@ -61,6 +61,11 @@ details.docs summary small{font-family:Nunito,sans-serif;font-size:13px;color:va
 .tdocs{border-collapse:collapse;margin:6px 0 10px;font-size:14px}
 .tdocs th,.tdocs td{border:1px solid var(--bord);padding:5px 8px;text-align:left;vertical-align:top}
 .fiche details.docs{margin-top:22px;max-width:80ch}
+details.qdoc{margin:4px 0 12px;border:1px solid var(--bord);border-left:4px solid var(--m);border-radius:0 12px 12px 0;background:light-dark(#f7f8ff,#1b2147)}
+details.qdoc summary{cursor:pointer;padding:8px 12px;font-weight:800;color:var(--m);font-size:15px;min-height:40px;display:flex;align-items:center}
+details.qdoc[open] summary{border-bottom:1px dashed var(--bord)}
+details.qdoc .docs-c{padding:8px 14px 10px;max-height:none;font-weight:400}
+details.qdoc .doc+.doc{margin-top:10px;padding-top:10px;border-top:1px dashed var(--bord)}
 /* Dictée */
 ol.etapes-d{margin:12px 0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
 ol.etapes-d li{background:var(--page);border:1px solid var(--bord);border-radius:14px;padding:12px 14px;align-items:center}
@@ -2553,17 +2558,19 @@ MATIERES.push({id:"sujets",nom:"Vrais sujets",coul:"#d9480f",chap:[
    h:"Le nombre de sachets doit diviser 112 et 140 : cherche leur plus grand diviseur commun à l’aide des décompositions.",
    e:["On décompose : 112 = 2⁴ × 7 et 140 = 2² × 5 × 7.","Le plus grand diviseur commun prend les facteurs communs avec leur plus petit exposant : 2² × 7 = 28.","On peut faire 28 sachets, avec dans chacun 112 ÷ 28 = 4 bonbons à la fraise et 140 ÷ 28 = 5 au caramel."],
    m:"Le plus grand nombre de parts égales possible est le plus grand diviseur commun (PGCD) des quantités : on le trouve avec les décompositions en facteurs premiers."}]},
- {id:"francais2026",t:"Français 2026 : le vrai sujet",bb:{nom:"Français : le vrai sujet de juin 2026",d:"Compréhension, grammaire, réécriture et dictée du sujet",min:35},docs:`
+ {id:"francais2026",t:"Français 2026 : le vrai sujet",bb:{nom:"Français : le vrai sujet de juin 2026",d:"Compréhension, grammaire, réécriture et dictée du sujet",min:35},
+ qd:[["fr-A","fr-B","fr-C","fr-D"],["fr-A"],["fr-A"],["fr-B"],["fr-A"],["fr-A"],["fr-img","fr-A"],["fr-B"],["fr-B"],["fr-B"],["fr-B"],["fr-B"],["fr-B"],["fr-B"],["fr-B"],[],["fr-A","fr-B","fr-C","fr-D"],["fr-A"]],
+ docs:`
  <h4>Le texte · Blaise Cendrars, <i>L’Homme foudroyé</i> (1945), chapitre « Dans le silence de la nuit »</h4>
  <p class="note">Le texte est encore protégé par le droit d’auteur : il ne peut pas être recopié ici. Voici son contenu, passage par passage, avec les numéros de lignes du sujet et les expressions sur lesquelles portent les questions. Pour le lire en entier, ouvre le sujet avec le lien de la fiche.</p>
- <p><b>Contexte.</b> Récit autobiographique de la Première Guerre mondiale, à la première personne. Le narrateur, Blaise, est soldat. Une nuit, il part seul en éclaireur pour repérer les tranchées allemandes. Il est couché dans l’herbe, armé d’un fusil à baïonnette.</p>
- <div class="passage"><b>Passage A · lignes 1 à 17</b> Il a <b>l’impression</b> (« J’avais l’impression », l. 1) qu’un homme est tout près de lui. Il ne voit et n’entend rien (« je ne voyais rien, je n’entendais rien, je ne percevais rien », l. 5-6) mais il en est <b>sûr</b> (« j’étais sûr », l. 3 et l. 10). Il se demande s’il n’est pas victime d’une illusion des sens. Il raconte qu’il aurait crié de frayeur (l. 5). Sa peur se lit dans son corps : le sang qui bat (l. 8), des sens tendus au point de lui faire mal (l. 9), la sueur qui coule entre ses omoplates (l. 11). Aux lignes 14 à 17, le mot « Rien » revient plusieurs fois, <b>seul sur sa ligne</b>, avec le mot « toujours ».</div>
- <div class="passage"><b>Passage B · lignes 18 à 32</b> Couché, l’oreille collée au sol, il entend comme un bruit d’herbe : on s’approche en rampant. Ce passage (l. 19-20) est écrit <b>au présent</b>, en phrases courtes avec des points de suspension. Il pense à l’ennemi qu’il ne voit pas (« cet ennemi invisible », l. 22), puis se dit : « Les autres peuvent venir, je les attends… » (l. 24). <b>Lignes 24 à 28</b> (le passage de la réécriture) : prêt à tirer, il concentre toute son attention, l’index sur la détente ; il se rend compte que ce bruit était causé par la pointe de sa propre baïonnette, qui frottait l’herbe parce que sa main tremblait. Le texte oppose ce qu’il a cru, craint ou pris pour l’ennemi (« j’ai cru », « je craignais », « je prenais ») à ce qu’il comprend maintenant (« je me rends compte »). Il se moque alors de lui-même au discours direct : « Pauvre Blaise… », il a eu une belle frousse.</div>
- <div class="passage"><b>Passage C · lignes 33 à 36</b> Rebondissement : au même moment, un vrai coup de feu part juste devant son visage. Des ennemis s’enfuient en courant. Il tire deux coups de fusil et lance des grenades vers un petit bois.</div>
- <div class="passage"><b>Passage D · ligne 37</b> Une seule phrase : la nuit redevient sereine.</div>
- <p class="note">Notes du sujet : « je bandais toutes mes facultés » = j’étais en alerte ; une baïonnette = une lame fixée au bout du fusil ; la frousse = la peur ; une galopade = une course précipitée.</p>
- <h4>L’image</h4>
- <p>Photogramme en noir et blanc du film <i>Les Sentiers de la gloire</i> (Stanley Kubrick, 1957). Un soldat français de 1914-1918, casque sur la tête et en uniforme, est allongé contre une pente de terre, dans un paysage dévasté. Il tient un revolver ; son visage est tendu et son regard aux aguets, comme s’il guettait un ennemi.</p>`,fiche:`
+ <div class="doc" data-doc="fr-A"><p><b>Contexte.</b> Récit autobiographique de la Première Guerre mondiale, à la première personne. Le narrateur, Blaise, est soldat. Une nuit, il part seul en éclaireur pour repérer les tranchées allemandes. Il est couché dans l’herbe, armé d’un fusil à baïonnette.</p>
+ <div class="passage"><b>Passage A · lignes 1 à 17</b> Il a <b>l’impression</b> (« J’avais l’impression », l. 1) qu’un homme est tout près de lui. Il ne voit et n’entend rien (« je ne voyais rien, je n’entendais rien, je ne percevais rien », l. 5-6) mais il en est <b>sûr</b> (« j’étais sûr », l. 3 et l. 10). Il se demande s’il n’est pas victime d’une illusion des sens. Il raconte qu’il aurait crié de frayeur (l. 5). Sa peur se lit dans son corps : le sang qui bat (l. 8), des sens tendus au point de lui faire mal (l. 9), la sueur qui coule entre ses omoplates (l. 11). Aux lignes 14 à 17, le mot « Rien » revient plusieurs fois, <b>seul sur sa ligne</b>, avec le mot « toujours ».</div></div>
+ <div class="doc" data-doc="fr-B"><div class="passage"><b>Passage B · lignes 18 à 32</b> Couché, l’oreille collée au sol, il entend comme un bruit d’herbe : on s’approche en rampant. Ce passage (l. 19-20) est écrit <b>au présent</b>, en phrases courtes avec des points de suspension. Il pense à l’ennemi qu’il ne voit pas (« cet ennemi invisible », l. 22), puis se dit : « Les autres peuvent venir, je les attends… » (l. 24). <b>Lignes 24 à 28</b> (le passage de la réécriture) : prêt à tirer, il concentre toute son attention, l’index sur la détente ; il se rend compte que ce bruit était causé par la pointe de sa propre baïonnette, qui frottait l’herbe parce que sa main tremblait. Le texte oppose ce qu’il a cru, craint ou pris pour l’ennemi (« j’ai cru », « je craignais », « je prenais ») à ce qu’il comprend maintenant (« je me rends compte »). Il se moque alors de lui-même au discours direct : « Pauvre Blaise… », il a eu une belle frousse.</div></div>
+ <div class="doc" data-doc="fr-C"><div class="passage"><b>Passage C · lignes 33 à 36</b> Rebondissement : au même moment, un vrai coup de feu part juste devant son visage. Des ennemis s’enfuient en courant. Il tire deux coups de fusil et lance des grenades vers un petit bois.</div></div>
+ <div class="doc" data-doc="fr-D"><div class="passage"><b>Passage D · ligne 37</b> Une seule phrase : la nuit redevient sereine.</div></div>
+ <div class="doc" data-doc="fr-notes"><p class="note">Notes du sujet : « je bandais toutes mes facultés » = j’étais en alerte ; une baïonnette = une lame fixée au bout du fusil ; la frousse = la peur ; une galopade = une course précipitée.</p></div>
+ <div class="doc" data-doc="fr-img"><h4>L’image</h4>
+ <p>Photogramme en noir et blanc du film <i>Les Sentiers de la gloire</i> (Stanley Kubrick, 1957). Un soldat français de 1914-1918, casque sur la tête et en uniforme, est allongé contre une pente de terre, dans un paysage dévasté. Il tient un revolver ; son visage est tendu et son regard aux aguets, comme s’il guettait un ennemi.</p></div>`,fiche:`
  <h3>Le sujet de juin 2026 (session de juin, très probablement la métropole)</h3>
  <p>Épreuve de 3 h : <b>compréhension et grammaire</b> (1 h 10, 50 points), <b>dictée</b> (20 min, 10 points), puis <b>rédaction</b> (1 h 30, 40 points).</p>
  <h3>Le texte</h3>
@@ -2648,22 +2655,24 @@ MATIERES.push({id:"sujets",nom:"Vrais sujets",coul:"#d9480f",chap:[
    h:"Pense à des œuvres de cours, des films, des BD, et à ce qu’elles t’ont appris ou fait ressentir.",
    e:["Introduction : amener le sujet, poser la question, annoncer le plan.","Deux ou trois parties, chacune avec un argument et un exemple précis (titre, auteur, ce qui se passe).","Conclusion : répondre clairement à la question, puis ouvrir."],
    m:"Un argument = une idée + une explication + un exemple précis. Les exemples de cours valent mieux qu’une liste de titres."}]},
- {id:"hg2026",t:"Histoire-géo-EMC 2026 : le vrai sujet",bb:{nom:"Histoire-géo-EMC : le vrai sujet de juin 2026",d:"Géographie, repères, Vichy et Résistance, EMC du sujet",min:30},docs:`
+ {id:"hg2026",t:"Histoire-géo-EMC 2026 : le vrai sujet",bb:{nom:"Histoire-géo-EMC : le vrai sujet de juin 2026",d:"Géographie, repères, Vichy et Résistance, EMC du sujet",min:30},
+ qd:[["geo1","geo2"],["geo1"],["geo1"],["geo2"],["geo1","geo2"],["hist"],["frise"],["frise"],["frise"],["frise"],["hist"],["hist"],["emc1"],["emc1"],["emc2"],["emc1","emc2"],["emc1"]],
+ docs:`
  <p class="note">Les articles de presse sont protégés par le droit d’auteur : ils sont résumés ici, avec toutes les informations utiles pour répondre. L’article de la Constitution est recopié en entier.</p>
  <h3 class="docs-partie">Exercice 1 · Géographie : les espaces de faible densité et leurs atouts</h3>
- <h4>Document 1 · Une campagne de publicité pour le Morvan dans le métro parisien (mars 2019)</h4>
+ <div class="doc" data-doc="geo1"><h4>Document 1 · Une campagne de publicité pour le Morvan dans le métro parisien (mars 2019)</h4>
  <p><b>L’article</b> (d’après <i>Le Bien Public</i>, 20 mars 2019) : depuis le 18 mars 2019, la marque touristique « Designed by Bourgogne » fait sa publicité dans le métro de Paris. La campagne est menée par le Collectif Tourisme Bourgogne, qui réunit <b>Bourgogne-Franche-Comté Tourisme</b>, les <b>agences de développement touristique</b> de la Côte-d’Or, de la Nièvre, de la Saône-et-Loire et de l’Yonne, et le <b>Parc naturel régional du Morvan</b>.</p>
- <p><b>L’affiche</b> : un randonneur, sac au dos, saute d’un rocher à l’autre au sommet d’une colline, au coucher du soleil, devant un grand paysage de forêts. Le texte invite avec humour les Parisiens qui courent dans les couloirs et les escalators du métro à venir plutôt « user leurs baskets » dans le Morvan. Un bandeau jaune affirme qu’on a tous une bonne raison d’aller en Bourgogne. En bas : les logos de Bourgogne-Franche-Comté Tourisme et du Parc du Morvan.</p>
- <h4>Document 2 · Une IGP pour les sapins de Noël du Morvan (d’après Libération et l’AFP, 3 octobre 2024)</h4>
- <p>La France va demander à l’Union européenne une <b>Indication géographique protégée (IGP)</b> pour les sapins de Noël Nordmann du Morvan, dont les producteurs sont les premiers du marché français. Pour le plus grand producteur français, ce serait la première certification d’une production française de sapins, face au <b>Danemark</b> et à la <b>Belgique</b> qui inondent le marché européen. Les producteurs espèrent faire du Morvan un fleuron du « made in France ». L’IGP imposerait aussi une culture <b>respectueuse de l’environnement</b> : sapins bio ou labellisés « Plante bleue », avec moins d’engrais et de pesticides (par exemple en utilisant des insectes qui mangent les parasites).</p>
+ <p><b>L’affiche</b> : un randonneur, sac au dos, saute d’un rocher à l’autre au sommet d’une colline, au coucher du soleil, devant un grand paysage de forêts. Le texte invite avec humour les Parisiens qui courent dans les couloirs et les escalators du métro à venir plutôt « user leurs baskets » dans le Morvan. Un bandeau jaune affirme qu’on a tous une bonne raison d’aller en Bourgogne. En bas : les logos de Bourgogne-Franche-Comté Tourisme et du Parc du Morvan.</p></div>
+ <div class="doc" data-doc="geo2"><h4>Document 2 · Une IGP pour les sapins de Noël du Morvan (d’après Libération et l’AFP, 3 octobre 2024)</h4>
+ <p>La France va demander à l’Union européenne une <b>Indication géographique protégée (IGP)</b> pour les sapins de Noël Nordmann du Morvan, dont les producteurs sont les premiers du marché français. Pour le plus grand producteur français, ce serait la première certification d’une production française de sapins, face au <b>Danemark</b> et à la <b>Belgique</b> qui inondent le marché européen. Les producteurs espèrent faire du Morvan un fleuron du « made in France ». L’IGP imposerait aussi une culture <b>respectueuse de l’environnement</b> : sapins bio ou labellisés « Plante bleue », avec moins d’engrais et de pesticides (par exemple en utilisant des insectes qui mangent les parasites).</p></div>
  <h3 class="docs-partie">Exercice 2 · Histoire : l’Europe, un théâtre majeur des guerres totales (1914-1945)</h3>
- <p><b>Développement construit</b> : présenter les caractéristiques du régime de Vichy et expliquer comment la Résistance a lutté pour rétablir la République. Mots proposés : anti-démocratique, antisémitisme, collaboration, valeurs de la Résistance, Libération.</p>
- <p><b>Annexe à rendre</b> : une frise chronologique de 1910 à 1950, et trois vignettes à dater et à placer : une affiche soviétique avec Lénine (« Révolution russe »), une photo d’Hitler avec le président Hindenburg (« Hitler devient chancelier »), une photo de Léon Blum le poing levé (« Victoire du Front populaire »). Il faut aussi colorier la Première Guerre mondiale et ajouter un événement de la Seconde Guerre mondiale.</p>
+ <div class="doc" data-doc="hist"><p><b>Développement construit</b> : présenter les caractéristiques du régime de Vichy et expliquer comment la Résistance a lutté pour rétablir la République. Mots proposés : anti-démocratique, antisémitisme, collaboration, valeurs de la Résistance, Libération.</p></div>
+ <div class="doc" data-doc="frise"><p><b>Annexe à rendre</b> : une frise chronologique de 1910 à 1950, et trois vignettes à dater et à placer : une affiche soviétique avec Lénine (« Révolution russe »), une photo d’Hitler avec le président Hindenburg (« Hitler devient chancelier »), une photo de Léon Blum le poing levé (« Victoire du Front populaire »). Il faut aussi colorier la Première Guerre mondiale et ajouter un événement de la Seconde Guerre mondiale.</p></div>
  <h3 class="docs-partie">EMC · Faire vivre la démocratie par l’engagement</h3>
- <h4>Document 1 · Un communiqué du ministère des Sports, de la Jeunesse et de la Vie associative</h4>
- <p>Une affiche montre une jeune femme souriante qui prépare des colis, avec le slogan <b>« Liberté. Égalité. Je veux aider. »</b> et l’annonce « 100 000 bénévoles recherchés ». Le texte présente la plateforme publique <b>JeVeuxAider.gouv.fr</b>, qui met en relation des bénévoles avec des associations et des organismes publics, pour une société du « chacun pour tous ». Elle a été lancée en mars 2020, à la demande du président de la République, pendant la crise du Covid. Chiffres : plus de 15 000 associations, 660 bénévoles actifs par jour en moyenne, 10 domaines d’action (solidarité et insertion, protection de la nature, santé pour tous, sport pour tous…), et 1 bénévole sur 2 a moins de 30 ans. Exemples de missions : lutter contre l’isolement, collecter des biens de première nécessité, porter des repas aux personnes fragiles.</p>
- <h4>Document 2 · Article 2 de la Constitution du 4 octobre 1958</h4>
- <blockquote>La langue de la République est le français.<br>L’emblème national est le drapeau tricolore, bleu, blanc, rouge.<br>L’hymne national est la « Marseillaise ».<br>La devise de la République est « Liberté, Égalité, Fraternité ».<br>Son principe est : gouvernement du peuple, par le peuple et pour le peuple.</blockquote>`,fiche:`
+ <div class="doc" data-doc="emc1"><h4>Document 1 · Un communiqué du ministère des Sports, de la Jeunesse et de la Vie associative</h4>
+ <p>Une affiche montre une jeune femme souriante qui prépare des colis, avec le slogan <b>« Liberté. Égalité. Je veux aider. »</b> et l’annonce « 100 000 bénévoles recherchés ». Le texte présente la plateforme publique <b>JeVeuxAider.gouv.fr</b>, qui met en relation des bénévoles avec des associations et des organismes publics, pour une société du « chacun pour tous ». Elle a été lancée en mars 2020, à la demande du président de la République, pendant la crise du Covid. Chiffres : plus de 15 000 associations, 660 bénévoles actifs par jour en moyenne, 10 domaines d’action (solidarité et insertion, protection de la nature, santé pour tous, sport pour tous…), et 1 bénévole sur 2 a moins de 30 ans. Exemples de missions : lutter contre l’isolement, collecter des biens de première nécessité, porter des repas aux personnes fragiles.</p></div>
+ <div class="doc" data-doc="emc2"><h4>Document 2 · Article 2 de la Constitution du 4 octobre 1958</h4>
+ <blockquote>La langue de la République est le français.<br>L’emblème national est le drapeau tricolore, bleu, blanc, rouge.<br>L’hymne national est la « Marseillaise ».<br>La devise de la République est « Liberté, Égalité, Fraternité ».<br>Son principe est : gouvernement du peuple, par le peuple et pour le peuple.</blockquote></div>`,fiche:`
  <h3>Le sujet de juin 2026 (2 h)</h3>
  <ul><li><b>Géographie</b> (15 points) : les espaces de faible densité et leurs atouts</li><li><b>Histoire</b> (25 points) : un développement construit sur Vichy et la Résistance (18 points), puis une frise de repères (7 points)</li><li><b>EMC</b> (20 points) : faire vivre la démocratie par l’engagement</li></ul>
  <h3>Géographie : le Morvan</h3>
@@ -2744,24 +2753,26 @@ MATIERES.push({id:"sujets",nom:"Vrais sujets",coul:"#d9480f",chap:[
    h:"Imagine ce que tu aimerais vraiment faire, et dis pourquoi c’est utile aux autres.",
    e:["Commence par te présenter (sans nom) et dire ce que tu veux faire.","Donne une action concrète et explique ce qu’elle apporte aux autres.","Relie-la aux valeurs de la République (fraternité, égalité) et termine par une formule de politesse."],
    m:"Au brevet, ne signe jamais ta copie de ton nom : l’anonymat est obligatoire."}]},
- {id:"sciences2026",t:"Sciences 2026 : le vrai sujet",bb:{nom:"Sciences : le vrai sujet de juin 2026",d:"Physique-chimie (flotteurs océaniques) et SVT (épisodes méditerranéens)",min:30},docs:`
+ {id:"sciences2026",t:"Sciences 2026 : le vrai sujet",bb:{nom:"Sciences : le vrai sujet de juin 2026",d:"Physique-chimie (flotteurs océaniques) et SVT (épisodes méditerranéens)",min:30},
+ qd:[["pc-intro"],["pc-sal"],["pc-exp"],["pc-exp"],["pc-graph"],["pc-sat"],["pc-sat"],["svt-intro","svt1"],["svt2a","svt2b"],["svt2b"],["svt2a","svt2b","svt3"],["svt2a","svt2b","svt3"]],
+ docs:`
  <h3 class="docs-partie">Physique-chimie · Les flotteurs profileurs océanographiques</h3>
- <p><b>Introduction</b> : des robots flottants plongent dans les océans du monde entier. Leurs capteurs mesurent la <b>température</b>, la <b>pression</b>, la <b>salinité</b>, le <b>pH</b> et la quantité de <b>dioxygène dissous</b>, puis ils transmettent ces données.</p>
- <p><b>La salinité</b> est la quantité de sels dissous dans l’eau. Dans l’eau de mer, elle est due surtout aux ions chlorure Cl⁻ et sodium Na⁺. L’atome de chlore possède 17 protons et 18 neutrons.</p>
- <p><b>Expérience</b> : un générateur, une lampe et deux électrodes (tiges conductrices) plongées dans une cuve qui contient la solution à tester.</p>
+ <div class="doc" data-doc="pc-intro"><p><b>Introduction</b> : des robots flottants plongent dans les océans du monde entier. Leurs capteurs mesurent la <b>température</b>, la <b>pression</b>, la <b>salinité</b>, le <b>pH</b> et la quantité de <b>dioxygène dissous</b>, puis ils transmettent ces données.</p></div>
+ <div class="doc" data-doc="pc-sal"><p><b>La salinité</b> est la quantité de sels dissous dans l’eau. Dans l’eau de mer, elle est due surtout aux ions chlorure Cl⁻ et sodium Na⁺. L’atome de chlore possède 17 protons et 18 neutrons.</p></div>
+ <div class="doc" data-doc="pc-exp"><p><b>Expérience</b> : un générateur, une lampe et deux électrodes (tiges conductrices) plongées dans une cuve qui contient la solution à tester.</p>
  <table class="tdocs"><tr><th>Expérience</th><th>Solution</th><th>Ce qu’elle contient</th><th>Observation</th></tr>
  <tr><td>A</td><td>eau pure</td><td>molécules d’eau</td><td>la lampe ne brille pas</td></tr>
  <tr><td>B</td><td>50 g de sel dans 1 L d’eau</td><td>molécules d’eau, ions chlorure, ions sodium</td><td>la lampe brille un peu</td></tr>
  <tr><td>C</td><td>100 g de sel dans 1 L d’eau</td><td>molécules d’eau, ions chlorure, ions sodium</td><td>la lampe brille beaucoup</td></tr>
- <tr><td>D</td><td>100 g de sucre dans 1 L d’eau</td><td>molécules d’eau, molécules de sucre</td><td>la lampe ne brille pas</td></tr></table>
- <p><b>Graphique</b> : l’intensité du courant (en A) en fonction de la masse de sel dissous dans 1 L d’eau (en g). C’est une droite qui passe par l’origine : 0,15 A pour 20 g, 0,3 A pour 40 g, 0,5 A pour 60 g, environ 0,72 A pour 80 g.</p>
- <p><b>Transfert par satellite</b> : les données partent quand un satellite passe à la verticale du flotteur. Le satellite parcourt environ 45 000 km pour faire un tour complet de la Terre, à la vitesse constante de 7,5 km/s.</p>
+ <tr><td>D</td><td>100 g de sucre dans 1 L d’eau</td><td>molécules d’eau, molécules de sucre</td><td>la lampe ne brille pas</td></tr></table></div>
+ <div class="doc" data-doc="pc-graph"><p><b>Graphique</b> : l’intensité du courant (en A) en fonction de la masse de sel dissous dans 1 L d’eau (en g). C’est une droite qui passe par l’origine : 0,15 A pour 20 g, 0,3 A pour 40 g, 0,5 A pour 60 g, environ 0,72 A pour 80 g.</p></div>
+ <div class="doc" data-doc="pc-sat"><p><b>Transfert par satellite</b> : les données partent quand un satellite passe à la verticale du flotteur. Le satellite parcourt environ 45 000 km pour faire un tour complet de la Terre, à la vitesse constante de 7,5 km/s.</p></div>
  <h3 class="docs-partie">SVT · Épisodes méditerranéens et réchauffement climatique</h3>
- <p><b>Introduction</b> : le dimanche 21 septembre 2025, plusieurs villes du sud de la France ont été inondées en quelques heures ; à Cassis, près de Marseille, il y avait plus d’un mètre d’eau dans les rues. Ces pluies d’automne sont de plus en plus fortes et fréquentes.</p>
- <p><b>Document 1 (Météo-France)</b> : la <b>météo</b>, c’est le temps qu’il fait aujourd’hui et les jours suivants ; le <b>climat</b>, c’est la moyenne des conditions météo sur plusieurs décennies (une décennie = 10 ans).</p>
- <p><b>Document 2A · Un épisode méditerranéen</b> (surtout de septembre à novembre, quand la mer est encore chaude) : 1) l’eau de mer s’évapore ; 2) l’air chaud se charge de vapeur d’eau et monte ; 3) sur les reliefs, cet air chaud et humide rencontre de l’air froid et se condense en nuages, qui restent bloqués et donnent des pluies violentes ; 4) le niveau des cours d’eau monte brutalement.</p>
- <p><b>Document 2B · Une modélisation</b> pour tester l’hypothèse « plus la mer est chaude, plus il y a d’évaporation ». Un cristallisoir (un récipient large et peu profond) rempli d’eau salée est couvert d’un film plastique en forme de V, avec des glaçons posés dessus et un bécher gradué placé dessous. L’eau qui s’évapore se condense sur le film refroidi par les glaçons, puis tombe goutte à goutte dans le bécher. <b>Montage 1</b> : eau salée à 15 °C, le bécher recueille un petit volume V1. <b>Montage 2</b> : eau salée chauffée à 45 °C, le bécher recueille un volume V2 nettement plus grand.</p>
- <p><b>Document 3</b> : le réchauffement climatique augmente la température de l’eau de mer et de l’air. Plus l’air est chaud, plus il peut contenir de vapeur d’eau.</p>`,fiche:`
+ <div class="doc" data-doc="svt-intro"><p><b>Introduction</b> : le dimanche 21 septembre 2025, plusieurs villes du sud de la France ont été inondées en quelques heures ; à Cassis, près de Marseille, il y avait plus d’un mètre d’eau dans les rues. Ces pluies d’automne sont de plus en plus fortes et fréquentes.</p></div>
+ <div class="doc" data-doc="svt1"><p><b>Document 1 (Météo-France)</b> : la <b>météo</b>, c’est le temps qu’il fait aujourd’hui et les jours suivants ; le <b>climat</b>, c’est la moyenne des conditions météo sur plusieurs décennies (une décennie = 10 ans).</p></div>
+ <div class="doc" data-doc="svt2a"><p><b>Document 2A · Un épisode méditerranéen</b> (surtout de septembre à novembre, quand la mer est encore chaude) : 1) l’eau de mer s’évapore ; 2) l’air chaud se charge de vapeur d’eau et monte ; 3) sur les reliefs, cet air chaud et humide rencontre de l’air froid et se condense en nuages, qui restent bloqués et donnent des pluies violentes ; 4) le niveau des cours d’eau monte brutalement.</p></div>
+ <div class="doc" data-doc="svt2b"><p><b>Document 2B · Une modélisation</b> pour tester l’hypothèse « plus la mer est chaude, plus il y a d’évaporation ». Un cristallisoir (un récipient large et peu profond) rempli d’eau salée est couvert d’un film plastique en forme de V, avec des glaçons posés dessus et un bécher gradué placé dessous. L’eau qui s’évapore se condense sur le film refroidi par les glaçons, puis tombe goutte à goutte dans le bécher. <b>Montage 1</b> : eau salée à 15 °C, le bécher recueille un petit volume V1. <b>Montage 2</b> : eau salée chauffée à 45 °C, le bécher recueille un volume V2 nettement plus grand.</p></div>
+ <div class="doc" data-doc="svt3"><p><b>Document 3</b> : le réchauffement climatique augmente la température de l’eau de mer et de l’air. Plus l’air est chaud, plus il peut contenir de vapeur d’eau.</p></div>`,fiche:`
  <h3>Le sujet de juin 2026 (1 h)</h3>
  <p>En 2026, les deux disciplines tirées étaient la <b>physique-chimie</b> (30 min, 10 points) et les <b>SVT</b> (30 min, 10 points). Calculatrice autorisée.</p>
  <h3>Physique-chimie : les flotteurs océanographiques</h3>
@@ -3426,7 +3437,7 @@ function lancer(id, refaire) {
       const corps = e.c
         ? `<div class="ch2">${melange(e.c.map((t, j) => ({t, j})), i * 7919 + e.q.length).map(o => `<button type="button" data-q="${i}" data-j="${o.j}">${o.t}</button>`).join("")}</div>`
         : `<div class="act"><input id="b${i}" inputmode="decimal" autocomplete="off" aria-label="Ta réponse">${e.u ? `<span>${e.u}</span>` : ""}</div>`;
-      return `<div class="ex"><div class="q">${pts}<em>${e.src}</em>${i + 1}. ${e.q}</div>${corps}<div class="rep" id="c${i}"></div></div>`;
+      return `<div class="ex"><div class="q">${pts}<em>${e.src}</em>${i + 1}. ${e.q}</div>${docQ(e.k)}${corps}<div class="rep" id="c${i}"></div></div>`;
     }).join("")}</div></section>`;
   const choix = {};
   $("liste").onclick = ev => {
@@ -3534,7 +3545,7 @@ function examen(d) {
       else if (e.c) donne = esc(e.c[x[1]] != null ? e.c[x[1]] : "?");
       else if (e.r) donne = x[1] === "savais" ? "je savais" : "je ne savais pas";
       else donne = esc(x[1]) + (e.u ? " " + e.u : "");
-      return `<div class="ex"><div class="q"><em>${o.t.m.nom} · ${o.t.c.t}</em>${i + 1}. ${e.q}</div>
+      return `<div class="ex"><div class="q"><em>${o.t.m.nom} · ${o.t.c.t}</em>${i + 1}. ${e.q}</div>${docQ(x[0])}
         <div class="ta ${ok ? "bon" : "mal"}">Ta réponse : <b>${donne}</b></div>
         <div class="rep ${ok ? "bon" : "mal"}">${corrige(e, ok ? "Juste" : "La bonne réponse : " + (e.r ? "voir ci-dessous" : bonneRep(e)), x[0])}</div></div>`;
     }).join("")}</div>
@@ -3598,6 +3609,18 @@ function corrige(e, verdict, k) {
 }
 const bonneRep = e => e.c ? e.c[0] : fmt(e.n) + (e.u ? " " + e.u : "");
 
+/* Le document utile à une question d’un vrai sujet (champ qd du chapitre : ids des blocs data-doc) */
+const cacheDocs = {};
+function docQ(k) {
+  if (!k) return "";
+  const t = trouver(k); if (!t || !t.c.qd || !t.c.docs) return "";
+  const ids = t.c.qd[+k.split("#")[1]] || []; if (!ids.length) return "";
+  let tpl = cacheDocs[t.c.id];
+  if (!tpl) { tpl = document.createElement("div"); tpl.innerHTML = t.c.docs; cacheDocs[t.c.id] = tpl; }
+  const h = ids.map(id => tpl.querySelector(`[data-doc="${id}"]`)).filter(Boolean).map(x => x.outerHTML).join("");
+  return h ? `<details class="qdoc"><summary>📄 Voir ${ids.length > 1 ? "les documents" : "le document"} de cette question</summary><div class="docs-c">${h}</div></details>` : "";
+}
+
 /* ---------- EXERCICES ---------- */
 function exercices(liste, cle, m, quizDe) {
   let faits = 0, bons = 0;
@@ -3610,7 +3633,7 @@ function exercices(liste, cle, m, quizDe) {
     if (e.c) corps = `<div class="ch2">${melange(e.c.map((t, j) => ({t, j})), i * 7919 + e.q.length).map(o => `<button data-i="${i}" data-j="${o.j}">${o.t}</button>`).join("")}</div>`;
     else if (e.n != null) corps = `<form class="act" data-i="${i}"><input id="r${i}" inputmode="decimal" autocomplete="off" aria-label="Ta réponse">${e.u ? `<span>${e.u}</span>` : ""}<button class="p">Vérifier</button></form>`;
     else corps = `<div class="act"><button class="p" data-voir="${i}">Voir la réponse</button></div>`;
-    return `<div class="ex" id="ex${i}"><div class="q">${src}${i + 1}. ${e.q}</div>${pouce}${corps}<div class="rep" id="rep${i}"></div></div>`;
+    return `<div class="ex" id="ex${i}"><div class="q">${src}${i + 1}. ${e.q}</div>${docQ(e.k)}${pouce}${corps}<div class="rep" id="rep${i}"></div></div>`;
   }).join("");
 
   const fin = (i, ok, texte, donne) => {

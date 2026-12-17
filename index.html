@@ -3,66 +3,65 @@
 <head>
 <meta charset="utf-8">
 <title>Révisions du brevet</title>
-<meta name="claude:search" content="Plateforme de révision du diplôme national du brevet (classe de 3e) : fiches de cours et exercices corrigés en mathématiques, français, histoire-géographie, EMC et sciences. On choisit une matière puis un chapitre, on lit la fiche et on répond aux exercices (QCM, calculs, cartes mémoire) avec correction immédiate. Un tableau de bord explique le fonctionnement du brevet, le compte à rebours, une méthode et un planning de révision ; un onglet propose des questions tirées des vrais sujets 2026. Présentation façon cahier d’écolier, avec quiz express, liste d’erreurs à revoir et suivi de progression. Un mode brevet blanc chronométré donne une note sur 20, un historique garde chaque copie corrigée pour la relire et la refaire, et la progression se synchronise avec le compte de l’élève. Le brevet blanc propose aussi les vrais sujets de juin 2026 en français, histoire-géographie-EMC, sciences et maths. Un onglet Dictée lit à voix haute des dictées tirées au hasard (textes complets ou phrases pièges), comme le jour du brevet, puis corrige la copie mot à mot avec une note sur 10 et l’explication des pièges.">
+<meta name="claude:search" content="Plateforme de révision du diplôme national du brevet (classe de 3e) : fiches de cours et exercices corrigés en mathématiques, français, histoire-géographie, EMC et sciences. Cinq onglets : Accueil, Matières, Brevet blanc, Dictée et Mon suivi. On choisit une matière, puis un chapitre, avec un onglet Cours et un onglet Exercices (QCM, calculs, cartes mémoire) corrigés tout de suite. Un coach repère les chapitres et les questions où l’élève bloque le plus (erreurs répétées, scores faibles, copies d’examen) et propose une séance ciblée et les cours à revoir. L’accueil donne le compte à rebours, les conseils du coach et, en volets repliables, le fonctionnement du brevet, une méthode et un planning. Style aux couleurs indigo, rouge et pervenche, avec cartes, anneaux de progression et barre d’onglets en bas sur téléphone. Un mode brevet blanc chronométré donne une note sur 20, un historique garde chaque copie corrigée pour la relire et la refaire, et la progression se synchronise avec le compte de l’élève. Le brevet blanc propose aussi les vrais sujets de juin 2026 en français, histoire-géographie-EMC, sciences et maths. Un onglet Dictée lit à voix haute des dictées tirées au hasard (textes complets ou phrases pièges), comme le jour du brevet, puis corrige la copie mot à mot avec une note sur 10 et l’explication des pièges.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+/* Charte Ardila : indigo, rouge, pervenche, vert ; Poppins pour les titres, Mulish pour le texte */
 :root{color-scheme:light dark;
-  --bg:light-dark(#eef1fb,#0d1126);--page:light-dark(#ffffff,#161b38);--ink:light-dark(#1b2440,#e6e9fb);--doux:light-dark(#5a6283,#a3a9cc);
-  --cahier:#1b2a6b;--ligne:light-dark(#dde4fb,#232a52);--marge:light-dark(#f3b6b3,#5a2a36);--rouge:#e0322b;--surl:light-dark(#ffe85c,#7a6510);
-  --ok:light-dark(#0f7a4d,#4fd39a);--okf:light-dark(#e3f6ec,#123a2a);--ko:light-dark(#c8231d,#ff8a84);--kof:light-dark(#fde8e7,#3d1616);--bord:light-dark(#d7dcf0,#2b3260);--m:#2457ff}
+  --indigo:#3b3f92;--nuit:#17183a;--profond:#23255c;--pervenche:#a9acda;
+  --bg:light-dark(#f4f4fb,#121331);--page:light-dark(#ffffff,#1c1e45);--ink:light-dark(#1d1f3d,#e8e9fb);--doux:light-dark(#6b6e8f,#a9acda);
+  --cahier:#3b3f92;--ligne:light-dark(#e7e8f6,#2a2d5e);--marge:light-dark(#f2b8b3,#5a2a36);--rouge:#cf3026;--surl:light-dark(#e3e4f7,#33366f);
+  --ok:light-dark(#1f7f5c,#5fd3a6);--okf:light-dark(#e2f3ec,#12392c);--ko:light-dark(#cf3026,#ff8a84);--kof:light-dark(#fbe9e7,#3d1616);--bord:light-dark(#e2e3f3,#2e3166);
+  --m:#3b3f92;--mt:light-dark(var(--m),color-mix(in srgb,var(--m) 45%,white));--titre:light-dark(#3b3f92,#c3c6f2);
+  --ombre:0 1px 2px rgba(29,31,61,.06),0 10px 26px -14px rgba(59,63,146,.32);--rayon:18px;--haut:68px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.1;margin:0}
-button,input{font:inherit;color:inherit}
+html{scroll-padding-top:calc(var(--haut) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mulish,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,"Segoe UI",system-ui,sans-serif;line-height:1.15;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+:focus-visible{outline:3px solid var(--pervenche);outline-offset:2px}
 .band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
-header{background:var(--cahier);color:#fff;padding-top:26px;padding-bottom:0}
-.haut{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
-header h1{font-size:clamp(32px,5vw,48px);font-weight:800}
-header p{margin:4px 0 0;color:#c9d0f5;max-width:60ch}
-.prog{min-width:220px;flex:0 1 320px}
-.prog b{font-size:28px;font-family:"Baloo 2",sans-serif}
-.prog small{color:#c9d0f5}
-.barre{height:10px;border-radius:99px;background:#2f3f8f;overflow:hidden;margin-top:6px}
-.barre i{display:block;height:100%;background:var(--surl);border-radius:99px;transition:width .4s}
-nav{max-width:1240px;margin:22px auto 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav button{flex:none;border:0;background:transparent;color:#c9d0f5;padding:12px 18px 14px;border-radius:12px 12px 0 0;font-weight:800;min-height:44px}
-nav button[aria-current=true]{background:var(--bg);color:var(--ink);box-shadow:inset 0 4px 0 var(--c)}
-nav button:not([aria-current=true]):hover{background:#26367f;color:#fff}
-main{max-width:1240px;margin:0 auto;padding-top:24px;padding-bottom:60px;display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:24px;align-items:start}
-aside{position:sticky;top:16px;display:flex;flex-direction:column;gap:6px}
-aside h2{font-size:15px;color:var(--doux);font-family:Nunito,sans-serif;font-weight:800;margin:0 0 4px 4px}
-.ch{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;background:transparent;border-radius:12px;padding:9px 12px;min-height:44px;font-weight:700;width:100%}
-.ch:hover{background:var(--page);border-color:var(--bord)}
-.ch[aria-current=true]{background:var(--page);border-color:var(--m);box-shadow:0 2px 0 var(--m)}
-.ch span{flex:1}
-.pt{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;border:2px solid var(--bord);color:var(--doux)}
-.pt.bon{background:var(--ok);border-color:var(--ok);color:#fff}
-.pt.moy{border-color:var(--m);color:var(--m)}
-.quizb{margin-top:8px;border:0;background:var(--m);color:#fff;border-radius:12px;padding:12px 14px;font-weight:800;min-height:44px;text-align:left}
-.quizb small{display:block;font-weight:600;opacity:.85}
+/* Barre du haut */
+header{position:sticky;top:0;z-index:20;background:var(--nuit);color:#fff;box-shadow:0 6px 20px -12px rgba(0,0,0,.5)}
+.haut{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;min-height:var(--haut)}
+.marque{display:flex;align-items:center;gap:10px;border:0;background:none;padding:6px 0;text-align:left;line-height:1.1;font:600 13px Poppins,sans-serif;color:var(--pervenche)}
+.marque b{display:block;color:#fff;font-size:17px;font-weight:800}
+.logo-b{flex:none;width:40px;height:40px;border-radius:12px;background:var(--indigo);display:grid;place-items:center;font:800 21px Poppins,sans-serif;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.logo-b i{color:var(--rouge);font-style:normal}
+nav{flex:1;display:flex;justify-content:center;gap:4px}
+nav button{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--pervenche);padding:10px 14px;border-radius:12px;font:700 15px Poppins,sans-serif;min-height:44px;transition:background .15s,color .15s}
+nav button svg{width:20px;height:20px;flex:none}
+nav button:hover{background:var(--profond);color:#fff}
+nav button[aria-current=true]{background:var(--indigo);color:#fff;box-shadow:inset 0 -3px 0 var(--rouge)}
+.prog{display:flex;align-items:center;gap:10px;border:0;background:var(--profond);color:#fff;border-radius:99px;padding:5px 16px 5px 5px;text-align:left;line-height:1.15}
+.prog:hover{background:var(--indigo)}
+.prog b{font:800 15px Poppins,sans-serif;display:block}
+.prog small{color:var(--pervenche);font-size:12px}
+.anneau{--p:0;flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:conic-gradient(var(--c,#2e9e76) calc(var(--p)*1%),rgba(169,172,218,.28) 0);font:800 11px Poppins,sans-serif}
+.anneau::before{content:"";grid-area:1/1;width:74%;height:74%;border-radius:50%;background:var(--centre,var(--profond))}
+.anneau span{grid-area:1/1;position:relative}
+main{max-width:1180px;margin:0 auto;padding-top:26px;padding-bottom:70px}
 /* Documents des vrais sujets */
 details.docs{border:2px solid var(--m);border-radius:16px;background:var(--page);margin:0 0 18px;scroll-margin-top:110px}
-details.docs summary{cursor:pointer;padding:12px 18px;font-family:"Baloo 2",sans-serif;font-size:20px;font-weight:800;color:var(--m)}
-details.docs summary small{font-family:Nunito,sans-serif;font-size:13px;color:var(--doux);font-weight:600}
+details.docs summary{cursor:pointer;padding:12px 18px;font-family:Poppins,sans-serif;font-size:20px;font-weight:800;color:var(--mt)}
+details.docs summary small{font-family:Mulish,sans-serif;font-size:13px;color:var(--doux);font-weight:600}
 .docs-c{padding:0 18px 16px;line-height:1.6;max-height:70vh;overflow:auto}
 .docs-c h3.docs-partie{font-size:19px;color:var(--titre);margin:16px 0 6px;padding-top:10px;border-top:1px dashed var(--bord)}
-.docs-c h4{font-size:16px;margin:14px 0 4px;color:var(--m)}
+.docs-c h4{font-size:16px;margin:14px 0 4px;color:var(--mt)}
 .docs-c p{margin:0 0 8px;max-width:78ch}
 .docs-c .note{font-size:14px;color:var(--doux);font-style:italic}
 .docs-c .passage{border-left:4px solid var(--m);background:light-dark(#f7f8ff,#1b2147);border-radius:0 10px 10px 0;padding:8px 12px;margin:8px 0;max-width:78ch}
-.docs-c .passage>b:first-child{display:block;color:var(--m)}
+.docs-c .passage>b:first-child{display:block;color:var(--mt)}
 .docs-c blockquote{margin:6px 0;border-left:4px solid var(--bord);padding:6px 14px;font-style:italic}
 .tdocs{border-collapse:collapse;margin:6px 0 10px;font-size:14px}
 .tdocs th,.tdocs td{border:1px solid var(--bord);padding:5px 8px;text-align:left;vertical-align:top}
 .fiche details.docs{margin-top:22px;max-width:80ch}
 details.qdoc{margin:4px 0 12px;border:1px solid var(--bord);border-left:4px solid var(--m);border-radius:0 12px 12px 0;background:light-dark(#f7f8ff,#1b2147)}
-details.qdoc summary{cursor:pointer;padding:8px 12px;font-weight:800;color:var(--m);font-size:15px;min-height:40px;display:flex;align-items:center}
+details.qdoc summary{cursor:pointer;padding:8px 12px;font-weight:800;color:var(--mt);font-size:15px;min-height:40px;display:flex;align-items:center}
 details.qdoc[open] summary{border-bottom:1px dashed var(--bord)}
 details.qdoc .docs-c{padding:8px 14px 10px;max-height:none;font-weight:400}
 details.qdoc .doc+.doc{margin-top:10px;padding-top:10px;border-top:1px dashed var(--bord)}
@@ -75,15 +74,15 @@ ol.etapes-d li span{display:block;color:var(--doux);font-size:15px;line-height:1
 .pieges-cat .btn{padding:8px 12px;min-height:40px;font-size:14px}
 .champ{display:flex;align-items:center;gap:10px;margin:8px 0;font-weight:700;flex-wrap:wrap}
 .champ select{flex:1 1 180px;font:inherit;padding:8px;border-radius:10px;border:2px solid var(--bord);background:var(--page);color:var(--ink)}
-.champ input[type=range]{flex:1 1 140px;accent-color:var(--m)}
+.champ input[type=range]{flex:1 1 140px;accent-color:var(--mt)}
 .liste-dictees{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
-.liste-dictees .sous-niv{grid-column:1/-1;margin:10px 0 0;font-weight:800;color:var(--m)}
+.liste-dictees .sous-niv{grid-column:1/-1;margin:10px 0 0;font-weight:800;color:var(--mt)}
 .liste-dictees button{text-align:left;border:1px solid var(--bord);background:var(--page);border-radius:12px;padding:10px 12px;min-height:44px;line-height:1.35}
-.liste-dictees button:hover{border-color:var(--m)}
+.liste-dictees button:hover{border-color:var(--mt)}
 .liste-dictees b{display:block}.liste-dictees small{color:var(--doux)}
 .dictee-zone{max-width:860px}
-.tableau{display:inline-flex;gap:10px;align-items:center;background:#24402f;color:#fff;border-radius:10px;padding:8px 14px;font-family:"Baloo 2",sans-serif;font-size:20px;margin-bottom:14px}
-.tableau span{font-family:Nunito,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+.tableau{display:inline-flex;gap:10px;align-items:center;background:#24402f;color:#fff;border-radius:10px;padding:8px 14px;font-family:Poppins,sans-serif;font-size:20px;margin-bottom:14px}
+.tableau span{font-family:Mulish,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
 .pilote{border:1px solid var(--bord);border-radius:16px;background:var(--page);padding:6px 16px 12px;margin-bottom:14px}
 .etape{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 0;border-bottom:1px dashed var(--bord)}
 .etape>span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--m);color:#fff;font-weight:800}
@@ -94,7 +93,7 @@ ol.etapes-d li span{display:block;color:var(--doux);font-size:15px;line-height:1
 .reglages select{font:inherit;border-radius:8px;border:1px solid var(--bord);background:var(--page);color:var(--ink);padding:3px 6px}
 .accents{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
 .accents button{min-width:38px;min-height:38px;border:1px solid var(--bord);background:var(--page);border-radius:8px;font-size:17px;font-weight:700}
-#dtexte{width:100%;min-height:280px;resize:vertical;font:19px/34px Nunito,"Segoe UI",sans-serif;color:var(--ink);padding:6px 14px 6px 56px;border:1px solid var(--bord);border-radius:14px;
+#dtexte{width:100%;min-height:280px;resize:vertical;font:19px/34px Mulish,"Segoe UI",sans-serif;color:var(--ink);padding:6px 14px 6px 56px;border:1px solid var(--bord);border-radius:14px;
   background:linear-gradient(90deg,transparent 44px,var(--marge) 44px,var(--marge) 46px,transparent 46px),repeating-linear-gradient(var(--page) 0 33px,var(--ligne) 33px 34px);background-attachment:local}
 #dtexte:focus{outline:3px solid var(--m);outline-offset:1px}
 .corr-dictee h3{margin:22px 0 8px;font-size:22px;color:var(--titre)}
@@ -110,29 +109,27 @@ ins.oubli{text-decoration-style:dotted!important}
 .pieges-l li b{margin-right:6px}.pieges-l li.ok b{color:var(--ok)}.pieges-l li.ko b{color:var(--ko)}
 .texte-d{background:var(--page);border-left:4px solid var(--m);padding:10px 16px;border-radius:0 12px 12px 0;line-height:1.8;max-width:75ch}
 .bilan button+button{margin-left:-8px}
-article{background:var(--page);border-radius:18px;border:1px solid var(--bord);overflow:clip}
-.tete.fixe{position:sticky;top:0;z-index:4;background:var(--page);box-shadow:0 6px 12px -10px rgba(0,0,0,.3)}
-.chrono{font-family:"Baloo 2",sans-serif;font-size:36px;font-weight:800;color:var(--m);line-height:1;font-variant-numeric:tabular-nums}
+
+.tete.fixe{position:sticky;top:var(--haut);z-index:4;background:var(--page);box-shadow:0 6px 12px -10px rgba(0,0,0,.3)}
+.chrono{font-family:Poppins,sans-serif;font-size:36px;font-weight:800;color:var(--mt);line-height:1;font-variant-numeric:tabular-nums}
 .chrono.urgent{color:var(--rouge)}
-.ch2 button.choisi{border-color:var(--m);background:light-dark(#eef2ff,#1d2450);box-shadow:inset 0 0 0 1px var(--m)}
+.ch2 button.choisi{border-color:var(--mt);background:light-dark(#eef2ff,#1d2450);box-shadow:inset 0 0 0 1px var(--m)}
 .pts{float:right;font-size:13px;color:var(--doux);font-weight:700;margin-left:10px}
 .choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .choix button{text-align:left;border:2px solid var(--bord);background:var(--page);border-radius:14px;padding:14px 16px;min-height:44px;line-height:1.4}
-.choix button:hover{border-color:var(--m)}
-.choix b{display:block;font-size:18px;font-family:"Baloo 2",sans-serif;color:var(--titre)}
+.choix button:hover{border-color:var(--mt)}
+.choix b{display:block;font-size:18px;font-family:Poppins,sans-serif;color:var(--titre)}
 .choix small{color:var(--doux)}
 .sync{display:block;font-size:13px;color:#c9d0f5;margin-top:6px}
 .tete{padding:22px clamp(18px,3vw,36px) 18px;border-bottom:1px solid var(--bord);display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:end}
-.tete .mat{font-weight:800;color:var(--m);font-size:14px}
-.tete h2{font-size:clamp(28px,4vw,40px);margin-top:2px}
-.saut{border:2px solid var(--m);color:var(--m);background:transparent;border-radius:99px;padding:8px 16px;font-weight:800;min-height:44px}
-.fiche{padding:8px clamp(18px,3vw,36px) 26px calc(clamp(18px,3vw,36px) + 22px);
-  background-image:linear-gradient(90deg,transparent calc(clamp(18px,3vw,36px) + 8px),var(--marge) calc(clamp(18px,3vw,36px) + 8px),var(--marge) calc(clamp(18px,3vw,36px) + 10px),transparent calc(clamp(18px,3vw,36px) + 10px)),repeating-linear-gradient(transparent 0 31px,var(--ligne) 31px 32px);
-  line-height:32px;font-size:17px}
-.fiche h3{font-size:22px;color:var(--m);margin:22px 0 2px;line-height:32px}
+.tete .mat{font:800 13px Poppins,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mt)}
+.tete h2{font-size:clamp(26px,3.6vw,36px);margin-top:2px;color:var(--titre)}
+.saut{border:2px solid var(--m);color:var(--mt);background:transparent;border-radius:99px;padding:8px 16px;font-weight:800;min-height:44px}
+.fiche{padding:14px clamp(18px,3vw,40px) 30px;font-size:17px;line-height:1.75}
+.fiche h3{font-size:22px;color:var(--mt);margin:24px 0 6px;line-height:1.3}
 .fiche p{margin:0 0 0;max-width:72ch}
 .fiche ul{margin:0;padding-left:20px;max-width:72ch}
-.fiche li::marker{color:var(--m)}
+.fiche li::marker{color:var(--mt)}
 .fiche .f{background:light-dark(#f5f7ff,#1d2450);border:2px dashed var(--m);border-radius:12px;padding:6px 16px;margin:10px 0;font-weight:700;line-height:1.6;max-width:72ch}
 .fiche .f div{padding:3px 0}
 mark{background:linear-gradient(transparent 45%,var(--surl) 45%);color:inherit;padding:0 2px}
@@ -146,14 +143,14 @@ mark{background:linear-gradient(transparent 45%,var(--surl) 45%);color:inherit;p
 .ex .q em{color:var(--doux);font-weight:600;font-style:normal;font-size:14px;display:block}
 .ch2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
 .ch2 button,.ex .act button{border:2px solid var(--bord);background:var(--page);border-radius:10px;padding:10px 12px;min-height:44px;text-align:left;font-weight:700}
-.ch2 button:hover:not(:disabled){border-color:var(--m)}
+.ch2 button:hover:not(:disabled){border-color:var(--mt)}
 .ch2 button.bon{border-color:var(--ok);background:var(--okf);color:var(--ok)}
 .ch2 button.mal{border-color:var(--ko);background:var(--kof);color:var(--ko)}
 .ch2 button:disabled{cursor:default}
 .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .act input{font-size:16px;border:2px solid var(--bord);background:var(--page);border-radius:10px;padding:9px 12px;min-height:44px;width:160px}
-.act input:focus{border-color:var(--m);outline:none}
-.act .p{background:var(--m);color:#fff;border-color:var(--m)}
+.act input:focus{border-color:var(--mt);outline:none}
+.act .p{background:var(--m);color:#fff;border-color:var(--mt)}
 .rep{margin-top:10px;border-radius:10px;padding:10px 14px;line-height:1.55;display:none}
 .rep.bon{display:block;background:var(--okf);color:var(--ok)}
 .rep.mal{display:block;background:var(--kof);color:var(--ko)}
@@ -161,45 +158,43 @@ mark{background:linear-gradient(transparent 45%,var(--surl) 45%);color:inherit;p
 .rep span{color:var(--ink);display:block;margin-top:2px}
 .bilan{display:none;margin-top:18px;border-radius:16px;padding:18px 20px;background:var(--cahier);color:#fff;align-items:center;gap:18px;flex-wrap:wrap}
 .bilan.on{display:flex}
-.bilan .n{font-family:"Baloo 2",sans-serif;font-size:44px;font-weight:800;line-height:1}
+.bilan .n{font-family:Poppins,sans-serif;font-size:44px;font-weight:800;line-height:1}
 .bilan p{margin:0;flex:1 1 220px}
-.bilan button{border:0;background:var(--surl);color:#1b2440;border-radius:99px;padding:10px 18px;font-weight:800;min-height:44px}
-.compte{font-weight:800;color:var(--m)}
+.bilan button{border:0;background:#fff;color:var(--indigo);border-radius:99px;padding:10px 18px;font-weight:800;min-height:44px}
+.compte{font-weight:800;color:var(--mt)}
 .ex .q{line-height:1.55}
-.pouce{border:0;background:none;color:var(--m);font-weight:800;padding:4px 0;margin:-4px 0 8px;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.pouce{border:0;background:none;color:var(--mt);font-weight:800;padding:4px 0;margin:-4px 0 8px;min-height:32px;text-decoration:underline;text-underline-offset:3px}
 .pouce:disabled{display:none}
 .indice{background:light-dark(#fffbe0,#2e2a10);border-radius:10px;padding:8px 12px;margin:0 0 10px;line-height:1.5}
 .indice::before{content:"Coup de pouce : ";font-weight:800}
 .rep .sous-t{margin-top:10px;font-weight:800;color:var(--ink);font-size:14px}
 .rep ol.pas{margin:4px 0 0;padding-left:22px;color:var(--ink);line-height:1.55}
 .rep ol.pas li{margin:3px 0}
-.rep ol.pas li::marker{font-weight:800;color:var(--m)}
+.rep ol.pas li::marker{font-weight:800;color:var(--mt)}
 .retenir{margin-top:10px;border-left:4px solid var(--m);background:var(--page);border-radius:0 10px 10px 0;padding:8px 12px;color:var(--ink);line-height:1.5}
-.retenir b{display:block;color:var(--m);font-size:14px}
-.lien{margin-top:10px;border:0;background:none;padding:4px 0;color:var(--m);font-weight:800;text-decoration:underline;text-underline-offset:3px;min-height:32px;text-align:left}
+.retenir b{display:block;color:var(--mt);font-size:14px}
+.lien{margin-top:10px;border:0;background:none;padding:4px 0;color:var(--mt);font-weight:800;text-decoration:underline;text-underline-offset:3px;min-height:32px;text-align:left}
 .ta{border-radius:10px;padding:8px 12px;font-size:15px;margin-bottom:4px}
 .ta.bon{background:var(--okf);color:var(--ok)}.ta.mal{background:var(--kof);color:var(--ko)}
 .ex .rep.bon,.ex .rep.mal{display:block}
 .copie{border-top:1px dashed var(--bord);padding:8px 0;min-height:56px;cursor:pointer;grid-template-columns:minmax(0,1fr) minmax(0,130px) 3.6em}
 .copie b small{display:block;font-weight:600;color:var(--doux);font-size:13px}
 .act>span{color:var(--doux)}
-.ex .act button.p{background:var(--m);color:#fff;border-color:var(--m)}
+.ex .act button.p{background:var(--m);color:#fff;border-color:var(--mt)}
 .ex .act button:disabled{opacity:.55;cursor:default}
-:root{--titre:light-dark(#1b2a6b,#b8c2ff)}
-main.solo{grid-template-columns:minmax(0,1fr)}main.solo aside{display:none}
-.fiche a,.bloc a{color:var(--m);font-weight:800}
+.fiche a,.bloc a{color:var(--mt);font-weight:800}
 .dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;padding:20px clamp(18px,3vw,36px) 28px}
 .bloc{border:1px solid var(--bord);border-radius:16px;padding:18px 20px;background:light-dark(#fafbff,#131833)}
 .bloc.large{grid-column:1/-1}
 .bloc h3{font-size:22px;color:var(--titre);margin-bottom:8px}
 .bloc p{margin:0 0 10px}
-.gros{font-family:"Baloo 2",sans-serif;font-size:clamp(48px,8vw,72px);font-weight:800;line-height:1;color:var(--titre)}
+.gros{font-family:Poppins,sans-serif;font-size:clamp(48px,8vw,72px);font-weight:800;line-height:1;color:var(--titre)}
 .dates{list-style:none;padding:0;margin:10px 0 0}
 .dates li{display:flex;gap:12px;padding:6px 0;border-top:1px dashed var(--bord)}
 .dates b{flex:none;width:7.5em}
 .boutons{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;min-height:44px;background:var(--cahier);color:#fff;text-align:left}
-.btn.alt{background:var(--surl);color:#1b2440}
+.btn{border:0;border-radius:12px;padding:12px 18px;font:700 15px/1.3 Poppins,sans-serif;min-height:44px;background:var(--indigo);color:#fff;text-align:left;transition:transform .12s,filter .12s,box-shadow .12s}.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.1)}
+.btn.alt{background:var(--rouge);color:#fff}
 .btn.vide{background:transparent;border:2px solid var(--bord);color:var(--ink)}
 .ligne{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;padding:5px 0;background:none;border:0;width:100%;text-align:left;min-height:36px}
 button.ligne:hover b{text-decoration:underline}
@@ -208,13 +203,13 @@ button.ligne:hover b{text-decoration:underline}
 .ligne span{text-align:right;font-weight:800}
 .ment{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
 .ment div{border-radius:12px;background:var(--page);border:1px solid var(--bord);padding:8px 10px;line-height:1.3}
-.ment b{display:block;font-family:"Baloo 2",sans-serif;font-size:26px;color:var(--titre)}
+.ment b{display:block;font-family:Poppins,sans-serif;font-size:26px;color:var(--titre)}
 .tab{width:100%;border-collapse:collapse;font-size:15px}
 .tab th,.tab td{text-align:left;padding:8px 8px 8px 0;border-top:1px solid var(--bord);vertical-align:top}
 .tab th{border-top:0;color:var(--doux);font-size:13px}
 .etapes{counter-reset:e;list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .etapes li{counter-increment:e;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
-.etapes li::before{content:counter(e);width:40px;height:40px;border-radius:50%;background:var(--surl);color:#1b2440;display:grid;place-items:center;font-weight:800;font-family:"Baloo 2",sans-serif;font-size:20px}
+.etapes li::before{content:counter(e);width:40px;height:40px;border-radius:50%;background:var(--surl);color:#1b2440;display:grid;place-items:center;font-weight:800;font-family:Poppins,sans-serif;font-size:20px}
 .phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
 .phase{border:2px solid var(--bord);border-radius:14px;padding:12px 14px;background:var(--page);line-height:1.45}
 .phase b{display:block;color:var(--titre)}
@@ -223,23 +218,108 @@ button.ligne:hover b{text-decoration:underline}
 .phase.fini{opacity:.55}
 .src{font-size:13px;color:var(--doux);margin-top:10px}
 .suite{margin-top:18px;display:flex;justify-content:flex-end}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}aside{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}aside h2{display:none}.ch{flex:none;width:auto;max-width:240px}.quizb{margin-top:0;flex:none}}
+/* Pages de la nouvelle navigation */
+#vue{animation:entree .25s ease-out}
+@keyframes entree{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+article.feuille{background:var(--page);border-radius:22px;border:1px solid var(--bord);overflow:clip;box-shadow:var(--ombre)}
+.titre-page{font-size:clamp(28px,4vw,38px);color:var(--titre);margin-top:4px}
+.fil{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;font-weight:700;color:var(--doux);margin-bottom:6px}
+.fil button{border:0;background:none;padding:2px 0;color:var(--mt);font-weight:800;min-height:28px}
+.fil button:hover{text-decoration:underline}
+.hero{background:linear-gradient(135deg,var(--indigo),var(--profond));color:#fff;border-radius:24px;padding:28px clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;box-shadow:var(--ombre);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.hero::before{content:"";position:absolute;right:120px;bottom:-90px;width:160px;height:160px;border-radius:50%;background:rgba(207,48,38,.25);pointer-events:none}
+.hero h2{font-size:clamp(28px,4vw,40px);color:#fff}
+.hero .sur{color:var(--pervenche)}
+.hero p{margin:6px 0 0;color:#e1e2f7;max-width:52ch}
+.jours{font:800 clamp(52px,8vw,78px)/1 Poppins,sans-serif;margin-top:6px}
+.jours small{font-size:20px;font-weight:700;margin-left:8px}
+.hero .actions{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+.sur{font:800 13px Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--rouge)}
+.section{margin-top:30px}
+.section>h3{font-size:22px;color:var(--titre);margin-bottom:12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.section>h3 small{font:600 14px Mulish,sans-serif;color:var(--doux)}
+.section>h3 .lien{margin:0;font-size:14px}
+.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
+.carte{position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;border:1px solid var(--bord);background:var(--page);border-radius:var(--rayon);padding:18px;box-shadow:var(--ombre);transition:transform .15s,box-shadow .15s,border-color .15s;color:var(--ink);min-height:44px}
+button.carte:hover{transform:translateY(-3px);border-color:var(--c,var(--m));box-shadow:0 16px 30px -16px color-mix(in srgb,var(--c,var(--m)) 70%,transparent)}
+.carte.mat{border-top:6px solid var(--c)}
+.carte .tt{font:800 19px Poppins,sans-serif;line-height:1.25}
+.carte small{color:var(--doux);font-size:14px;line-height:1.4}
+.carte .bas{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:auto;padding-top:4px}
+.carte .anneau{--centre:var(--page);width:48px;height:48px;font-size:12px;color:var(--ink)}
+.carte .num{font:800 13px Poppins,sans-serif;color:var(--c);letter-spacing:.04em;text-transform:uppercase}
+.badge{display:inline-block;border-radius:99px;padding:2px 10px;font:700 12px Poppins,sans-serif;background:var(--kof);color:var(--ko);white-space:nowrap}
+.badge.ok{background:var(--okf);color:var(--ok)}
+.badge.neutre{background:var(--surl);color:var(--titre)}
+.conseil{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--page);border:1px solid var(--bord);border-left:6px solid var(--c,var(--rouge));border-radius:var(--rayon);padding:14px 16px;box-shadow:var(--ombre)}
+.conseil+.conseil{margin-top:10px}
+.conseil .rang{width:36px;height:36px;border-radius:50%;background:var(--c,var(--rouge));color:#fff;display:grid;place-items:center;font:800 16px Poppins,sans-serif}
+.conseil b{display:block;font-family:Poppins,sans-serif;font-size:17px;line-height:1.25}
+.conseil small{color:var(--doux);font-size:14px}
+.conseil .boutons{margin:0;justify-content:flex-end}
+.conseil .btn{padding:9px 14px;min-height:40px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.kpi{background:var(--page);border:1px solid var(--bord);border-radius:var(--rayon);padding:16px 18px;box-shadow:var(--ombre)}
+.kpi>b{display:block;font:800 34px/1.1 Poppins,sans-serif;color:var(--titre)}
+.kpi>small{color:var(--doux);font-size:14px}
+button.kpi{text-align:left;color:var(--ink)}
+button.kpi>b{color:var(--rouge)}
+.bloque{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bloque li{display:flex;gap:12px;align-items:flex-start;background:var(--page);border:1px solid var(--bord);border-radius:14px;padding:10px 14px;line-height:1.45}
+.bloque .badge{flex:none;margin-top:2px}
+.bloque em{display:block;font-style:normal;color:var(--doux);font-size:13px}
+details.pli{background:var(--page);border:1px solid var(--bord);border-radius:var(--rayon);box-shadow:var(--ombre)}
+details.pli+details.pli{margin-top:10px}
+details.pli>summary{cursor:pointer;list-style:none;padding:16px 20px;font:700 18px Poppins,sans-serif;color:var(--titre);display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.pli>summary::-webkit-details-marker{display:none}
+details.pli>summary::after{content:"+";font-size:26px;line-height:1;color:var(--rouge);transition:transform .2s}
+details.pli[open]>summary::after{transform:rotate(45deg)}
+details.pli>div{padding:0 20px 20px}
+.onglets{display:inline-flex;background:var(--surl);border-radius:14px;padding:4px;gap:4px}
+.onglets button{border:0;background:transparent;border-radius:10px;padding:9px 18px;font:700 15px Poppins,sans-serif;color:var(--titre);min-height:40px}
+.onglets button[aria-selected=true]{background:var(--page);color:var(--mt);box-shadow:0 2px 8px -2px rgba(29,31,61,.25)}
+.chapnav{display:flex;gap:8px;align-items:center}
+.chapnav select{width:min(320px,58vw);padding:9px 12px;border-radius:12px;border:1px solid var(--bord);background:var(--page);color:var(--ink);font-weight:700;min-height:42px}
+.rond{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--bord);background:var(--page);font:800 20px Poppins,sans-serif;color:var(--mt)}
+.rond:hover:not(:disabled){border-color:var(--mt)}
+.rond:disabled{opacity:.35;cursor:default}
+.barre-outils{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:12px clamp(18px,3vw,36px);border-bottom:1px solid var(--bord);background:light-dark(#fafaff,#181a3e)}
+.pied{margin-top:30px;color:var(--doux);font-size:13px;text-align:center}
+.ex.juste{animation:pop .35s ease-out}
+@keyframes pop{40%{transform:scale(1.012)}}
+.btn.clair{background:#fff;color:var(--indigo)}
+details.pli-s>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;font:700 19px Poppins,sans-serif;color:var(--titre);min-height:40px}
+details.pli-s>summary::-webkit-details-marker{display:none}
+details.pli-s>summary::after{content:"+";display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--surl);color:var(--rouge);font-size:20px;line-height:1;transition:transform .2s}
+details.pli-s[open]>summary::after{transform:rotate(45deg)}
+.btn.fantome{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.btn.fantome:hover{box-shadow:inset 0 0 0 2px #fff}
+@media(max-width:820px){
+  :root{--haut:58px}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--nuit);justify-content:space-around;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px -10px rgba(0,0,0,.5)}
+  nav button{flex:1;flex-direction:column;gap:2px;font-size:11px;padding:6px 2px;border-radius:10px}
+  nav button[aria-current=true]{box-shadow:inset 0 3px 0 var(--rouge)}
+  .prog{margin-left:auto}
+  main{padding-bottom:110px}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .conseil{grid-template-columns:auto minmax(0,1fr)}.conseil .boutons{grid-column:1/-1;justify-content:flex-start}
+  .tete .chapnav{width:100%}.chapnav select{flex:1;width:auto}
+}
+@media(max-width:440px){.prog small{display:none}.marque-t{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="band">
   <div class="haut">
-    <div>
-      <h1>Révisions du brevet</h1>
-      <p>Une fiche de cours, des exercices corrigés tout de suite, et des brevets blancs chronométrés.</p>
-    </div>
-    <div class="prog"><b id="pnb">0</b> <small id="ptx">chapitres réussis</small><div class="barre"><i id="pbar" style="width:0"></i></div><span class="sync" id="sync">Progression enregistrée sur cet appareil</span></div>
+    <button class="marque" data-h="accueil" aria-label="Accueil"><span class="logo-b">B<i>.</i></span><span class="marque-t">Révisions<b>du brevet</b></span></button>
+    <nav id="nav" aria-label="Sections"></nav>
+    <button class="prog" data-h="suivi" title="Mon suivi"><span class="anneau" id="pring"></span><span><b id="pnb">0</b><small>chapitres acquis</small></span></button>
   </div>
-  <nav id="nav" aria-label="Matières"></nav>
 </header>
 <main class="band" id="main">
-  <aside id="aside" aria-label="Chapitres"></aside>
   <article id="vue"></article>
 </main>
 
@@ -3205,6 +3285,7 @@ const sauver = () => {
   if (pret) { clearTimeout(delai); delai = setTimeout(ecrire, 800); }
 };
 function etatSync(e) {
+  syncEtat = e;
   const el = document.getElementById("sync"); if (!el) return;
   el.textContent = e === "ok" ? "Synchronisé avec ton compte Claude" : e === "attente" ? "Connexion à ton compte…" : e === "erreur" ? "Pas de connexion : enregistré sur cet appareil" : "Progression enregistrée sur cet appareil";
 }
@@ -3214,6 +3295,7 @@ function fusion(r) {
   for (const k in r) if (k !== "t" && typeof r[k] === "number" && (S[k] == null || r[k] > S[k])) S[k] = r[k];
   const plusRecent = (r.t || 0) > (S.t || 0);
   if (plusRecent) { S.err = r.err && typeof r.err === "object" ? {...r.err} : {}; if (typeof r.last === "string") S.last = r.last; S.t = r.t; }
+  if (r.ko && typeof r.ko === "object") { S.ko = S.ko || {}; for (const k in r.ko) if (typeof r.ko[k] === "number" && !(S.ko[k] >= r.ko[k])) S.ko[k] = r.ko[k]; }
   const vus = new Set((S.bb || []).map(b => b.d));
   S.bb = (S.bb || []).concat((Array.isArray(r.bb) ? r.bb : []).filter(b => b && !vus.has(b.d))).sort((a, b) => a.d - b.d).slice(-60);
   const vusD = new Set((S.dict || []).map(b => b.d));
@@ -3250,18 +3332,34 @@ function melange(a, graine) {
 const hasard = a => melange(a, Math.floor(Math.random() * 233280));
 
 /* ---------- PROGRESSION ---------- */
+/* Couleurs des matières, prises dans la palette Ardila */
+const COUL = {maths: "#3b3f92", francais: "#c9437f", histoire: "#c98a10", geo: "#2e9e76", sciences: "#1f8ba8", sujets: "#cf3026", epreuve: "#7a4fb0"};
+M.forEach(m => { if (COUL[m.id]) m.coul = COUL[m.id]; });
+const BREVET = M.filter(m => !["sujets", "epreuve"].includes(m.id));
+const couleur = c => document.documentElement.style.setProperty("--m", c);
+const anneau = (p, c) => `<span class="anneau" style="--p:${Math.round(p)};--c:${c}"><span>${Math.round(p)}%</span></span>`;
+const scoreMat = m => { const n = m.chap.filter(c => reussi(m.id + "-" + c.id)).length; return {n, p: n / m.chap.length * 100}; };
+
 function progres() {
-  const n = tous.filter(x => reussi(x.m.id + "-" + x.c.id)).length;
+  const n = tous.filter(x => reussi(x.m.id + "-" + x.c.id)).length, p = Math.round(n / tous.length * 100);
   $("pnb").textContent = n + " / " + tous.length;
-  $("ptx").textContent = "chapitres réussis (80 % ou plus)";
-  $("pbar").style.width = (n / tous.length * 100) + "%";
+  $("pring").style.setProperty("--p", p);
+  $("pring").innerHTML = `<span>${p}%</span>`;
 }
 
 /* ---------- ROUTE ---------- */
+let ongletEx = false;
 function route() {
   stopChrono(); taire();
+  const ex = ongletEx; ongletEx = false;
+  $("vue").className = "feuille";
   const h = location.hash.slice(1);
   if (!h || h === "accueil") return accueil();
+  if (h === "matieres") return matieres();
+  if (h.startsWith("m-")) { const m = M.find(x => x.id === h.slice(2)); return m ? matiere(m) : matieres(); }
+  if (h === "suivi") return suivi();
+  if (h === "coach") return coachSeance();
+  if (h.startsWith("coach-")) return coachSeance(h.slice(6));
   if (h === "dictee") return dictee();
   if (h.startsWith("dictee-voir-")) return dicteeVoir(h.slice(12));
   if (h === "revoir") return revoir();
@@ -3275,62 +3373,130 @@ function route() {
   const quiz = rest === "quiz";
   if (!c && !quiz) c = m.chap[0];
   if (c && !quiz) { S.last = m.id + "-" + c.id; sauver(); }
-  dessiner(m, c, quiz);
+  dessiner(m, c, quiz, ex);
   window.scrollTo(0, 0);
 }
 
+const ICO = {
+  accueil: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  matieres: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+  blanc: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
+  dictee: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+  suivi: '<path d="M4 20V11M10 20V4M16 20v-8M21 20H3"/>'
+};
+const ONGLETS = [["accueil", "Accueil"], ["matieres", "Matières"], ["blanc", "Brevet blanc"], ["dictee", "Dictée"], ["suivi", "Mon suivi"]];
 function nav(cur) {
-  $("nav").innerHTML = `<button style="--c:#1b2a6b" data-h="accueil" aria-current="${cur === "accueil"}">Accueil</button><button style="--c:#e0322b" data-h="blanc" aria-current="${cur === "blanc"}">Brevet blanc</button><button style="--c:#ffe85c" data-h="historique" aria-current="${cur === "historique"}">Historique</button><button style="--c:#c2185b" data-h="dictee" aria-current="${cur === "dictee"}">Dictée</button>` +
-    M.map(x => `<button style="--c:${x.coul}" data-h="${x.id}-${x.chap[0].id}" aria-current="${x.id === cur}">${x.nom}</button>`).join("");
+  const o = ["accueil", "matieres", "blanc", "dictee"].includes(cur) ? cur : M.some(m => m.id === cur) ? "matieres" : "suivi";
+  $("nav").innerHTML = ONGLETS.map(([id, nom]) => `<button data-h="${id}" aria-current="${id === o}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[id]}</svg>${nom}</button>`).join("");
 }
 const nbErr = () => Object.keys(S.err || {}).length;
 const trouver = k => { const [mc, i] = k.split("#"); for (const m of M) for (const c of m.chap) if (m.id + "-" + c.id === mc && c.ex[+i]) return {m, c, e: c.ex[+i]}; return null; };
 
+/* ---------- LE COACH : repère ce qui te bloque à partir de toutes tes réponses ---------- */
+/* S.err = questions pas encore réussies ; S.ko = nombre de fois où chaque question a été ratée ; S[chapitre] = meilleur score ; S.bb = copies d’examen */
+function analyse() {
+  const ch = {}, ko = S.ko || {}, err = S.err || {};
+  const fiche = kc => { if (ch[kc]) return ch[kc]; const t = trouverChap(kc); if (!t || t.m.id === "epreuve") return null; return ch[kc] = {k: kc, m: t.m, c: t.c, err: 0, ko: 0, qs: new Set()}; };
+  Object.keys(err).forEach(k => { const o = fiche(chapDe(k)); if (o && trouver(k)) { o.err++; o.qs.add(k); } });
+  Object.entries(ko).forEach(([k, n]) => { const o = fiche(chapDe(k)); if (o && trouver(k)) o.ko += n; });
+  (S.bb || []).forEach(b => (Array.isArray(b.a) ? b.a : []).forEach(x => { if (x && !x[2] && !ko[x[0]] && trouver(x[0])) { const o = fiche(chapDe(x[0])); if (o) o.ko++; } }));
+  tous.forEach(({m, c}) => { const k = m.id + "-" + c.id, s = S[k]; if (typeof s === "number" && s < 0.8) { const o = fiche(k); if (o) o.score = s; } });
+  const liste = Object.values(ch).map(o => ({...o, poids: o.err * 2 + o.ko + (o.score != null ? (0.8 - o.score) * 10 : 0)}))
+    .filter(o => o.poids > 0).sort((a, b) => b.poids - a.poids);
+  const mat = {}; liste.forEach(o => { mat[o.m.id] = (mat[o.m.id] || 0) + o.poids; });
+  const bloque = Object.keys(Object.assign({}, err, ko)).filter(k => trouver(k) && ((ko[k] || 0) >= 2 || err[k]))
+    .map(k => ({k, n: ko[k] || 1, t: trouver(k), encore: !!err[k]})).sort((a, b) => (b.encore - a.encore) || (b.n - a.n)).slice(0, 6);
+  const dict = (S.dict || []).slice(-5);
+  const moyD = dict.length ? dict.reduce((a, x) => a + Number(x.n || 0), 0) / dict.length : null;
+  return {liste, mat, bloque, moyD, nbD: dict.length};
+}
+function conseils(A) {
+  const out = [];
+  A.liste.slice(0, 3).forEach(o => {
+    const r = [];
+    if (o.err) r.push(o.err + " question" + (o.err > 1 ? "s" : "") + " pas encore réussie" + (o.err > 1 ? "s" : ""));
+    if (o.ko > o.err) r.push("ratées " + o.ko + " fois en tout");
+    if (o.score != null) r.push("meilleur score " + Math.round(o.score * 100) + " %");
+    out.push({c: o.m.coul, t: o.c.t, s: o.m.nom + " · " + r.join(" · "), b: [["M’entraîner", "coach-" + o.k], ["Revoir le cours", o.k]]});
+  });
+  if (A.moyD != null && A.moyD < 7) out.push({c: COUL.francais, t: "La dictée", s: `${fmt(Math.round(A.moyD * 10) / 10)}/10 de moyenne sur tes ${A.nbD} dernières dictées`, b: [["6 phrases pièges", null, "phrases:"], ["Une dictée", null, "hasard:1"]]});
+  if (!out.length) {
+    const vide = !Object.keys(S).some(k => k !== "t" && typeof S[k] === "number") && !(S.bb || []).length && !nbErr();
+    if (vide) {
+      const f = M.find(m => m.id === "francais"), mt = M.find(m => m.id === "maths");
+      out.push({c: "#3b3f92", t: "Je ne te connais pas encore", s: "Fais un premier chapitre : ensuite je repère tout seul ce qui te bloque et je te propose quoi revoir.", b: [["Commencer le français", "francais-" + f.chap[0].id], ["Ou les maths", "maths-" + mt.chap[0].id]]});
+    } else {
+      const pas = BREVET.map(m => ({m, c: m.chap.find(c => S[m.id + "-" + c.id] == null)})).filter(x => x.c).sort((a, b) => scoreMat(a.m).p - scoreMat(b.m).p);
+      out.push({c: "#2e9e76", t: "Rien de fragile pour l’instant", s: "Tout ce que tu as fait est acquis. Avance sur un nouveau chapitre, ou teste-toi en conditions réelles.", b: [pas[0] ? ["Nouveau : " + pas[0].c.t, pas[0].m.id + "-" + pas[0].c.id] : null, ["Un brevet blanc", "blanc"]].filter(Boolean)});
+    }
+  }
+  return out;
+}
+const rendreConseil = (x, i) => `<div class="conseil" style="--c:${x.c}"><span class="rang">${i + 1}</span><div><b>${x.t}</b><small>${x.s}</small></div><div class="boutons">${x.b.map((y, j) => `<button class="btn ${j ? "vide" : ""}" ${y[2] ? `data-dictee="${y[2]}"` : `data-h="${y[1]}"`}>${y[0]}</button>`).join("")}</div></div>`;
+const courte = q => { const t = String(q).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(); return esc(t.length > 150 ? t.slice(0, 147) + "…" : t); };
+
+function coachSeance(k) {
+  couleur("#cf3026"); nav("suivi");
+  const A = analyse();
+  const q = key => { const t = trouver(key); return t && {...t.e, k: key, src: t.m.nom + " · " + t.c.t}; };
+  let liste, titre, info = "", cle = null;
+  if (k) {
+    const t = trouverChap(k); if (!t) return suivi();
+    couleur(t.m.coul);
+    const rang = key => ((S.err || {})[key] ? 100 : 0) + ((S.ko || {})[key] || 0);
+    liste = t.c.ex.map((e, i) => k + "#" + i).sort((a, b) => rang(b) - rang(a)).map(q).filter(Boolean);
+    cle = k; titre = t.c.t; info = "Les questions que tu as ratées passent en premier, puis le reste du chapitre.";
+  } else {
+    const vues = new Set(), keys = [];
+    const ajoute = key => { if (!vues.has(key) && trouver(key)) { vues.add(key); keys.push(key); } };
+    A.bloque.forEach(x => ajoute(x.k));
+    A.liste.slice(0, 4).forEach(o => o.qs.forEach(ajoute));
+    A.liste.slice(0, 3).forEach(o => hasard(o.c.ex.map((e, i) => o.k + "#" + i)).forEach(key => { if (keys.length < 12) ajoute(key); }));
+    if (!keys.length) {
+      hasard(BREVET.flatMap(m => m.chap.flatMap(c => c.ex.map((e, i) => m.id + "-" + c.id + "#" + i)))).slice(0, 10).forEach(ajoute);
+      info = "Je n’ai pas encore assez de résultats : voici 10 questions de toutes les matières pour faire connaissance.";
+    }
+    liste = keys.slice(0, 12).map(q).filter(Boolean);
+    titre = "Ta séance ciblée";
+    info = info || `${liste.length} questions choisies dans ce qui te bloque le plus. Chaque bonne réponse sort de ta liste « À revoir ».`;
+  }
+  $("vue").innerHTML = `<div class="tete"><div><div class="fil"><button data-h="suivi">Mon suivi</button><span>›</span><span>Coach</span></div><h2>${titre}</h2></div>${k ? `<button class="saut" data-h="${k}">Revoir le cours</button>` : ""}</div>
+    <section class="exos" id="exos"><p>${info} <span class="compte" id="compte">0 / ${liste.length}</span></p><div id="liste"></div><div class="bilan" id="bilan"></div></section>`;
+  exercices(liste, cle);
+  window.scrollTo(0, 0);
+}
+
 /* ---------- ACCUEIL ---------- */
+const carteMat = (m, A) => { const s = scoreMat(m); return `<button class="carte mat" style="--c:${m.coul}" data-h="m-${m.id}"><span class="tt">${m.nom}</span><small>${m.chap.length} chapitres</small><span class="bas">${anneau(s.p, m.coul)}<small>${s.n} acquis</small>${A && A.mat[m.id] ? `<span class="badge">À retravailler</span>` : ""}</span></button>`; };
 function accueil() {
-  document.documentElement.style.setProperty("--m", "#1b2a6b");
-  nav("accueil"); $("main").classList.add("solo"); $("aside").innerHTML = "";
+  couleur("#3b3f92"); nav("accueil"); $("vue").className = "";
   const auj = new Date(); auj.setHours(0, 0, 0, 0);
-  const jours = Math.round((new Date(2027, 5, 24) - auj) / 864e5);
+  const jours = Math.max(0, Math.round((new Date(2027, 5, 24) - auj) / 864e5));
   const last = S.last && trouverChap(S.last);
-  const ne = nbErr();
-  const parMat = M.map(m => {
-    const n = m.chap.filter(c => reussi(m.id + "-" + c.id)).length;
-    return `<button class="ligne" data-h="${m.id}-${m.chap[0].id}" style="--c:${m.coul}"><b>${m.nom}</b><div class="jauge"><i style="width:${n / m.chap.length * 100}%"></i></div><span>${n}/${m.chap.length}</span></button>`;
-  }).join("");
-  const poids = [["Contrôle continu", 40, "#1b2a6b", "tes moyennes de 3e"], ["Français", 12, "#c2185b"], ["Maths", 12, "#2457ff"], ["Sciences", 12, "#0e7490"], ["Oral", 12, "#d9480f"], ["Histoire-géo", 9, "#b45309"], ["EMC", 3, "#0f8a6a"]];
+  const A = analyse();
+  const poids = [["Contrôle continu", 40, "#3b3f92", "tes moyennes de 3e"], ["Français", 12, COUL.francais], ["Maths", 12, COUL.maths], ["Sciences", 12, COUL.sciences], ["Oral", 12, "#7a4fb0"], ["Histoire-géo", 9, COUL.histoire], ["EMC", 3, COUL.geo]];
   const phases = [
-    [new Date(2027, 1, 28), "Jusqu’à fin février", "Apprendre. Environ 5 chapitres par semaine, en commençant par le français et les maths : la fiche, puis les exercices. Vise la coche verte."],
+    [new Date(2027, 1, 28), "Jusqu’à fin février", "Apprendre. Environ 5 chapitres par semaine, en commençant par le français et les maths : le cours, puis les exercices. Vise « Acquis »."],
     [new Date(2027, 3, 30), "Mars et avril", "S’entraîner. Un vrai sujet chronométré par semaine, en changeant de matière. Le brevet blanc du collège en fait partie."],
-    [new Date(2027, 4, 31), "Mai", "Combler les trous. Vide la liste « À revoir », refais les chapitres sous 80 %. Prépare et répète ton oral."],
-    [new Date(2027, 5, 28), "Juin", "Finir en douceur. Relis les fiches, fais les quiz express, dors bien. Écrits les 24, 25 et 28 juin."]];
+    [new Date(2027, 4, 31), "Mai", "Combler les trous. Suis ton coach, vide la liste « À revoir », refais les chapitres sous 80 %. Prépare et répète ton oral."],
+    [new Date(2027, 5, 28), "Juin", "Finir en douceur. Relis les cours, fais les quiz express, dors bien. Écrits les 24, 25 et 28 juin."]];
   const ici = phases.findIndex(p => auj <= p[0]);
   $("vue").innerHTML = `
-  <div class="tete"><div><div class="mat">Brevet 2027</div><h2>Ton tableau de bord</h2></div></div>
-  <div class="dash">
-    <div class="bloc">
-      <div class="gros">${jours > 0 ? jours : 0} jours</div>
-      <p>avant les premières épreuves écrites.</p>
-      <ul class="dates"><li><b>Jeu. 24 juin</b>Français, 3 h</li><li><b>Ven. 25 juin</b>Histoire-géo et EMC, 2 h</li><li><b>Lun. 28 juin</b>Sciences, 1 h, puis maths, 2 h</li><li><b>Avant</b>L’oral, au collège (date donnée par le collège)</li></ul>
+  <section class="hero">
+    <div><div class="sur">Brevet 2027</div><h2>Prête pour ta séance ?</h2><div class="jours">${jours}<small>jours</small></div><p>avant les écrits : français le 24 juin, histoire-géo le 25, sciences et maths le 28.</p></div>
+    <div class="actions">
+      ${last ? `<button class="btn clair" data-h="${S.last}">Reprendre : ${last.c.t}</button>` : `<button class="btn clair" data-h="matieres">Choisir une matière</button>`}
+      <button class="btn alt" data-h="coach">Ma séance ciblée</button>
+      <button class="btn fantome" data-h="blanc">Faire un brevet blanc</button>
     </div>
-    <div class="bloc">
-      <h3>Continuer</h3>
-      <div class="boutons">
-        ${last ? `<button class="btn" data-h="${S.last}">Reprendre : ${last.c.t}</button>` : `<button class="btn" data-h="maths-calcul">Commencer par les maths</button>`}
-        <button class="btn alt" data-h="revoir">À revoir : ${ne} question${ne > 1 ? "s" : ""}</button>
-        <button class="btn vide" data-h="blanc">Faire un brevet blanc</button>
-<button class="btn vide" data-h="dictee">S’entraîner à la dictée</button>
-        <button class="btn vide" data-h="historique">Mon historique d’examens</button>
-        <button class="btn vide" data-h="blanc">Les vrais sujets 2026</button>
-      </div>
-      <h3 style="margin-top:18px">Ta progression</h3>
-      ${parMat}
-    </div>
-    <div class="bloc large">
-      <h3>Comment marche le brevet</h3>
-      <p>Tu as ton brevet avec <mark>10 sur 20</mark> de moyenne finale. Cette note mélange deux choses : <b>tes moyennes de 3e</b> (toutes les matières comptent pareil) et <b>les épreuves finales</b> (les écrits de juin et l’oral). Voici ce que pèse chaque partie dans ta note :</p>
+  </section>
+  <section class="section"><h3>Ton coach <small>ce qu’il te conseille aujourd’hui</small></h3>${conseils(A).slice(0, 3).map(rendreConseil).join("")}</section>
+  <section class="section"><h3>Tes matières <small>choisis-en une pour réviser</small></h3><div class="cartes">${BREVET.map(m => carteMat(m, A)).join("")}</div></section>
+  <section class="section"><h3>Tout savoir sur le brevet</h3>
+    <details class="pli"><summary>Comment marche le brevet</summary><div>
+      <p>Tu as ton brevet avec <mark>10 sur 20</mark> de moyenne finale. Cette note mélange <b>tes moyennes de 3e</b> (toutes les matières comptent pareil) et <b>les épreuves finales</b> (les écrits de juin et l’oral). Ce que pèse chaque partie :</p>
       ${poids.map(p => `<div class="ligne" style="--c:${p[2]}"><b>${p[0]}</b><div class="jauge"><i style="width:${p[1] / 40 * 100}%"></i></div><span>${p[1]} %</span></div>`).join("")}
-      <p style="margin-top:10px"><b>Ce que ça veut dire pour toi :</b> 40 % se jouent pendant l’année, donc chaque contrôle compte dès maintenant. Et l’oral pèse autant que les maths : ne le prépare pas à la dernière minute.</p>
+      <p style="margin-top:10px"><b>Ce que ça veut dire pour toi :</b> 40 % se jouent pendant l’année, donc chaque contrôle compte dès maintenant. Et l’oral pèse autant que les maths.</p>
       <div class="ment"><div><b>10</b>Admis</div><div><b>12</b>Assez bien</div><div><b>14</b>Bien</div><div><b>16</b>Très bien</div><div><b>18</b>Félicitations du jury</div></div>
       <div style="overflow-x:auto;margin-top:14px"><table class="tab"><tr><th>Épreuve</th><th>Durée</th><th>Ce qu’on te demande</th></tr>
         <tr><td><b>Français</b></td><td>3 h</td><td>Questions sur un texte et une image, grammaire, réécriture, dictée, puis une rédaction (récit ou réflexion)</td></tr>
@@ -3339,30 +3505,86 @@ function accueil() {
         <tr><td><b>Sciences</b></td><td>1 h</td><td>2 matières sur 3 (physique-chimie, SVT, technologie), 30 min chacune, annoncées environ deux mois avant</td></tr>
         <tr><td><b>Oral</b></td><td>15 min</td><td>5 min pour présenter un projet de l’année, puis 10 min de questions (25 min si vous êtes en groupe)</td></tr></table></div>
       <p class="src">Sources : <a href="https://www.cned.fr/l-actualite-de-la-formation/blog-college/le-diplome-national-du-brevet-dnb-2027-les-modalites-de-l-examen" target="_blank" rel="noopener">CNED, modalités du brevet 2027</a> ; dates des écrits annoncées fin août 2026, d’après <a href="https://www.snes.edu/article/d-n-b-2027-des-epreuves-resserrees-sur-la-matinee/" target="_blank" rel="noopener">le SNES</a>. Fais confirmer ces règles par ton professeur principal.</p>
-    </div>
-    <div class="bloc">
-      <h3>Comment réviser : une séance de 30 minutes</h3>
+    </div></details>
+    <details class="pli"><summary>Comment réviser : une séance de 30 minutes</summary><div>
       <ol class="etapes">
-        <li><div><b>Lis la fiche</b> (5 min). Note ce que tu ne savais pas.</div></li>
-        <li><div><b>Ferme-la et fais les exercices</b> sans regarder (15 min). Se tester fait bien plus retenir que relire.</div></li>
-        <li><div><b>Lis chaque correction.</b> Tes erreurs vont toutes seules dans « À revoir ».</div></li>
-        <li><div><b>Reviens sur « À revoir »</b> 2 ou 3 jours après, puis la semaine suivante. Revoir souvent et espacé, c’est ce qui fait tenir jusqu’en juin.</div></li>
+        <li><div><b>Lis le cours</b> (5 min). Note ce que tu ne savais pas.</div></li>
+        <li><div><b>Passe aux exercices</b> sans regarder (15 min). Se tester fait bien plus retenir que relire.</div></li>
+        <li><div><b>Lis chaque correction.</b> Tes erreurs vont toutes seules dans « À revoir », et le coach les retient.</div></li>
+        <li><div><b>Fais ta séance ciblée</b> 2 ou 3 jours après, puis la semaine suivante. Revoir souvent et espacé, c’est ce qui fait tenir jusqu’en juin.</div></li>
         <li><div><b>Change de matière</b> à la séance suivante, et finis la semaine par un quiz express.</div></li>
       </ol>
-    </div>
-    <div class="bloc">
-      <h3>Ton planning jusqu’au brevet</h3>
+    </div></details>
+    <details class="pli"><summary>Ton planning jusqu’au brevet</summary><div>
       <div class="phases">${phases.map((p, i) => `<div class="phase ${i === ici ? "ici" : i < ici || ici < 0 ? "fini" : ""}"><b>${p[1]}</b>${p[2]}</div>`).join("")}</div>
       <p class="src">Il y a 50 chapitres de cours. Avec une séance de 30 minutes 5 jours par semaine, tu les vois tous avant mi-mars, et il te reste avril-mai pour les vrais sujets.</p>
-    </div>
-  </div>`;
+    </div></details>
+  </section>`;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- MATIÈRES ---------- */
+function matieres() {
+  couleur("#3b3f92"); nav("matieres"); $("vue").className = "";
+  const A = analyse();
+  $("vue").innerHTML = `<div class="sur">Matières</div><h2 class="titre-page">Que veux-tu réviser ?</h2>
+    <div class="cartes" style="margin-top:18px">${BREVET.map(m => carteMat(m, A)).join("")}</div>
+    <section class="section"><h3>Pour aller plus loin</h3><div class="cartes">${M.filter(m => !BREVET.includes(m)).map(m => carteMat(m, A)).join("")}</div></section>`;
+  window.scrollTo(0, 0);
+}
+function matiere(m) {
+  couleur(m.coul); nav(m.id); $("vue").className = "";
+  const A = analyse(), faibles = new Set(A.liste.map(o => o.k)), s = scoreMat(m);
+  const quiz = BREVET.includes(m);
+  $("vue").innerHTML = `<div class="fil"><button data-h="matieres">Matières</button><span>›</span><span>${m.nom}</span></div>
+  <section class="hero" style="background:linear-gradient(135deg,${m.coul},color-mix(in srgb,${m.coul} 45%,#17183a))">
+    <div><div class="sur" style="color:#fff;opacity:.8">${m.chap.length} chapitres</div><h2>${m.nom}</h2><p>${s.n} chapitre${s.n > 1 ? "s" : ""} acquis sur ${m.chap.length}. Choisis un chapitre : d’abord le cours, puis les exercices.</p></div>
+    <div class="actions">${quiz ? `<button class="btn clair" data-h="${m.id}-quiz">Quiz express : 10 questions</button><button class="btn fantome" data-blanc="${m.id}">Brevet blanc de la matière</button>` : m.id === "sujets" ? `<button class="btn clair" data-h="blanc">Passer un vrai sujet chronométré</button>` : ""}</div>
+  </section>
+  <div class="cartes" style="margin-top:20px">${m.chap.map((c, i) => {
+    const k = m.id + "-" + c.id, sc = S[k];
+    const etat = sc == null ? `<span class="badge neutre">Pas encore fait</span>` : sc >= 0.8 ? `<span class="badge ok">Acquis · ${Math.round(sc * 100)} %</span>` : `<span class="badge neutre">${Math.round(sc * 100)} %</span>`;
+    return `<button class="carte" style="--c:${m.coul}" data-h="${k}"><span class="num">Chapitre ${i + 1}</span><span class="tt" style="font-size:17px">${c.t}</span><span class="bas">${etat}${faibles.has(k) ? `<span class="badge">À retravailler</span>` : ""}</span></button>`;
+  }).join("")}</div>`;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- MON SUIVI ---------- */
+let syncEtat = "local";
+function suivi() {
+  couleur("#3b3f92"); nav("suivi"); $("vue").className = "";
+  const A = analyse();
+  const n = tous.filter(x => reussi(x.m.id + "-" + x.c.id)).length;
+  const notes = (S.bb || []).slice(-5).map(b => Number(b.n)).filter(x => !isNaN(x));
+  const moy = notes.length ? Math.round(notes.reduce((a, b) => a + b, 0) / notes.length * 10) / 10 : null;
+  const ne = nbErr(), hist = (S.bb || []).slice().reverse().slice(0, 5);
+  $("vue").innerHTML = `<div class="sur">Mon suivi</div><h2 class="titre-page">Où tu en es</h2>
+  <div class="kpis" style="margin-top:16px">
+    <div class="kpi"><b>${n} / ${tous.length}</b><small>chapitres acquis (80 % ou plus)</small></div>
+    <div class="kpi"><b>${moy == null ? "–" : fmt(moy) + "/20"}</b><small>moyenne de tes 5 derniers examens</small></div>
+    <div class="kpi"><b>${A.moyD == null ? "–" : fmt(Math.round(A.moyD * 10) / 10) + "/10"}</b><small>moyenne de tes dernières dictées</small></div>
+    <button class="kpi" data-h="revoir"><b>${ne}</b><small>question${ne > 1 ? "s" : ""} à revoir · ouvrir la liste</small></button>
+  </div>
+  <section class="section"><h3>Ce que le coach a repéré <small>calculé à partir de toutes tes réponses</small></h3>
+    ${conseils(A).map(rendreConseil).join("")}
+    ${A.liste.length ? `<div class="boutons" style="margin-top:14px"><button class="btn alt" data-h="coach">Lancer ma séance ciblée</button></div>` : ""}</section>
+  ${A.bloque.length ? `<section class="section"><h3>Les questions où tu bloques <small>ratées plusieurs fois ou pas encore réussies</small></h3>
+    <ul class="bloque">${A.bloque.map(x => `<li><span class="badge${x.encore ? "" : " neutre"}">${x.n > 1 ? "ratée " + x.n + " fois" : "ratée"}</span><div>${courte(x.t.e.q)}<em>${x.t.m.nom} · ${x.t.c.t}${x.encore ? "" : " · réussie depuis"}</em></div></li>`).join("")}</ul>
+    <div class="boutons" style="margin-top:12px"><button class="btn" data-h="coach">Retravailler ces questions</button></div></section>` : ""}
+  <section class="section"><h3>Par matière</h3><div class="kpi">${BREVET.map(m => { const s = scoreMat(m); return `<button class="ligne" data-h="m-${m.id}" style="--c:${m.coul}"><b>${m.nom}</b><div class="jauge"><i style="width:${s.p}%"></i></div><span>${s.n}/${m.chap.length}</span></button>`; }).join("")}</div></section>
+  <section class="section"><h3>Mes derniers examens <button class="lien" data-h="historique">Tout l’historique</button></h3><div class="kpi">${hist.length ? hist.map(b => { const x = Number(b.n);
+    return `<button class="ligne copie" data-h="examen-${Number(b.d)}" style="--c:${x >= 10 ? "var(--ok)" : "var(--rouge)"}"><b>${nomSujet(b.s)}<small>${quand(b.d)}</small></b><div class="jauge"><i style="width:${x / 20 * 100}%"></i></div><span>${fmt(x)}/20</span></button>`; }).join("")
+    : `<p style="margin:0">Pas encore d’examen. Lance un brevet blanc ou un quiz express : chaque copie arrive ici.</p>`}</div></section>
+  <p class="pied" id="sync"></p>`;
+  etatSync(syncEtat);
+  window.scrollTo(0, 0);
 }
 function trouverChap(k) { for (const m of M) for (const c of m.chap) if (m.id + "-" + c.id === k) return {m, c}; return null; }
 
 /* ---------- À REVOIR ---------- */
 function revoir() {
   document.documentElement.style.setProperty("--m", "#d9480f");
-  nav(""); $("main").classList.add("solo"); $("aside").innerHTML = "";
+  nav("");
   const liste = Object.keys(S.err || {}).map(k => { const t = trouver(k); return t && {...t.e, k, src: t.m.nom + " · " + t.c.t}; }).filter(Boolean);
   $("vue").innerHTML = `<div class="tete"><div><div class="mat">Tes erreurs</div><h2>À revoir</h2></div><button class="saut" data-h="accueil">← Accueil</button></div>
     <section class="exos" id="exos"><h3>${liste.length ? liste.length + " question" + (liste.length > 1 ? "s" : "") : "Rien à revoir"}</h3>
@@ -3384,15 +3606,15 @@ const fmt = n => String(n).replace(".", ",");
 
 function blanc() {
   document.documentElement.style.setProperty("--m", "#e0322b");
-  nav("blanc"); $("main").classList.add("solo"); $("aside").innerHTML = "";
+  nav("blanc");
   const hist = (S.bb || []).slice().reverse().slice(0, 10);
   $("vue").innerHTML = `<div class="tete"><div><div class="mat">Conditions d’examen</div><h2>Brevet blanc</h2></div></div>
   <div class="dash">
     <div class="bloc large">
-      <h3>Comment ça se passe</h3>
+      <details class="pli-s"><summary>Comment ça se passe ?</summary>
       <p>Un chronomètre tourne. <mark>Pas de correction pendant l’épreuve</mark>, comme le jour J : tu réponds à tout, puis tu rends ta copie. Tu obtiens alors ta note sur 20 et le corrigé de chaque question. Tes erreurs partent dans « À revoir ».</p>
-      <h3 style="margin-top:18px">Les vrais sujets de juin 2026</h3>
-      <p>Les questions du vrai brevet, mises en QCM ou en réponse courte pour être corrigées tout de suite. Les parties où il faut rédiger (développement construit, rédaction, dictée) ne peuvent pas être notées ici : entraîne-toi sur papier avec la fiche du sujet dans « Vrais sujets ».</p>
+      <p>Les vrais sujets : les questions du vrai brevet, mises en QCM ou en réponse courte pour être corrigées tout de suite. Les parties où il faut rédiger (développement construit, rédaction, dictée) ne peuvent pas être notées ici : entraîne-toi sur papier avec la fiche du sujet dans Matières, puis « Vrais sujets ».</p></details>
+      <h3 style="margin-top:14px">Les vrais sujets de juin 2026</h3>
       <div class="choix">${SUJETS.filter(s => s.reel).map(s => `<button data-blanc="${s.id}"><b>${s.nom}</b>${s.d}<br><small>${s.min} minutes</small></button>`).join("")}</div>
       <h3 style="margin-top:18px">Sujets mélangés par matière</h3>
       <div class="choix">${SUJETS.filter(s => !s.reel).map(s => `<button data-blanc="${s.id}"><b>${s.nom}</b>${s.d}<br><small>${s.min} minutes</small></button>`).join("")}</div>
@@ -3505,7 +3727,7 @@ const duree = s => !s ? "" : s < 60 ? s + " s" : Math.round(s / 60) + " min";
 
 function historique() {
   document.documentElement.style.setProperty("--m", "#1b2a6b");
-  nav("historique"); $("main").classList.add("solo"); $("aside").innerHTML = "";
+  nav("historique");
   const tout = (S.bb || []).slice().reverse();
   const notes = tout.map(b => Number(b.n)).filter(n => !isNaN(n));
   const moy = notes.length ? Math.round(notes.slice(0, 5).reduce((a, b) => a + b, 0) / Math.min(5, notes.length) * 10) / 10 : null;
@@ -3530,7 +3752,7 @@ function examen(d) {
   const b = (S.bb || []).find(x => String(x.d) === d);
   if (!b) return historique();
   document.documentElement.style.setProperty("--m", "#1b2a6b");
-  nav("historique"); $("main").classList.add("solo"); $("aside").innerHTML = "";
+  nav("historique");
   const n = Number(b.n), a = Array.isArray(b.a) ? b.a : [];
   const items = a.map(x => ({x, t: trouver(x[0])})).filter(o => o.t);
   const erreurs = items.filter(o => !o.x[2]);
@@ -3564,36 +3786,32 @@ function examen(d) {
 function noter(k, ok) {
   if (!k) return;
   S.err = S.err || {};
-  if (ok) delete S.err[k]; else S.err[k] = 1;
+  if (ok) delete S.err[k];
+  else { S.err[k] = 1; S.ko = S.ko || {}; S.ko[k] = Math.min(99, (S.ko[k] || 0) + 1); }
   sauver();
 }
 
-function dessiner(m, c, quiz) {
-  document.documentElement.style.setProperty("--m", m.coul);
-  $("main").classList.remove("solo");
-  nav(m.id);
-  $("aside").innerHTML = `<h2>${m.nom} · ${m.chap.length} chapitres</h2>` + m.chap.map(x => {
-    const s = S[m.id + "-" + x.id];
-    const cl = s == null ? "" : s >= 0.8 ? "bon" : "moy";
-    const txt = s == null ? "" : Math.round(s * 100);
-    return `<button class="ch" data-h="${m.id}-${x.id}" aria-current="${x === c && !quiz}"><span>${x.t}</span><b class="pt ${cl}" title="${s == null ? "Pas encore fait" : "Meilleur score : " + txt + " %"}">${s == null ? "" : s >= 0.8 ? "✓" : txt}</b></button>`;
-  }).join("") + `<button class="quizb" data-h="${m.id}-quiz" aria-current="${quiz}">Quiz express<small>10 questions au hasard sur toute la matière</small></button>`;
-
+function dessiner(m, c, quiz, ex) {
+  couleur(m.coul); nav(m.id);
   const v = $("vue");
+  const fil = `<div class="fil"><button data-h="matieres">Matières</button><span>›</span><button data-h="m-${m.id}">${m.nom}</button></div>`;
   if (quiz) {
     const pool = hasard(m.chap.flatMap(x => x.ex.map((e, i) => ({...e, src: x.t, k: m.id + "-" + x.id + "#" + i})))).slice(0, 10);
-    v.innerHTML = `<div class="tete"><div><div class="mat">${m.nom}</div><h2>Quiz express</h2></div></div>
-      <section class="exos" id="exos"><h3>10 questions mélangées</h3><p>Chaque question vient d’un chapitre différent. Relance le quiz pour en avoir d’autres.</p><div id="liste"></div><div class="bilan" id="bilan"></div></section>`;
+    v.innerHTML = `<div class="tete"><div>${fil}<h2>Quiz express</h2></div></div>
+      <section class="exos" id="exos"><p>10 questions tirées de toute la matière. Relance le quiz pour en avoir d’autres. <span class="compte" id="compte">0 / ${pool.length}</span></p><div id="liste"></div><div class="bilan" id="bilan"></div></section>`;
     exercices(pool, null, m, m.id);
-  } else {
-    const suiv = m.chap[m.chap.indexOf(c) + 1];
-    v.innerHTML = `<div class="tete"><div><div class="mat">${m.nom}</div><h2>${c.t}</h2></div><button class="saut" id="saut">Aller aux exercices ↓</button></div>
-      <div class="fiche">${c.fiche}${c.docs ? blocDocs(c.docs, false) : ""}</div>
-      <section class="exos" id="exos"><h3>Exercices</h3><p><span class="compte" id="compte">0 / ${c.ex.length}</span> réponses. Lis la fiche d’abord, puis teste-toi.</p><div id="liste"></div><div class="bilan" id="bilan"></div>${suiv ? `<div class="suite"><button class="btn" data-h="${m.id}-${suiv.id}">Chapitre suivant : ${suiv.t} →</button></div>` : ""}</section>`;
-    $("saut").onclick = () => $("exos").scrollIntoView({behavior: "smooth"});
-    const cle = m.id + "-" + c.id;
-    exercices(c.ex.map((e, i) => ({...e, k: cle + "#" + i})), cle, m);
+    return;
   }
+  const i = m.chap.indexOf(c), prec = m.chap[i - 1], suiv = m.chap[i + 1], cle = m.id + "-" + c.id;
+  v.innerHTML = `<div class="tete"><div>${fil}<h2>${c.t}</h2></div>
+      <div class="chapnav"><button class="rond" ${prec ? `data-h="${m.id}-${prec.id}"` : "disabled"} aria-label="Chapitre précédent">‹</button><select id="chapsel" aria-label="Changer de chapitre">${m.chap.map((x, j) => `<option value="${m.id}-${x.id}" ${x === c ? "selected" : ""}>${j + 1}. ${x.t}</option>`).join("")}</select><button class="rond" ${suiv ? `data-h="${m.id}-${suiv.id}"` : "disabled"} aria-label="Chapitre suivant">›</button></div></div>
+    <div class="barre-outils"><div class="onglets" role="tablist"><button role="tab" id="oc" aria-selected="${!ex}">Le cours</button><button role="tab" id="oe" aria-selected="${!!ex}">Exercices (${c.ex.length})</button></div><span class="compte"><span id="compte">0 / ${c.ex.length}</span> réponses</span></div>
+    <div class="fiche" id="cours" ${ex ? "hidden" : ""}>${c.fiche}${c.docs ? blocDocs(c.docs, false) : ""}<div class="suite"><button class="btn" id="versEx">J’ai lu le cours : aux exercices →</button></div></div>
+    <section class="exos" id="exos" ${ex ? "" : "hidden"}><p>Réponds sans regarder le cours : la correction s’affiche tout de suite.</p><div id="liste"></div><div class="bilan" id="bilan"></div>${suiv ? `<div class="suite"><button class="btn" data-h="${m.id}-${suiv.id}">Chapitre suivant : ${suiv.t} →</button></div>` : ""}</section>`;
+  const voir = e => { $("cours").hidden = e; $("exos").hidden = !e; $("oc").setAttribute("aria-selected", !e); $("oe").setAttribute("aria-selected", e); window.scrollTo(0, 0); };
+  $("oc").onclick = () => voir(false); $("oe").onclick = () => voir(true); $("versEx").onclick = () => voir(true);
+  $("chapsel").onchange = e => { location.hash = e.target.value; };
+  exercices(c.ex.map((e, j) => ({...e, k: cle + "#" + j})), cle, m);
 }
 
 /* ---------- CORRECTIONS ---------- */
@@ -3618,7 +3836,7 @@ function docQ(k) {
   let tpl = cacheDocs[t.c.id];
   if (!tpl) { tpl = document.createElement("div"); tpl.innerHTML = t.c.docs; cacheDocs[t.c.id] = tpl; }
   const h = ids.map(id => tpl.querySelector(`[data-doc="${id}"]`)).filter(Boolean).map(x => x.outerHTML).join("");
-  return h ? `<details class="qdoc"><summary>📄 Voir ${ids.length > 1 ? "les documents" : "le document"} de cette question</summary><div class="docs-c">${h}</div></details>` : "";
+  return h ? `<details class="qdoc"><summary>Voir ${ids.length > 1 ? "les documents" : "le document"} de cette question</summary><div class="docs-c">${h}</div></details>` : "";
 }
 
 /* ---------- EXERCICES ---------- */
@@ -3643,6 +3861,7 @@ function exercices(liste, cle, m, quizDe) {
     const r = $("rep" + i);
     r.className = "rep " + (ok === null ? "neutre" : ok ? "bon" : "mal");
     r.innerHTML = texte;
+    if (ok) $("ex" + i).classList.add("juste");
     if ($("compte")) $("compte").textContent = faits + " / " + liste.length;
     if (faits === liste.length) bilan();
   };
@@ -3662,7 +3881,7 @@ function exercices(liste, cle, m, quizDe) {
     const msg = sc >= 0.8 ? "Bravo, c’est acquis." : sc >= 0.5 ? "Pas mal. Relis la fiche et recommence pour viser 80 %." : "Relis la fiche tranquillement, puis réessaie.";
     b.innerHTML = `<div class="n">${bons} / ${liste.length}</div><p>${msg}</p><button id="encore">Recommencer</button>`;
     b.classList.add("on");
-    $("encore").onclick = () => { route(); $("exos").scrollIntoView(); };
+    $("encore").onclick = () => { ongletEx = true; route(); $("exos").scrollIntoView(); };
     b.scrollIntoView({behavior: "smooth", block: "nearest"});
   };
 
@@ -3761,7 +3980,7 @@ function tirerPhrases(cat) {
 function dictee() {
   taire(); DS = null;
   document.documentElement.style.setProperty("--m", "#c2185b");
-  nav("dictee"); $("main").classList.add("solo"); $("aside").innerHTML = "";
+  nav("dictee");
   const hist = (S.dict || []).slice().reverse();
   const meilleur = {}; (S.dict || []).forEach(x => { if (meilleur[x.id] == null || x.n > meilleur[x.id]) meilleur[x.id] = x.n; });
   const niv = n => ["", "Facile", "Moyen", "Comme au brevet"][n] || "";
@@ -3769,10 +3988,10 @@ function dictee() {
   $("vue").innerHTML = `<div class="tete"><div><div class="mat">Français · 10 points sur 100</div><h2>Dictée</h2></div></div>
   <div class="dash">
     <div class="bloc large">
-      <h3>Comment ça se passe au brevet</h3>
+      <details class="pli-s"><summary>Comment ça se passe au brevet ?</summary>
       <p>La dictée dure <b>20 minutes</b>, à la fin de la première partie de l’épreuve de français, et vaut <b>10 points</b>. Le texte fait environ 120 à 150 mots, souvent tiré d’une œuvre littéraire. Les noms propres et les mots rares sont <mark>écrits au tableau</mark>.</p>
       <ol class="etapes etapes-d"><li><div><b>Première lecture</b><span>On écoute le texte en entier, sans écrire.</span></div></li><li><div><b>La dictée</b><span>Le texte est lu par petits groupes de mots, avec la ponctuation (« virgule », « point »).</span></div></li><li><div><b>Relecture finale</b><span>Le texte est relu en entier, puis tu as quelques minutes pour te relire seule.</span></div></li></ol>
-      <div class="astuce"><b>Ta relecture en 3 passages :</b> 1) les accords sujet-verbe, 2) les accords dans le groupe nominal et les participes passés, 3) les accents, les homophones et la ponctuation.</div>
+      <div class="astuce"><b>Ta relecture en 3 passages :</b> 1) les accords sujet-verbe, 2) les accords dans le groupe nominal et les participes passés, 3) les accents, les homophones et la ponctuation.</div></details>
     </div>
     <div class="bloc large">
       <h3>Lancer une dictée</h3>
@@ -3816,7 +4035,7 @@ function lancerDictee(choix) {
   const D = id && texteDictee(id); if (!D) return;
   taire();
   DS = {D, i: -1, auto: false, minuteur: null, debut: Date.now(), x2: pref("x2") !== "0", rythme: Number(pref("rythme")) || 1};
-  nav("dictee"); $("main").classList.add("solo"); $("aside").innerHTML = "";
+  nav("dictee");
   const accents = ["à", "â", "ç", "é", "è", "ê", "ë", "î", "ï", "ô", "ù", "û", "œ", "À", "É", "È", "Ç", "«", "»", "…"];
   $("vue").innerHTML = `<div class="tete fixe"><div><div class="mat">${D.phrases ? "Phrases pièges" : "Dictée · " + esc(D.theme || "") + " · " + nbMots(texteRef(D)) + " mots"}</div><h2 style="font-size:clamp(22px,3vw,30px)">${esc(D.titre)}</h2></div>
     <div style="display:flex;gap:14px;align-items:center"><div class="chrono" id="dchrono">0:00</div><button class="btn" id="dcorr">Je corrige</button></div></div>
@@ -3968,7 +4187,7 @@ function corrigerDictee() {
 function dicteeVoir(d) {
   taire(); DS = null;
   const x = (S.dict || []).find(y => String(y.d) === d); const D = x && texteDictee(x.id);
-  nav("dictee"); $("main").classList.add("solo"); $("aside").innerHTML = "";
+  nav("dictee");
   document.documentElement.style.setProperty("--m", "#c2185b");
   if (!x || !D) { $("vue").innerHTML = `<div class="tete"><h2>Dictée introuvable</h2></div><div class="dash"><button class="btn" data-h="dictee">Retour aux dictées</button></div>`; return; }
   $("vue").innerHTML = `<div class="tete"><div><div class="mat">${quand(x.d)}${x.dur ? " · " + duree(x.dur) : ""}</div><h2>${esc(D.titre)} · ${fmt(x.n)} / 10</h2></div><button class="saut" data-h="dictee">← Dictées</button></div>
@@ -3979,11 +4198,10 @@ function dicteeVoir(d) {
 
 /* ---------- NAVIGATION ---------- */
 document.addEventListener("click", ev => {
-  const bl = ev.target.closest("[data-blanc]"); if (bl) { lancer(bl.dataset.blanc); return; }
-  const dc = ev.target.closest("[data-dictee]"); if (dc) { lancerDictee(dc.dataset.dictee); return; }
-  const b = ev.target.closest("[data-h]"); if (!b) return;
+  const bl = ev.target.closest("[data-blanc]"); if (bl) { $("vue").className = "feuille"; lancer(bl.dataset.blanc); return; }
+  const dc = ev.target.closest("[data-dictee]"); if (dc) { $("vue").className = "feuille"; lancerDictee(dc.dataset.dictee); return; }
+  const b = ev.target.closest("[data-h]"); if (!b || b.disabled) return;
   if (location.hash.slice(1) === b.dataset.h) route(); else location.hash = b.dataset.h;
-  if (b.classList.contains("ch") || b.classList.contains("quizb")) $("vue").scrollIntoView({behavior: "smooth", block: "start"});
 });
 addEventListener("hashchange", route);
 progres();
